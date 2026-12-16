@@ -1,0 +1,15 @@
+id,source,recovered_fade,tiered,scheme_b,static_b,motion_b,equal_boxes,changed_fields
+a,saved,,0.878685,0.585477,0.399221,0.714667,7,
+a,recaptured_default,False,0.878685,0.585477,0.399221,0.714667,7,
+a,slides-eval-b-v1,False,0.93556,0.729067,0.6864,0.714667,7,media
+b,saved,,0.822332,0.486931,0.255996,0.647333,89,
+b,recaptured_default,False,0.822332,0.486931,0.255996,0.647333,89,
+b,slides-eval-b-v1,False,0.907276,0.512634,0.307402,0.647333,9,algo_score|composition|subscores
+ha,saved,,0.862429,0.330681,0.37493,0.20119,4,
+ha,recaptured_default,False,0.862429,0.330681,0.37493,0.20119,4,
+ha,slides-eval-b-v1,False,0.862429,0.330681,0.37493,0.20119,4,
+hb,saved,,0.818095,0.200189,0.208549,0.0,0,
+hb,slides-eval-b-v1,True,0.818065,0.20016,0.208489,0.0,0,algo_score|color|color_by_section|composition|rhythm|subscores|type
+sa,saved,,0.792398,0.203266,0.278273,0.0,31,
+sa,recaptured_default,False,0.792398,0.203266,0.278273,0.0,31,composition
+sa,slides-eval-b-v1,False,0.792398,0.203266,0.278273,0.0,31,composition

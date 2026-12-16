@@ -10,6 +10,30 @@
 - research_notes/l3-overnight/slides_bench、slides_stress_bench、slides_stress_holdout 下的 packets、runs、原始 HTML 和本地依赖。旧版 runs-v33-rc2 可能是 C10 的历史评审，不能直接充当 .37 同版本结果。
 - 如果能找到 q38-run/anchors 旁的 user-ceiling-picks.json、registry 和对应的两份候选，优先报告这 20 对用户亲自盲选的高端比较。RL-G8 和 stress 单列。网站 FDB 是辅助数据，不能混作 Slides 人类偏好。
 
+## 在公司侧重放
+
+[采集补丁](slides-eval-b.patch) 适用于 generative-reward-agent 的 `5aeebf5d4056bc9c39ddef66ff3db0ca4ff28298`。使用该提交的独立干净 worktree，按该仓库的说明启动 Python 和 Chromium 环境。以下命令从 slides-harness 根目录执行，`G` 指向该 worktree。补丁只需应用一次，默认 RL 路径保留原来的行为。
+
+```bash
+set -e
+C="$PWD/experiments/calibration"
+: "${G:?Set G to the isolated reward worktree}"
+git -C "$G" apply --check "$C/slides-eval-b.patch"
+git -C "$G" apply "$C/slides-eval-b.patch"
+export PYTHONPATH="$G/scripts:$G${PYTHONPATH:+:$PYTHONPATH}"
+python3 -m unittest discover -s "$G/tests" -p 'test_slides_eval_b.py' -v
+```
+
+对每条完整的 V3.3 记录执行以下命令。四个变量分别是同一作品的 check/record.json、含 index.html 的原始目录、原始 1920x1080 PNG 目录和原始 layout.json。先核对布局及翻页方式，保留 build 步数。只在隔离评测环境打开获准使用的 HTML。
+
+```bash
+python3 "$C/replay.py" "$RECORD" "$DECK" "$STILLS" "$LAYOUT"
+```
+
+[脚本](replay.py) 在本机重采静态事实，固定原始 PNG、Judge 回答、动效事实、L1 与 L2。无模型调用。每行含旧分层和连续 B 两列。用 saved 与 slides-eval-b-v1 比较四组，recaptured_default 供测量采集漂移。若默认 DOM 卡住，该行缺失并在 stderr 提示。recovered_fade 表示触发过一次透明度切页恢复。缺测与漂移需单报。若已知版本不一致、记录缺失或只有 L3，另列覆盖，勿补零。
+
+需要端到端新评审时，复制有效的本地 judges 配置，保持原有后端设置，在 v33 下添加 `"capture_profile": "slides-eval-b-v1"`。若原配置回退到 v31，先完整复制该段到 v33。用原始 HTML 重新运行，核对结果的 `visual.v33.capture_profile`。旧评审包不能直接启用新采集。该路径可能产生额外 API 费用，也可能改变动效证据和 Judge 回答，单独报告。
+
 ## 评分与验收
 
 1. 参考基线为 5aeebf5，scorer 2026-11-10.37，Slides V3.3，27 静态项与 8 动态项。先匹配 artifact、brief、重复编号、投票方向与 split，避免将人类标签、作者、候选名或已知分数送给 Judge。
@@ -21,3 +45,20 @@
 ## 本机已知对照
 
 [pilot-replay.csv](pilot-replay.csv) 是两道自拟题的参数探索，saved 为已存判断，facts_only_counterfactual 为只替换个别采集字段的诊断。不是人类偏好校准结果。[tiered-30.json](tiered-30.json) 只供历史对照。需要复测的现象是全屏背景与主题 SVG 同框，以及数据图的单位格被计入重复卡片。
+
+### 修复后实测
+
+[静态重采结果](pilot-recapture.csv) 使用上述补丁和脚本，2026-12-16。六套中有五套完整 V3.3 记录。四页键盘翻页，无额外 build。Sonnet B 在 T1 停止，缺少完整 L3。
+
+| 成片 | 原始分层 | 仅改为 B | 修复采集 + B |
+| --- | ---: | ---: | ---: |
+| Opus A 夜间传粉 | 0.879 | 0.585 | 0.729 |
+| Haiku A 夜间传粉 | 0.862 | 0.331 | 0.331 |
+| Opus B 雨洪 | 0.822 | 0.487 | 0.513 |
+| Haiku B 雨洪 | 0.818 | 0.200 | 0.200 |
+| Sonnet A 夜间传粉 | 0.792 | 0.203 | 0.203 |
+
+- Opus A 原有全屏背景吞掉同框 SVG。现在保留各外层 SVG，再走原有像素与图形验证。方案 B 静态分 0.399 → 0.686。
+- Opus B 的数据阵列含 80 个空白小色块。修复后等尺寸框计数 89 → 9，静态分 0.256 → 0.307。0.513 的总分仍值得检查。不要依此样本继续调高分。
+- Haiku B 默认 DOM 重采未能区分页，已省略该对照行。修复后仅此例触发透明度切页恢复。另四套默认重采的总分均复现已存结果。
+- 两组 Opus 和 Haiku 的原始分层总分已同向，分差从 0.016、0.004 扩大到 0.398、0.312。两题都参与过诊断，不能据此估计独立人类一致率或高端命中率。

@@ -1,0 +1,323 @@
+diff --git a/docs/l3-judge/slides-eval-b.md b/docs/l3-judge/slides-eval-b.md
+new file mode 100644
+index 0000000..ce0e08a
+--- /dev/null
++++ b/docs/l3-judge/slides-eval-b.md
+@@ -0,0 +1,31 @@
++# Slides evaluation capture v1
++
++This opt-in experiment starts from 5aeebf5 (2026-11-10.37). For raw Slides V3.3 decks set
++`v33.capture_profile` in the judges configuration to `slides-eval-b-v1`. Keep the capture
++profile and aggregation parameters with each result. The default RL and Web captures use the
++original behavior. Do not pool this experiment with baseline runs.
++
++## Decisions
++
++- A background and several visible outer SVG elements may have identical bounds. Retain each
++  SVG for existing primitive, pixel and repetition checks. Bounds alone cannot establish
++  which layer is visible under an opaque overlay. Check problematic screenshots manually.
++- Exclude dense grids of compact square marks only from the repeated-box statistic. A grid
++  must have 16 or more equally sized, empty, non-control cells arranged in at least three
++  rows and columns. Keep all boxes for the remaining composition features. Empty decorative
++  grids can still match this heuristic. Labeled charts may not match.
++- If the existing stuck-DOM check fires, retry once with hidden ancestors filtered out and
++  an additional wait capped at 500 ms per page for opacity transitions. Record this in
++  `dom_facts.json` as `recovered_fade`. Reject a stuck retry or a legacy fallback.
++  Prepared packets require recapture from raw HTML. Check `visual.v33.capture_profile` in
++  fresh runs. Do not assign a corrected profile retroactively to cached inputs.
++
++## Pilot on 2026-12-16
++
++Freeze the Judge answers, L1, L2, motion facts and original PNG files. Recompute static facts
++from the source HTML, then use continuous weighted channels (design 0.5, motion 0.4, content 0.1,
++static core cap 0.2, C1 and C5 weights scaled by 0.25, C1 motion gate strength 0).
++The layered night illustration moves from 0.585 to 0.729. The rainfall chart moves from 0.487
++to 0.513. These are development examples on two briefs, with no independent preference data.
++The rainy baseline required the crossfade recovery. Compare the stored baseline separately
++where default DOM recapture is missing. A full rerun can also change motion evidence and Judge answers.
+diff --git a/scripts/aesthetic_facts.py b/scripts/aesthetic_facts.py
+index d813f0d..e032a1b 100644
+--- a/scripts/aesthetic_facts.py
++++ b/scripts/aesthetic_facts.py
+@@ -989,7 +989,8 @@ def composition_facts(dom, n_sections, vw, vh, ground_rgb=None):
+             cta_color_clusters.append((c["col"], None))
+     by_sec = {}
+     for b in boxes:
+-        by_sec.setdefault(b["section"], []).append(b)
++        if not b.get("unit_mark"):
++            by_sec.setdefault(b["section"], []).append(b)
+     grid_sections, grid_boxes, grid_area = _near_equal_grid(by_sec, vw, vh)
+ 
+     text_by_sec = {}
+diff --git a/scripts/l3_media_probe.py b/scripts/l3_media_probe.py
+index 3f92878..40dd5cf 100644
+--- a/scripts/l3_media_probe.py
++++ b/scripts/l3_media_probe.py
+@@ -23,7 +23,8 @@ CANVAS_JS = r"""(el) => {
+   } catch { return null; }
+ }"""
+ 
+-FACTS_JS = r"""() => {
++FACTS_JS = r"""(options) => {
++  const slidesEvalB = options?.slidesEvalB === true;
+   const sampleCanvas = """ + CANVAS_JS + r""";
+   const W = window.innerWidth, H = window.innerHeight;
+   const DATA_UI_SEL = 'table, thead, tbody, tfoot, tr, td, th, dl, pre, code, kbd, samp, form, fieldset, dialog, [role=table], [role=grid], [role=row], [role=cell], [role=columnheader], [role=tablist], [role=tab], [role=tabpanel], [role=toolbar], [role=menubar], [role=menu], [role=listbox], [role=status], [role=log]';
+@@ -34,6 +35,8 @@ FACTS_JS = r"""() => {
+   };
+   const px = (v) => { const n = parseFloat(v); return isFinite(n) ? Math.round(n * 100) / 100 : null; };
+   const shown = (el, cs) => cs.visibility !== 'hidden' && cs.display !== 'none' && parseFloat(cs.opacity || '1') > 0.05;
++  // An opacity-zero slide can still have in-viewport descendants.
++  const hiddenByParent = el => options?.recoverFade && !el.checkVisibility({checkOpacity: true});
+   const bgOf = (el) => {
+     for (let e = el; e; e = e.parentElement) {
+       const c = getComputedStyle(e).backgroundColor;
+@@ -188,7 +191,7 @@ FACTS_JS = r"""() => {
+     const el = n.parentElement;
+     if (!el || /^(SCRIPT|STYLE|NOSCRIPT|TEMPLATE)$/.test(el.tagName)) continue;
+     const cs = getComputedStyle(el);
+-    if (!shown(el, cs)) continue;
++    if (!shown(el, cs) || hiddenByParent(el)) continue;
+     const range = document.createRange(); range.selectNodeContents(n);
+     const r = range.getBoundingClientRect();
+     if (!vis(r)) continue;
+@@ -209,10 +212,32 @@ FACTS_JS = r"""() => {
+                in_data_ui: !!el.closest(DATA_UI_SEL)};
+     seen.set(key, e); text.push(e);
+   }
++  // A dense matrix of small, empty swatches can encode one chart. Retain the
++  // boxes for other measurements. Use layout coordinates before CSS transforms.
++  const unitMarks = new WeakSet();
++  if (slidesEvalB) {
++    const controls = 'button, a, input, select, textarea, [role=button], [role=link], [tabindex], [onclick]';
++    for (const group of document.querySelectorAll('body *')) {
++      if (group.childElementCount < 16 || group.childElementCount > 1500 ||
++          !['grid', 'inline-grid'].includes(getComputedStyle(group).display) || group.closest(controls)) continue;
++      const units = [...group.children], first = units[0];
++      const w = first.offsetWidth, h = first.offsetHeight;
++      if (!(w >= 16 && h >= 16 && Math.max(w, h) <= Math.min(96, W * 0.06, H * 0.1)
++            && Math.abs(w - h) <= Math.min(w, h) * 0.2)) continue;
++      if (!units.every(u => !u.childElementCount && !u.textContent.trim() && !u.matches(controls)
++            && u.offsetWidth === w && u.offsetHeight === h && u.offsetParent === first.offsetParent
++            && getComputedStyle(u).backgroundImage === 'none')) continue;
++      const xs = new Set(units.map(u => u.offsetLeft)), ys = new Set(units.map(u => u.offsetTop));
++      if (xs.size < 3 || ys.size < 3 || xs.size * ys.size !== units.length ||
++          Math.max(...xs) - Math.min(...xs) > (xs.size - 1) * w * 1.5 ||
++          Math.max(...ys) - Math.min(...ys) > (ys.size - 1) * h * 1.5) continue;
++      for (const u of units) unitMarks.add(u);
++    }
++  }
+   const seenEntries = [...seen.entries()];
+   for (const el of document.querySelectorAll('body *')) {
+     const cs = getComputedStyle(el);
+-    if (!shown(el, cs)) continue;
++    if (!shown(el, cs) || hiddenByParent(el)) continue;
+     const r = el.getBoundingClientRect();
+     if (!vis(r)) continue;
+     const b = clip(r);
+@@ -225,7 +250,12 @@ FACTS_JS = r"""() => {
+     else if (tag === 'iframe') kind = 'iframe';
+     else if (cs.backgroundImage && cs.backgroundImage !== 'none')
+       kind = /url\(/.test(cs.backgroundImage) ? 'bg-image' : (/gradient/.test(cs.backgroundImage) ? 'gradient' : null);
+-    if (kind && b.w * b.h >= 64 && !media.some(m => m.x === b.x && m.y === b.y && m.w === b.w && m.h === b.h)) {
++    // The background, sky and subject may all share a viewport. Keep each
++    // visible outer SVG for downstream primitive, pixel and repetition checks.
++    const layeredSvg = slidesEvalB && kind === 'svg';
++    if (kind && b.w * b.h >= 64 && (layeredSvg
++        ? el.checkVisibility({checkOpacity: true, checkVisibilityCSS: true})
++        : !media.some(m => m.x === b.x && m.y === b.y && m.w === b.w && m.h === b.h))) {
+       const mRec = {kind, x: b.x, y: b.y, w: b.w, h: b.h,
+                     in_nav: !!el.closest('nav, header, [role=navigation]'),
+                     in_chrome: !!el.closest('nav, header, footer, [role=navigation], [role=banner], [role=contentinfo]')};
+@@ -289,7 +319,7 @@ FACTS_JS = r"""() => {
+           }
+         }
+       }
+-      boxes.push({x: b.x, y: b.y, w: b.w, h: b.h, bg: hasBg ? bg : null, border_width: hasBorder ? bw : 0,
++      boxes.push({...(unitMarks.has(el) ? {unit_mark: true} : {}), x: b.x, y: b.y, w: b.w, h: b.h, bg: hasBg ? bg : null, border_width: hasBorder ? bw : 0,
+                   border_sides: borderSides, border_color: hasBorder ? cs.borderTopColor : null, border_radius: br,
+                   shadow: !!hasShadow, tag, fixed: isFixed,
+                   in_nav: inNav, in_control: inControl, in_data_ui: inDataUi, is_card_box: isCardBox});
+diff --git a/scripts/l3_v31.py b/scripts/l3_v31.py
+index eef19c6..e4f6774 100644
+--- a/scripts/l3_v31.py
++++ b/scripts/l3_v31.py
+@@ -430,12 +430,18 @@ def _make_dsh_runner(cfg, deadline=None, cancel=None):
+     return runner
+ 
+ 
+-def capture_dom_facts(url, layout, out_path, cfg=None):
++SLIDES_EVAL_B = "slides-eval-b-v1"
++
++
++def capture_dom_facts(url, layout, out_path, cfg=None, *, _recover_fade=False):
+     """Capture blind per-slide DOM facts into `out_path` matching `layout.json`."""
+     from playwright.sync_api import sync_playwright
+ 
+     env = _apply_cfg_env(os.environ, cfg or {})
+     exe = env.get("CHROME_HEADLESS") or None
++    profile = (cfg or {}).get("capture_profile")
++    if profile not in (None, SLIDES_EVAL_B):
++        raise ValueError(f"unsupported capture_profile: {profile}")
+     mode = layout.get("mode", "keys")
+     n = int(layout.get("slides") or layout.get("sections") or 1)
+     key = layout.get("paging_key") or "ArrowRight"
+@@ -484,14 +490,30 @@ def capture_dom_facts(url, layout, out_path, cfg=None):
+                     for _ in range(extra):
+                         pg.keyboard.press(key)
+                         pg.wait_for_timeout(400)
+-                f = pg.evaluate(FACTS_JS)
++                if _recover_fade:
++                    # Avoid sampling both sides of a crossfade. Never wait on a looping animation.
++                    pg.evaluate("""async () => {
++                        const fades = document.getAnimations().filter(a => a.transitionProperty === 'opacity');
++                        if (fades.length) await Promise.race([Promise.allSettled(fades.map(a => a.finished)),
++                                                              new Promise(done => setTimeout(done, 500))]);
++                    }""")
++                options = {"slidesEvalB": True, "recoverFade": _recover_fade}
++                f = pg.evaluate(FACTS_JS, options) if profile else pg.evaluate(FACTS_JS)
+                 f["section"] = i + 1
+                 sections.append(f)
+         finally:
+             br.close()
+     out_path = pathlib.Path(out_path)
+     out_path.parent.mkdir(parents=True, exist_ok=True)
+-    out_path.write_text(json.dumps({"viewport": {"w": vw, "h": vh}, "sections": sections}, ensure_ascii=False))
++    dom = {"viewport": {"w": vw, "h": vh}, "sections": sections}
++    if profile:
++        if l3_slides_facts._dom_looks_stuck(dom):
++            if _recover_fade:
++                raise RuntimeError("slide DOM still appears stuck after crossfade recovery")
++            return capture_dom_facts(url, layout, out_path, cfg, _recover_fade=True)
++        dom["capture_profile"] = profile
++        dom["recovered_fade"] = _recover_fade
++    out_path.write_text(json.dumps(dom, ensure_ascii=False))
+ 
+ 
+ def _is_prepared_packet(deck_dir):
+@@ -617,7 +639,8 @@ def _run_facts_and_build_packet(src_root, src_deck, shots_dir, pkt, rule_checks_
+         try:
+             capture_dom_facts(f"{base}{DECK}/index.html", layout, shots_dir / DECK / "dom_facts.json", cfg=cfg)
+         except Exception:
+-            pass
++            if (cfg or {}).get("capture_profile"):
++                raise
+     finally:
+         srv.shutdown()
+         srv.server_close()
+@@ -646,6 +669,9 @@ def _run_facts_and_build_packet(src_root, src_deck, shots_dir, pkt, rule_checks_
+         _copy_if_file(runtime_path, pkt / "runtime.json")
+ 
+     mf = l3_slides_facts.build_packet_facts(pkt, pkt, run_aesthetic_facts=True, facts_profile=facts_profile)
++    profile = (cfg or {}).get("capture_profile")
++    if profile and (_load_json(pkt / "dom_facts.json", {}) or {}).get("capture_profile") != profile:
++        raise RuntimeError("DOM fallback cannot supply the requested capture_profile")
+     af = _load_json(pkt / "aesthetic_facts.json", {})
+     return pkt, af, mf
+ 
+@@ -753,7 +779,12 @@ def prepare_packet(deck_dir, root, cfg=None, reuse_check=None, reuse_deck=None,
+     mode_spec(mode)
+     deck_dir = pathlib.Path(deck_dir).resolve()
+     pkt = root / "pkt"
++    profile = cfg.get("capture_profile")
++    if profile is not None and (mode != "v33" or profile != SLIDES_EVAL_B):
++        raise ValueError(f"unsupported capture_profile for {mode}: {profile}")
+     if _is_prepared_packet(deck_dir):
++        if profile:
++            raise ValueError("slides-eval-b-v1 requires raw HTML, not a prepared packet")
+         return _stage_prepared_packet(deck_dir, pkt, mode=mode, cfg=cfg)
+ 
+     if reuse_check:
+@@ -955,6 +986,8 @@ def score(deck_dir, brief, work, cfg=None, attempts=None, deadline=None, cancel=
+                 "aesthetic_facts": af,
+                 "motion_facts": mf,
+             }
++            if cfg.get("capture_profile"):
++                v31_visual["capture_profile"] = cfg["capture_profile"]
+             if static_ans_2 is not None:
+                 v31_visual["static_answer_2"] = static_ans_2
+             a_l3, parts = from_visual(v31_visual, mode=mode, params=params)
+diff --git a/tests/test_slides_eval_b.py b/tests/test_slides_eval_b.py
+new file mode 100644
+index 0000000..41e4afb
+--- /dev/null
++++ b/tests/test_slides_eval_b.py
+@@ -0,0 +1,78 @@
++"""Regression controls for the opt-in Slides V3.3 capture profile."""
++import json
++import os
++from pathlib import Path
++import sys
++import tempfile
++import unittest
++
++sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
++import aesthetic_facts
++import l3_v31
++from test_l3_web_capture_v32 import BROWSER
++
++
++class ProfileTests(unittest.TestCase):
++    def test_no_silent_reuse_or_cross_mode(self):
++        cfg = {"capture_profile": l3_v31.SLIDES_EVAL_B}
++        with tempfile.TemporaryDirectory() as t:
++            p = Path(t)
++            (p / "1920x1080").mkdir()
++            (p / "1920x1080/01.png").touch()
++            (p / "dom_facts.json").write_text("{}")
++            with self.assertRaisesRegex(ValueError, "raw HTML"):
++                l3_v31.prepare_packet(p, p, cfg, mode="v33")
++            for mode in ("v31", "v32", "web_v33"):
++                with self.assertRaisesRegex(ValueError, "unsupported"):
++                    l3_v31.prepare_packet(p, p, cfg, mode=mode)
++
++
++@unittest.skipUnless(BROWSER, "requires Chromium")
++class CaptureTests(unittest.TestCase):
++    @classmethod
++    def setUpClass(cls):
++        from playwright.sync_api import sync_playwright
++        pw = sync_playwright().start()
++        cls.addClassCleanup(pw.stop)
++        exe = os.getenv("CHROME_HEADLESS") or os.getenv("L3_CAPTURE_CHROME")
++        browser = pw.chromium.launch(executable_path=exe)
++        cls.addClassCleanup(browser.close)
++        cls.page = browser.new_page(viewport={"width": 1920, "height": 1080})
++
++    def test_layers(self):
++        self.page.set_content("""
++          <style>div,svg{position:absolute;inset:0;width:100%;height:100%}</style>
++          <div style="background:linear-gradient(red,blue)"><svg><svg></svg></svg><svg></svg>
++          <div style="opacity:0"><svg></svg></div></div>""")
++        self.assertEqual([m["kind"] for m in self.page.evaluate(l3_v31.FACTS_JS)["media"]], ["gradient"])
++        result = self.page.evaluate(l3_v31.FACTS_JS, {"slidesEvalB": True})
++        self.assertEqual([m["kind"] for m in result["media"]], ["gradient", "svg", "svg"])
++
++    def test_hidden_slide_descendants(self):
++        self.page.set_content('<section style="opacity:0"><p style="background:red">Previous</p></section>'
++                              '<section><p style="background:blue">Current</p></section>')
++        result = self.page.evaluate(l3_v31.FACTS_JS, {"slidesEvalB": True, "recoverFade": True})
++        self.assertEqual(len(result["text"]), 1)
++        self.assertEqual(len(result["boxes"]), 1)
++
++    def grid(self, item="<i></i>", count=16, cols=4, opt=True):
++        self.page.set_content(f"""
++          <style>div{{display:grid;grid-template-columns:repeat({cols},52px);gap:8px}}
++          div>*{{width:52px;height:52px;background:blue}}</style><div>{item * count}</div>""")
++        facts = self.page.evaluate(l3_v31.FACTS_JS, {"slidesEvalB": opt})
++        self.assertEqual(len(facts["boxes"]), count)
++        with tempfile.TemporaryDirectory() as t:
++            Path(t, "dom_facts.json").write_text(json.dumps({"sections": [dict(facts, section=1)]}))
++            dom = aesthetic_facts.load_dom(t)
++        return aesthetic_facts.composition_facts(dom, 1, 1920, 1080)["equal_boxes"]
++
++    def test_unit_grid(self):
++        self.assertEqual(self.grid(opt=False), 16)
++        self.assertEqual(self.grid(), 0)
++
++    def test_keep_sparse_text_controls_and_strips(self):
++        self.assertEqual(self.grid(count=6, cols=3), 6)
++        self.assertEqual(self.grid(cols=16), 16)
++        for item in ("<i>Title</i>", "<i><b></b></i>", "<button></button>", '<i role="button"></i>'):
++            with self.subTest(item=item):
++                self.assertEqual(self.grid(item), 16)
