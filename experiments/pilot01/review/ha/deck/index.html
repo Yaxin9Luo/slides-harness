@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Night Shift - Nocturnal Pollination</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0a0a0a;
+            overflow: hidden;
+            width: 100vw;
+            height: 100vh;
+        }
+
+        .presentation-container {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+        }
+
+        .slide {
+            display: none;
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            animation: fadeIn 0.6s ease-in-out;
+        }
+
+        .slide.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Slide 1: Title Slide */
+        .slide-1 {
+            background: linear-gradient(135deg, #1a1a3e 0%, #0d0d1f 50%, #2d1b4e 100%);
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+        }
+
+        .slide-1 h1 {
+            font-size: 72px;
+            margin-bottom: 20px;
+            font-weight: 300;
+            letter-spacing: 2px;
+            color: #e8d4f8;
+        }
+
+        .slide-1 .subtitle {
+            font-size: 48px;
+            margin-bottom: 40px;
+            color: #c0a5d8;
+            font-weight: 300;
+        }
+
+        .slide-1 .museum {
+            font-size: 28px;
+            color: #9b7fb0;
+            margin-top: 60px;
+            font-style: italic;
+        }
+
+        /* Slide 2: Moth and Flower */
+        .slide-2 {
+            background: linear-gradient(to bottom, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+        }
+
+        .slide-2 h2 {
+            position: absolute;
+            top: 60px;
+            font-size: 48px;
+            color: #e8d4f8;
+            font-weight: 300;
+            letter-spacing: 1px;
+        }
+
+        .animation-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        svg {
+            max-width: 100%;
+            max-height: 100%;
+        }
+
+        /* Slide 3: Scent Guide */
+        .slide-3 {
+            background: linear-gradient(to bottom, #2d1b4e 0%, #1a1a3e 50%, #0f1e3e 100%);
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            padding: 80px 60px;
+        }
+
+        .slide-3 h2 {
+            font-size: 48px;
+            margin-bottom: 60px;
+            color: #e8d4f8;
+            font-weight: 300;
+            letter-spacing: 1px;
+        }
+
+        .content-wrapper {
+            display: flex;
+            gap: 80px;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+        }
+
+        .text-content {
+            flex: 1;
+            font-size: 28px;
+            line-height: 1.8;
+            color: #d0c5dd;
+        }
+
+        .text-content strong {
+            color: #e8d4f8;
+        }
+
+        .scent-visualization {
+            flex: 1;
+            height: 400px;
+        }
+
+        /* Slide 4: Pollen Transfer */
+        .slide-4 {
+            background: linear-gradient(to bottom, #0f1e3e 0%, #1a2140 50%, #2d1b4e 100%);
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            padding: 80px 60px;
+        }
+
+        .slide-4 h2 {
+            font-size: 48px;
+            margin-bottom: 60px;
+            color: #e8d4f8;
+            font-weight: 300;
+            letter-spacing: 1px;
+        }
+
+        .practical-tips {
+            font-size: 32px;
+            line-height: 2;
+            color: #d0c5dd;
+            text-align: center;
+            max-width: 1200px;
+        }
+
+        .practical-tips strong {
+            color: #f4b942;
+            font-size: 36px;
+        }
+
+        .practical-tips li {
+            list-style: none;
+            margin: 25px 0;
+            padding: 20px;
+            background: rgba(232, 212, 248, 0.1);
+            border-left: 4px solid #e8d4f8;
+            border-radius: 4px;
+        }
+
+        .practical-tips ul {
+            padding: 0;
+        }
+
+        /* Animations */
+        @keyframes flutter {
+            0% { transform: translateY(0px) rotateZ(0deg); }
+            25% { transform: translateY(-15px) rotateZ(-5deg); }
+            50% { transform: translateY(-25px) rotateZ(0deg); }
+            75% { transform: translateY(-15px) rotateZ(5deg); }
+            100% { transform: translateY(0px) rotateZ(0deg); }
+        }
+
+        @keyframes glow {
+            0%, 100% { opacity: 0.6; }
+            50% { opacity: 1; }
+        }
+
+        @keyframes floatParticle {
+            0% {
+                opacity: 0;
+                transform: translate(0, 0) scale(1);
+            }
+            50% {
+                opacity: 1;
+            }
+            100% {
+                opacity: 0;
+                transform: translate(var(--tx), var(--ty)) scale(0);
+            }
+        }
+
+        @keyframes pollen-move {
+            0% {
+                opacity: 1;
+                transform: translate(0, 0) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(var(--px), var(--py)) scale(0.3);
+            }
+        }
+
+        .moth {
+            animation: flutter 2s ease-in-out infinite;
+        }
+
+        .flower-glow {
+            animation: glow 1.5s ease-in-out infinite;
+        }
+
+        .scent-particle {
+            animation: floatParticle 2s ease-out forwards;
+        }
+
+        .pollen-grain {
+            animation: pollen-move 1.5s ease-in forwards;
+        }
+
+        /* Navigation hint */
+        .nav-hint {
+            position: absolute;
+            bottom: 20px;
+            right: 30px;
+            font-size: 14px;
+            color: #9b7fb0;
+            opacity: 0.6;
+        }
+
+        /* Slide counter */
+        .slide-counter {
+            position: absolute;
+            bottom: 20px;
+            left: 30px;
+            font-size: 18px;
+            color: #9b7fb0;
+            font-weight: 300;
+        }
+    </style>
+</head>
+<body>
+    <div class="presentation-container">
+        <!-- Slide 1: Title -->
+        <section class="slide slide-1 active">
+            <h1>The Night Shift</h1>
+            <div class="subtitle">Nocturnal Pollination</div>
+            <div class="museum">A Science Museum Presentation</div>
+            <div class="slide-counter"><span class="current">1</span> / 4</div>
+            <div class="nav-hint">→ or Space to continue</div>
+        </section>
+
+        <!-- Slide 2: Moth and Flower -->
+        <section class="slide slide-2">
+            <h2>A Moth's Moonlit Journey</h2>
+            <div class="animation-container">
+                <svg viewBox="0 0 1200 600" width="1000" height="500" style="filter: drop-shadow(0 0 20px rgba(232,212,248,0.3))">
+                    <!-- Night sky -->
+                    <defs>
+                        <radialGradient id="flowerGlow" cx="50%" cy="50%" r="50%">
+                            <stop offset="0%" style="stop-color:#fffacd;stop-opacity:0.8" />
+                            <stop offset="100%" style="stop-color:#fffacd;stop-opacity:0" />
+                        </radialGradient>
+                        <filter id="bloomGlow">
+                            <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+                            <feMerge>
+                                <feMergeNode in="coloredBlur"/>
+                                <feMergeNode in="SourceGraphic"/>
+                            </feMerge>
+                        </filter>
+                    </defs>
+
+                    <!-- Stars -->
+                    <circle cx="100" cy="80" r="1.5" fill="#fffacd" opacity="0.7"/>
+                    <circle cx="200" cy="120" r="1" fill="#fffacd" opacity="0.5"/>
+                    <circle cx="300" cy="90" r="1.2" fill="#fffacd" opacity="0.6"/>
+                    <circle cx="1100" cy="100" r="1" fill="#fffacd" opacity="0.5"/>
+                    <circle cx="950" cy="80" r="1.3" fill="#fffacd" opacity="0.7"/>
+                    <circle cx="800" cy="110" r="1" fill="#fffacd" opacity="0.5"/>
+
+                    <!-- Moon -->
+                    <circle cx="1050" cy="150" r="80" fill="#f0e68c" opacity="0.9"/>
+                    <circle cx="1050" cy="150" r="80" fill="none" stroke="#fffacd" stroke-width="2" opacity="0.3"/>
+
+                    <!-- Flower center and petals -->
+                    <g>
+                        <!-- Petals -->
+                        <ellipse cx="600" cy="280" rx="35" ry="70" fill="#f5f5f5" opacity="0.95"/>
+                        <ellipse cx="600" cy="280" rx="35" ry="70" fill="#f5f5f5" opacity="0.95" transform="rotate(72 600 280)"/>
+                        <ellipse cx="600" cy="280" rx="35" ry="70" fill="#f5f5f5" opacity="0.95" transform="rotate(144 600 280)"/>
+                        <ellipse cx="600" cy="280" rx="35" ry="70" fill="#f5f5f5" opacity="0.95" transform="rotate(216 600 280)"/>
+                        <ellipse cx="600" cy="280" rx="35" ry="70" fill="#f5f5f5" opacity="0.95" transform="rotate(288 600 280)"/>
+
+                        <!-- Flower glow -->
+                        <circle cx="600" cy="280" r="100" fill="url(#flowerGlow)" class="flower-glow"/>
+
+                        <!-- Center -->
+                        <circle cx="600" cy="280" r="20" fill="#ffd700" filter="url(#bloomGlow)"/>
+
+                        <!-- Stem -->
+                        <line x1="600" y1="350" x2="600" y2="500" stroke="#2d5016" stroke-width="6"/>
+                    </g>
+
+                    <!-- Moth -->
+                    <g class="moth">
+                        <!-- Body -->
+                        <ellipse cx="300" cy="150" rx="12" ry="25" fill="#8b7d6b"/>
+
+                        <!-- Head -->
+                        <circle cx="300" cy="125" r="10" fill="#6b6b5b"/>
+
+                        <!-- Antennae -->
+                        <path d="M 300 115 Q 285 100 280 70" stroke="#6b6b5b" stroke-width="2" fill="none"/>
+                        <path d="M 300 115 Q 315 100 320 70" stroke="#6b6b5b" stroke-width="2" fill="none"/>
+
+                        <!-- Left wings -->
+                        <path d="M 290 145 Q 250 140 240 180 Q 250 160 290 160 Z" fill="#9d8f7f" opacity="0.9"/>
+                        <path d="M 290 145 Q 230 140 210 190 Q 220 160 290 160 Z" fill="#8b7d6b" opacity="0.7"/>
+
+                        <!-- Right wings -->
+                        <path d="M 310 145 Q 350 140 360 180 Q 350 160 310 160 Z" fill="#9d8f7f" opacity="0.9"/>
+                        <path d="M 310 145 Q 370 140 390 190 Q 380 160 310 160 Z" fill="#8b7d6b" opacity="0.7"/>
+                    </g>
+                </svg>
+            </div>
+            <div class="slide-counter"><span class="current">2</span> / 4</div>
+            <div class="nav-hint">→ or Space to continue</div>
+        </section>
+
+        <!-- Slide 3: Scent Guide -->
+        <section class="slide slide-3">
+            <h2>Finding the Feast: Scent as a Guide</h2>
+            <div class="content-wrapper">
+                <div class="text-content">
+                    <p>Night-blooming flowers release <strong>fragrant molecules</strong> into the air after sunset.</p>
+                    <br>
+                    <p>The moth's sensitive <strong>antennae</strong> detect these scent particles and follow them like an invisible trail.</p>
+                    <br>
+                    <p>This chemical signal helps the moth locate flowers in complete darkness.</p>
+                </div>
+                <div class="scent-visualization">
+                    <svg viewBox="0 0 400 500" width="100%" height="100%">
+                        <!-- Flower -->
+                        <circle cx="200" cy="100" r="30" fill="#f5f5f5" opacity="0.9" filter="url(#bloomGlow)"/>
+                        <circle cx="200" cy="100" r="25" fill="#ffd700" opacity="0.8"/>
+
+                        <!-- Scent particles spreading -->
+                        <g id="scent-cloud">
+                            <circle cx="200" cy="100" r="4" fill="#c0a5d8" opacity="0.6" class="scent-particle" style="--tx: 50px; --ty: 100px; animation-delay: 0s;"/>
+                            <circle cx="200" cy="100" r="3" fill="#c0a5d8" opacity="0.6" class="scent-particle" style="--tx: -60px; --ty: 80px; animation-delay: 0.2s;"/>
+                            <circle cx="200" cy="100" r="4" fill="#c0a5d8" opacity="0.6" class="scent-particle" style="--tx: 40px; --ty: -70px; animation-delay: 0.4s;"/>
+                            <circle cx="200" cy="100" r="3" fill="#c0a5d8" opacity="0.6" class="scent-particle" style="--tx: -50px; --ty: -60px; animation-delay: 0.1s;"/>
+                            <circle cx="200" cy="100" r="4" fill="#c0a5d8" opacity="0.6" class="scent-particle" style="--tx: 70px; --ty: 30px; animation-delay: 0.3s;"/>
+                            <circle cx="200" cy="100" r="3" fill="#c0a5d8" opacity="0.6" class="scent-particle" style="--tx: -70px; --ty: 20px; animation-delay: 0.15s;"/>
+                        </g>
+
+                        <!-- Moth approaching -->
+                        <g style="animation: moth-approach 3s ease-in-out infinite;">
+                            <!-- Body -->
+                            <ellipse cx="200" cy="350" rx="8" ry="16" fill="#8b7d6b"/>
+
+                            <!-- Head -->
+                            <circle cx="200" cy="338" r="7" fill="#6b6b5b"/>
+
+                            <!-- Antennae -->
+                            <path d="M 200 332 Q 190 320 185 300" stroke="#6b6b5b" stroke-width="1.5" fill="none"/>
+                            <path d="M 200 332 Q 210 320 215 300" stroke="#6b6b5b" stroke-width="1.5" fill="none"/>
+
+                            <!-- Wings -->
+                            <path d="M 193 345 Q 170 342 160 365 Q 170 350 193 353 Z" fill="#9d8f7f" opacity="0.8"/>
+                            <path d="M 207 345 Q 230 342 240 365 Q 230 350 207 353 Z" fill="#9d8f7f" opacity="0.8"/>
+                        </g>
+
+                        <!-- Scent trail line -->
+                        <defs>
+                            <linearGradient id="scent-trail" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" style="stop-color:#e8d4f8;stop-opacity:0.5" />
+                                <stop offset="100%" style="stop-color:#e8d4f8;stop-opacity:0" />
+                            </linearGradient>
+                        </defs>
+                        <line x1="200" y1="130" x2="200" y2="340" stroke="url(#scent-trail)" stroke-width="3" stroke-dasharray="5,5" opacity="0.6"/>
+                    </svg>
+                </div>
+            </div>
+            <style>
+                @keyframes moth-approach {
+                    0%, 100% { transform: translateY(0); }
+                    50% { transform: translateY(-30px); }
+                }
+            </style>
+            <div class="slide-counter"><span class="current">3</span> / 4</div>
+            <div class="nav-hint">→ or Space to continue</div>
+        </section>
+
+        <!-- Slide 4: Pollen Transfer & Lighting -->
+        <section class="slide slide-4">
+            <h2>Pollen Transfer & Practical Action</h2>
+            <div class="content-wrapper" style="flex-direction: column; gap: 40px;">
+                <div class="scent-visualization" style="height: 250px; width: 600px;">
+                    <svg viewBox="0 0 600 300" width="100%" height="100%">
+                        <!-- First Flower -->
+                        <g>
+                            <circle cx="100" cy="80" r="20" fill="#f5f5f5" opacity="0.9" filter="url(#bloomGlow)"/>
+                            <circle cx="100" cy="80" r="15" fill="#ffd700" opacity="0.8"/>
+                            <line x1="100" y1="100" x2="100" y2="200" stroke="#2d5016" stroke-width="5"/>
+                        </g>
+
+                        <!-- Moth path -->
+                        <path d="M 50 150 Q 150 50 250 150 Q 350 50 450 150" stroke="none" fill="none"/>
+                        <g style="animation: moth-travel 4s ease-in-out infinite;">
+                            <ellipse cx="100" cy="150" rx="8" ry="16" fill="#8b7d6b"/>
+                            <circle cx="100" cy="138" r="7" fill="#6b6b5b"/>
+                            <path d="M 100 132 Q 90 120 85 100" stroke="#6b6b5b" stroke-width="1.5" fill="none"/>
+                            <path d="M 100 132 Q 110 120 115 100" stroke="#6b6b5b" stroke-width="1.5" fill="none"/>
+                            <path d="M 93 143 Q 70 140 60 165 Q 70 150 93 151 Z" fill="#9d8f7f" opacity="0.8"/>
+                            <path d="M 107 143 Q 130 140 140 165 Q 130 150 107 151 Z" fill="#9d8f7f" opacity="0.8"/>
+                        </g>
+
+                        <!-- Pollen grains transfer animation -->
+                        <g id="pollen-transfer">
+                            <circle cx="100" cy="80" r="2" fill="#f4b942" class="pollen-grain" style="--px: 350px; --py: -80px; animation-delay: 0s;"/>
+                            <circle cx="100" cy="80" r="2" fill="#f4b942" class="pollen-grain" style="--px: 350px; --py: -70px; animation-delay: 0.3s;"/>
+                            <circle cx="100" cy="80" r="2" fill="#f4b942" class="pollen-grain" style="--px: 350px; --py: -60px; animation-delay: 0.6s;"/>
+                            <circle cx="100" cy="80" r="2" fill="#f4b942" class="pollen-grain" style="--px: 340px; --py: -75px; animation-delay: 0.1s;"/>
+                        </g>
+
+                        <!-- Second Flower -->
+                        <g>
+                            <circle cx="450" cy="80" r="20" fill="#f5f5f5" opacity="0.9" filter="url(#bloomGlow)"/>
+                            <circle cx="450" cy="80" r="15" fill="#ffd700" opacity="0.8"/>
+                            <line x1="450" y1="100" x2="450" y2="200" stroke="#2d5016" stroke-width="5"/>
+                        </g>
+
+                        <!-- Pollen received -->
+                        <circle cx="450" cy="80" r="3" fill="#f4b942" opacity="0.6" style="animation: pollen-received 2s ease-out infinite; animation-delay: 1.5s;"/>
+                    </svg>
+                </div>
+
+                <div style="text-align: center;">
+                    <ul class="practical-tips">
+                        <li><strong>Reduce outdoor lighting at night</strong> to protect nocturnal pollinators</li>
+                        <li>Use motion-sensors or timers on lights when possible</li>
+                        <li>Choose amber/red bulbs over bright white lights</li>
+                        <li>Plant night-blooming flowers in your garden</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="slide-counter"><span class="current">4</span> / 4</div>
+            <div class="nav-hint">← or Shift+Space for previous</div>
+        </section>
+    </div>
+
+    <style>
+        @keyframes moth-travel {
+            0% { transform: translate(0, 0); }
+            25% { transform: translate(100px, -100px); }
+            50% { transform: translate(350px, 0); }
+            75% { transform: translate(100px, 100px); }
+            100% { transform: translate(0, 0); }
+        }
+
+        @keyframes pollen-received {
+            0% { opacity: 0; transform: scale(0.5); }
+            50% { opacity: 1; transform: scale(1.2); }
+            100% { opacity: 0.6; transform: scale(1); }
+        }
+    </style>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+
+        function updateCounter() {
+            const counter = document.querySelector('.slide-counter .current');
+            if (counter) counter.textContent = currentSlide + 1;
+        }
+
+        function showSlide(n) {
+            slides.forEach(slide => slide.classList.remove('active'));
+            slides[n].classList.add('active');
+            updateCounter();
+        }
+
+        function nextSlide() {
+            if (currentSlide < totalSlides - 1) {
+                currentSlide++;
+                showSlide(currentSlide);
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlide > 0) {
+                currentSlide--;
+                showSlide(currentSlide);
+            }
+        }
+
+        function firstSlide() {
+            currentSlide = 0;
+            showSlide(currentSlide);
+        }
+
+        function lastSlide() {
+            currentSlide = totalSlides - 1;
+            showSlide(currentSlide);
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ' || e.code === 'PageDown') {
+                e.preventDefault();
+                nextSlide();
+            } else if (e.key === 'ArrowLeft' || e.code === 'PageUp') {
+                if (e.shiftKey || e.code === 'PageUp') {
+                    e.preventDefault();
+                    prevSlide();
+                }
+            } else if (e.code === 'Home') {
+                e.preventDefault();
+                firstSlide();
+            } else if (e.code === 'End') {
+                e.preventDefault();
+                lastSlide();
+            }
+        });
+
+        showSlide(0);
+    </script>
+</body>
+</html>

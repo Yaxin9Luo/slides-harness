@@ -1,0 +1,725 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Night Shift — Nocturnal Pollination</title>
+<style>
+:root{
+  --ink:#070b1f;
+  --moon:#f4ecd6;
+  --text:#dfe3f7;
+  --muted:#9aa3cf;
+  --pollen:#f5c445;
+  --scent:#cdb8ff;
+  --lamp:#ffd27a;
+  --serif:"Bodoni 72","Didot","Bodoni MT","Playfair Display",Georgia,"Times New Roman",serif;
+  --sans:"Avenir Next","Avenir","Segoe UI","Helvetica Neue",Arial,sans-serif;
+  --mono:"SF Mono","Menlo","Consolas","Courier New",monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#03050f}
+#viewport{position:fixed;inset:0;overflow:hidden}
+#stage{
+  position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;
+  transform-origin:0 0;color:var(--text);font-family:var(--sans);
+  background:
+    radial-gradient(1300px 820px at 80% 16%, rgba(78,92,170,.34), transparent 62%),
+    radial-gradient(900px 600px at 8% 100%, rgba(40,70,90,.30), transparent 70%),
+    linear-gradient(180deg,#090e2a 0%,#0c1234 45%,#101a3d 78%,#0a0f25 100%);
+}
+#sky{position:absolute;inset:0;width:1920px;height:1080px}
+#sky circle{fill:#fff}
+.twinkle{animation:tw 4.5s ease-in-out infinite}
+@keyframes tw{50%{opacity:.2}}
+
+/* ---------- slides ---------- */
+.slide{position:absolute;inset:0;display:none}
+.slide.active{display:block;animation:slideIn .7s ease both}
+@keyframes slideIn{from{opacity:0}to{opacity:1}}
+.scene{position:absolute;left:0;top:0;width:1920px;height:1080px}
+
+.log{font-family:var(--mono);font-size:22px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:18px}
+.log .clock{color:var(--ink);background:var(--pollen);padding:6px 12px 5px;border-radius:6px;letter-spacing:.08em;font-weight:700}
+h1,h2{font-family:var(--serif);font-weight:400;margin:0;color:var(--moon);text-shadow:0 4px 40px rgba(0,0,0,.55)}
+h1{font-size:176px;line-height:.9;letter-spacing:-.01em}
+h2{font-size:92px;line-height:1;letter-spacing:-.005em}
+h1 em,h2 em{font-style:italic;color:var(--pollen)}
+p{margin:0}
+.lead{font-size:33px;line-height:1.45;color:var(--text);text-shadow:0 2px 18px rgba(0,0,0,.6)}
+.copy{position:absolute}
+
+/* ---------- shared chrome ---------- */
+#shiftlog{position:absolute;top:38px;right:60px;z-index:20;display:flex;align-items:center;gap:12px;font-family:var(--mono);font-size:18px;letter-spacing:.12em;color:rgba(223,227,247,.45)}
+#shiftlog .tagline{margin-right:10px;text-transform:uppercase}
+#shiftlog button{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;padding:8px 4px;color:rgba(223,227,247,.45);transition:color .3s}
+#shiftlog button .dot{width:12px;height:12px;border-radius:50%;border:2px solid currentColor;transition:background .3s, box-shadow .3s}
+#shiftlog button.on{color:var(--pollen)}
+#shiftlog button.on .dot{background:currentColor;box-shadow:0 0 14px currentColor}
+#shiftlog .rule{width:30px;height:1px;background:rgba(223,227,247,.22)}
+
+/* ---------- moth ---------- */
+.moth .fw{fill:url(#wingGrad);stroke:rgba(70,50,30,.55);stroke-width:1.2}
+.moth .hw{fill:url(#hindGrad);stroke:rgba(70,50,30,.45);stroke-width:1}
+.moth .band{fill:none;stroke:rgba(110,80,50,.45);stroke-width:3;stroke-linecap:round}
+.moth .spot{fill:rgba(90,64,40,.55)}
+.moth .abdomen{fill:#cdb490}
+.moth .stripes{fill:none;stroke:rgba(90,65,40,.55);stroke-width:2.5}
+.moth .thorax{fill:#b99d78}
+.moth .head{fill:#a38763}
+.moth .antenna{fill:none;stroke:#e7d7b5;stroke-width:2.2;stroke-linecap:round}
+.moth .antenna.f{stroke-width:6;stroke-dasharray:1.4 2.6;opacity:.7}
+.moth .proboscis{stroke:#f0d08a;stroke-width:2.4;stroke-linecap:round}
+.moth .moth-pollen circle{fill:var(--pollen)}
+
+/* ---------- flower ---------- */
+.petal{stroke:rgba(196,186,232,.65);stroke-width:1.5}
+.vein{fill:none;stroke:rgba(176,166,220,.38);stroke-width:2;stroke-linecap:round}
+.filament{stroke:#ece5bf;stroke-width:3;stroke-linecap:round}
+.anther{fill:var(--pollen)}
+.stigma-style{stroke:#cfe0a0;stroke-width:4}
+.stigma-tip{fill:#d6e6a8}
+.stigma-glow{fill:url(#pollenGlow)}
+.fglow{transform-box:fill-box;transform-origin:center;animation:breathe 5s ease-in-out infinite;opacity:.75;transition:opacity .8s}
+.fglow.visited{opacity:1}
+@keyframes breathe{50%{transform:scale(1.08)}}
+.stem{fill:none;stroke:#2c5546;stroke-width:9;stroke-linecap:round}
+.leaf{fill:#1e4034}
+.ground{fill:#060918}
+.grass{fill:none;stroke:#0d1a24;stroke-width:5;stroke-linecap:round}
+.flight{fill:none;stroke:none}
+
+.callout{position:absolute;font-family:var(--mono);font-size:22px;letter-spacing:.08em;color:var(--moon);text-transform:uppercase;white-space:nowrap}
+.callout b{color:var(--pollen);font-weight:700}
+.fade{opacity:0;transition:opacity .6s, transform .6s;transform:translateY(8px)}
+.fade.on{opacity:1;transform:none}
+
+/* ---------- slide 1 ---------- */
+.s1-copy{left:110px;top:150px;width:860px}
+.s1-copy h1{margin:46px 0 34px}
+.s1-copy .sub{font-family:var(--serif);font-style:italic;font-size:46px;color:var(--moon);margin-bottom:34px}
+.s1-copy .lead{width:760px}
+.hint{position:absolute;left:110px;bottom:56px;font-family:var(--mono);font-size:19px;letter-spacing:.16em;text-transform:uppercase;color:rgba(223,227,247,.45)}
+.hint kbd{font-family:inherit;border:1px solid rgba(223,227,247,.35);border-radius:5px;padding:2px 9px;margin:0 4px}
+
+/* ---------- slide 2 ---------- */
+.s2-copy{left:110px;top:104px;width:800px}
+.s2-copy h2{margin:28px 0 26px}
+.s2-copy .lead{font-size:31px}
+.breeze{left:930px;top:404px;color:var(--scent)}
+.plumeband{position:absolute;left:0;right:0;bottom:0;height:250px;background:linear-gradient(180deg,rgba(6,9,24,0),rgba(6,9,24,.88) 38%)}
+.steps{position:absolute;left:110px;right:110px;display:grid;gap:26px}
+.s2-steps{bottom:46px;grid-template-columns:repeat(4,1fr)}
+.step{position:relative;padding:20px 24px 22px 24px;border-radius:16px;border:1px solid rgba(244,236,214,.13);background:rgba(12,17,46,.72);transition:border-color .5s, background .5s, transform .5s, opacity .5s;opacity:.55}
+.step .n{display:inline-block;font-family:var(--serif);font-size:36px;line-height:1;color:var(--muted);margin-right:12px;vertical-align:-3px;transition:color .5s}
+.step h3{margin:0 0 8px;font-size:27px;font-weight:600;color:var(--moon);letter-spacing:.01em;white-space:nowrap}
+.step p{font-size:24px;line-height:1.38;color:var(--text)}
+.step.on{opacity:1}
+.step.now{border-color:rgba(245,196,69,.75);background:rgba(28,30,60,.86);transform:translateY(-6px)}
+.step.now .n,.step.on .n{color:var(--pollen)}
+.marker circle{fill:rgba(9,13,38,.85);stroke:var(--pollen);stroke-width:2.5}
+.marker text{fill:var(--pollen);font-family:var(--serif);font-size:24px;text-anchor:middle;dominant-baseline:central}
+.marker{opacity:0;transition:opacity .5s}
+.marker.on{opacity:1}
+.puff{transform-box:fill-box;transform-origin:center;animation:drift 10s linear infinite;opacity:0}
+@keyframes drift{
+  0%{transform:translate(0,0) scale(.35);opacity:0}
+  8%{opacity:.7}
+  50%{transform:translate(-720px,var(--y1)) scale(1.5);opacity:.45}
+  100%{transform:translate(-1500px,var(--y2)) scale(2.7);opacity:0}
+}
+.ribbon{fill:none;stroke:url(#ribbonGrad);stroke-width:3;stroke-linecap:round;stroke-dasharray:90 50;animation:flow 2.6s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-280}}
+.trail{fill:none;stroke:rgba(245,196,69,.45);stroke-width:2.5;stroke-linecap:round}
+
+/* ---------- slide 3 ---------- */
+.s3-copy{left:110px;top:96px;width:900px}
+.s3-copy h2{margin:26px 0 18px}
+.s3-copy .lead{font-size:31px}
+.s3-steps{top:806px;grid-template-columns:repeat(3,1fr);gap:30px}
+.s3-steps .step p{font-size:25px}
+.tag{position:absolute;transform:translate(-50%,8px);font-family:var(--mono);font-size:21px;letter-spacing:.1em;text-transform:uppercase;padding:7px 16px;border-radius:999px;border:1px solid rgba(245,196,69,.6);color:var(--pollen);background:rgba(9,13,38,.8);opacity:0;transition:opacity .5s, transform .5s;white-space:nowrap}
+.tag.on{opacity:1;transform:translate(-50%,0)}
+.flabel{position:absolute;transform:translateX(-50%);font-family:var(--serif);font-style:italic;font-size:30px;color:rgba(244,236,214,.7)}
+#s3-particles circle{fill:var(--pollen)}
+
+/* ---------- slide 4 ---------- */
+.s4-copy{left:110px;top:92px;width:830px}
+.s4-copy h2{margin:26px 0 24px;font-size:88px}
+.s4-copy .lead{font-size:31px;margin-bottom:30px}
+.s4-copy .lead strong{color:var(--pollen);font-weight:600}
+.tips{list-style:none;margin:0 0 34px;padding:0;display:grid;gap:18px}
+.tips li{display:grid;grid-template-columns:58px 1fr;align-items:start;font-size:26px;line-height:1.38}
+.tips li svg{width:42px;height:42px;margin-top:2px}
+.tips b{display:block;color:var(--moon);font-size:28px;font-weight:600;margin-bottom:2px}
+.switch-row{display:flex;align-items:center;gap:24px}
+.switch{position:relative;width:132px;height:64px;border-radius:999px;border:2px solid rgba(244,236,214,.4);background:#1a2048;cursor:pointer;padding:0;transition:background .4s,border-color .4s}
+.switch .knob{position:absolute;top:6px;left:6px;width:48px;height:48px;border-radius:50%;background:#59608a;transition:left .4s cubic-bezier(.5,1.6,.5,1), background .4s, box-shadow .4s}
+.lit .switch{background:#4b3a1a;border-color:var(--lamp)}
+.lit .switch .knob{left:74px;background:var(--lamp);box-shadow:0 0 22px var(--lamp)}
+.sw-label{font-family:var(--mono);font-size:19px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.sw-state{font-family:var(--serif);font-size:40px;color:var(--moon)}
+.sw-hint{font-family:var(--mono);font-size:19px;letter-spacing:.12em;text-transform:uppercase;color:rgba(223,227,247,.5);margin-left:8px}
+.demo-caption{position:absolute;left:1000px;width:840px;bottom:44px;text-align:center;font-family:var(--serif);font-style:italic;font-size:34px;color:var(--moon);text-shadow:0 2px 16px rgba(0,0,0,.8)}
+.lampglow,.cone,.skyveil{transition:opacity 1s ease}
+.lampglow,.cone{opacity:0}
+.skyveil{fill:#2b2433;opacity:0}
+.lit .lampglow{opacity:1}
+.lit .cone{opacity:1}
+.lit .skyveil{opacity:.55}
+.bulb{fill:#4a4f6e;transition:fill .5s}
+.lit .bulb{fill:#fff3cf}
+.lamp-metal{fill:#1c2138;stroke:#3a4166;stroke-width:2}
+
+@media (prefers-reduced-motion: reduce){
+  .slide.active{animation:none}
+  .twinkle,.fglow{animation:none}
+  .puff,.ribbon{animation-play-state:paused}
+}
+</style>
+</head>
+<body>
+<!-- shared paint servers (kept rendered, zero size) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="petalGrad" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#d8d0ef"/><stop offset=".38" stop-color="#f3f0f8"/><stop offset="1" stop-color="#ffffff"/>
+    </linearGradient>
+    <radialGradient id="petalGlow">
+      <stop offset="0" stop-color="#fffbe8" stop-opacity=".5"/><stop offset=".5" stop-color="#e9e4ff" stop-opacity=".14"/><stop offset="1" stop-color="#e9e4ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="throatGrad">
+      <stop offset="0" stop-color="#d6e394"/><stop offset=".7" stop-color="#eef2c8"/><stop offset="1" stop-color="#f7f5e6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="wingGrad" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f2e7cd"/><stop offset="1" stop-color="#b39978"/>
+    </linearGradient>
+    <linearGradient id="hindGrad" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#dcc6a2"/><stop offset="1" stop-color="#a78a69"/>
+    </linearGradient>
+    <radialGradient id="mothHalo">
+      <stop offset="0" stop-color="#ffecbe" stop-opacity=".26"/><stop offset="1" stop-color="#ffecbe" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="moonHalo">
+      <stop offset="0" stop-color="#f4ecd6" stop-opacity=".32"/><stop offset=".38" stop-color="#c9c8f0" stop-opacity=".1"/><stop offset="1" stop-color="#c9c8f0" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="moonFace" cx=".42" cy=".38" r=".7">
+      <stop offset="0" stop-color="#fffbf0"/><stop offset=".7" stop-color="#efe5c8"/><stop offset="1" stop-color="#d6c9a4"/>
+    </radialGradient>
+    <radialGradient id="puffGrad">
+      <stop offset="0" stop-color="#d7c6ff" stop-opacity=".55"/><stop offset="1" stop-color="#b9a3ff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ribbonGrad" gradientUnits="userSpaceOnUse" x1="1560" y1="0" x2="60" y2="0">
+      <stop offset="0" stop-color="#dccdff" stop-opacity=".8"/><stop offset="1" stop-color="#b9a3ff" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="lampGlow">
+      <stop offset="0" stop-color="#fff0c4" stop-opacity=".75"/><stop offset=".18" stop-color="#ffd27a" stop-opacity=".35"/><stop offset=".55" stop-color="#ffb75a" stop-opacity=".1"/><stop offset="1" stop-color="#ffb75a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="coneGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffd98a" stop-opacity=".32"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="pollenGlow">
+      <stop offset="0" stop-color="#fff0b0"/><stop offset=".35" stop-color="#f5c445" stop-opacity=".9"/><stop offset="1" stop-color="#f5c445" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+</svg>
+
+<div id="viewport">
+<div id="stage">
+  <svg id="sky" viewBox="0 0 1920 1080" aria-hidden="true"></svg>
+
+  <nav id="shiftlog" aria-label="Slides">
+    <span class="tagline">Shift log</span>
+    <button data-go="0" aria-label="Slide 1: Clocking in"><span class="dot"></span>21:40</button><span class="rule"></span>
+    <button data-go="1" aria-label="Slide 2: Following the scent"><span class="dot"></span>23:10</button><span class="rule"></span>
+    <button data-go="2" aria-label="Slide 3: Making the delivery"><span class="dot"></span>01:30</button><span class="rule"></span>
+    <button data-go="3" aria-label="Slide 4: Lights out"><span class="dot"></span>04:50</button>
+  </nav>
+
+  <!-- ================= SLIDE 1 ================= -->
+  <section class="slide" id="s1" aria-label="The Night Shift: introduction">
+    <svg class="scene" viewBox="0 0 1920 1080" aria-hidden="true">
+      <circle cx="1580" cy="250" r="340" fill="url(#moonHalo)"/>
+      <circle cx="1580" cy="250" r="118" fill="url(#moonFace)"/>
+      <g fill="#c9bb94" opacity=".35">
+        <circle cx="1545" cy="222" r="22"/><circle cx="1612" cy="282" r="15"/><circle cx="1600" cy="205" r="9"/><circle cx="1552" cy="300" r="11"/>
+      </g>
+      <path class="ground" d="M0 950 C 320 900 640 950 960 930 C 1280 910 1560 960 1920 915 L1920 1080 L0 1080Z"/>
+      <path class="grass" d="M980 1080 q10 -70 -18 -120 M1010 1080 q-4 -60 20 -100 M1700 1080 q6 -80 -22 -130 M1740 1080 q0 -60 26 -96 M1100 1080 q8 -50 -12 -84"/>
+      <path class="stem" d="M1330 660 C 1316 790 1282 900 1296 1080"/>
+      <path class="leaf" d="M1302 900 C 1240 850 1170 860 1130 900 C 1190 930 1260 930 1302 900Z"/>
+      <path class="leaf" d="M1310 830 C 1370 780 1440 790 1480 820 C 1420 860 1350 860 1310 830Z"/>
+      <path class="stem" d="M1470 1080 C 1470 1000 1480 960 1500 920" style="stroke-width:6"/>
+      <path d="M1500 920 C 1486 880 1496 846 1512 830 C 1528 850 1528 890 1500 920Z" fill="#e9e3f3" opacity=".85"/>
+      <line x1="1462" y1="830" x2="1530" y2="902" stroke="rgba(244,236,214,.45)" stroke-width="1.5"/>
+      <g id="s1-flower" transform="translate(1330 640) scale(1.5)"></g>
+      <path id="s1-in" class="flight"/>
+      <path id="s1-out" class="flight"/>
+      <g id="s1-moth"></g>
+    </svg>
+    <div class="copy s1-copy">
+      <div class="log"><span class="clock">21:40</span>Clocking in · A gallery talk</div>
+      <h1>The Night<br><em>Shift</em></h1>
+      <p class="sub">How moths pollinate flowers after dark</p>
+      <p class="lead">As daytime pollinators settle down, a different crew clocks in. Meet our night worker — a moth — and its destination: a pale flower that opens in the evening.</p>
+    </div>
+    <div class="callout" style="left:1540px;top:898px">Pale petals stand out<br><b>in moonlight</b></div>
+    <div class="callout fade" id="s1-mothlabel" style="left:960px;top:388px">Night visitor: <b>a moth</b></div>
+    <div class="hint">Press <kbd>→</kbd> to start the shift</div>
+  </section>
+
+  <!-- ================= SLIDE 2 ================= -->
+  <section class="slide" id="s2" aria-label="Following the scent">
+    <svg class="scene" viewBox="0 0 1920 1080" aria-hidden="true">
+      <path class="ground" d="M0 1000 C 420 960 900 1000 1300 980 C 1600 965 1760 990 1920 975 L1920 1080 L0 1080Z"/>
+      <path class="stem" d="M1560 590 C 1580 760 1610 900 1600 1080"/>
+      <path class="leaf" d="M1594 820 C 1650 770 1730 780 1770 810 C 1710 850 1640 850 1594 820Z"/>
+      <g id="s2-ribbons"></g>
+      <g id="s2-puffs"></g>
+      <g id="s2-flower" transform="translate(1560 560) scale(1.1)"></g>
+      <path id="s2-path" class="trail"/>
+      <g id="s2-markers"></g>
+      <g id="s2-moth"></g>
+    </svg>
+    <div class="copy s2-copy">
+      <div class="log"><span class="clock">23:10</span>Following the scent</div>
+      <h2>Scent draws <em>the map</em></h2>
+      <p class="lead">Many night-blooming flowers release a strong fragrance in the evening. In the dark, that scent can guide a moth from a distance.</p>
+    </div>
+    <div class="callout breeze">← The breeze carries the scent</div>
+    <div class="plumeband"></div>
+    <div class="steps s2-steps">
+      <div class="step" data-i="0"><h3><span class="n">1</span>Catches a whiff</h3><p>Scent drifts downwind. The moth's feathery antennae pick it up.</p></div>
+      <div class="step" data-i="1"><h3><span class="n">2</span>Turns into the breeze</h3><p>It flies upwind — toward where the scent is coming from.</p></div>
+      <div class="step" data-i="2"><h3><span class="n">3</span>Zigzags in the trail</h3><p>The scent trail is patchy, so the moth weaves side to side to stay in it.</p></div>
+      <div class="step" data-i="3"><h3><span class="n">4</span>Finds the flower</h3><p>Close up, the pale petals help it home in on the nectar.</p></div>
+    </div>
+  </section>
+
+  <!-- ================= SLIDE 3 ================= -->
+  <section class="slide" id="s3" aria-label="Making the delivery">
+    <svg class="scene" viewBox="0 0 1920 1080" aria-hidden="true">
+      <path class="stem" d="M600 580 C 590 700 610 760 600 840"/>
+      <path class="leaf" d="M598 740 C 540 700 470 710 440 740 C 500 770 560 770 598 740Z"/>
+      <path class="stem" d="M1360 580 C 1372 700 1350 760 1362 840"/>
+      <path class="leaf" d="M1362 730 C 1420 690 1490 700 1520 730 C 1460 760 1400 760 1362 730Z"/>
+      <path d="M720 600 C 900 560 1060 560 1240 600" fill="none" stroke="rgba(244,236,214,.16)" stroke-width="2" stroke-dasharray="6 12"/>
+      <g id="s3-flowerA" transform="translate(600 560) scale(.95)"></g>
+      <g id="s3-flowerB" transform="translate(1360 560) scale(.95)"></g>
+      <path id="s3-in" class="flight"/>
+      <path id="s3-ab" class="flight"/>
+      <path id="s3-out" class="flight"/>
+      <g id="s3-particles"></g>
+      <g id="s3-moth"></g>
+    </svg>
+    <div class="copy s3-copy">
+      <div class="log"><span class="clock">01:30</span>Making the delivery</div>
+      <h2>Pollen hitches <em>a ride</em></h2>
+      <p class="lead">The moth comes for nectar. Moving pollen is a side effect.</p>
+    </div>
+    <div class="flabel" style="left:600px;top:338px">Flower A</div>
+    <div class="flabel" style="left:1360px;top:338px">Flower B</div>
+    <div class="tag" id="s3-tagA" style="left:600px;top:716px">Pollen picked up</div>
+    <div class="tag" id="s3-tagB" style="left:1360px;top:716px">Pollen delivered ✓</div>
+    <div class="steps s3-steps">
+      <div class="step" data-i="0"><h3><span class="n">1</span>Sip and brush</h3><p>While the moth drinks nectar, it brushes the flower's anthers. Sticky pollen grains cling to its body.</p></div>
+      <div class="step" data-i="1"><h3><span class="n">2</span>Fly to the next flower</h3><p>It moves on to another flower of the same kind — still dusted with pollen.</p></div>
+      <div class="step" data-i="2"><h3><span class="n">3</span>Drop off pollen</h3><p>Some grains rub off onto the stigma. That's pollination: the flower can begin making seeds.</p></div>
+    </div>
+  </section>
+
+  <!-- ================= SLIDE 4 ================= -->
+  <section class="slide lit" id="s4" aria-label="Lights out: what you can do">
+    <svg class="scene" viewBox="0 0 1920 1080" aria-hidden="true">
+      <rect class="skyveil" x="0" y="0" width="1920" height="1080"/>
+      <circle class="lampglow" cx="1480" cy="300" r="820" fill="url(#lampGlow)"/>
+      <path class="cone" d="M1452 330 L1508 330 L1900 1000 L1060 1000Z" fill="url(#coneGrad)"/>
+      <path class="ground" d="M960 990 C 1200 960 1500 985 1920 965 L1920 1080 L960 1080Z"/>
+      <rect class="lamp-metal" x="1471" y="340" width="18" height="660"/>
+      <path class="lamp-metal" d="M1440 262 L1520 262 L1500 240 L1460 240Z"/>
+      <rect x="1446" y="262" width="68" height="70" rx="6" fill="rgba(255,240,200,.08)" stroke="#3a4166" stroke-width="3"/>
+      <circle class="bulb" cx="1480" cy="298" r="20"/>
+      <rect class="lamp-metal" x="1440" y="330" width="80" height="12" rx="3"/>
+      <path class="stem" d="M1130 740 C 1122 840 1140 920 1130 990" style="stroke-width:7"/>
+      <path class="stem" d="M1350 900 C 1342 940 1356 970 1350 1000" style="stroke-width:7"/>
+      <path class="stem" d="M1730 780 C 1740 860 1722 930 1734 990" style="stroke-width:7"/>
+      <path class="leaf" d="M1132 880 C 1090 850 1040 856 1016 880 C 1060 902 1104 902 1132 880Z"/>
+      <path class="leaf" d="M1732 880 C 1774 850 1824 856 1848 880 C 1804 902 1760 902 1732 880Z"/>
+      <g id="s4-f0" transform="translate(1130 720) scale(.6)"></g>
+      <g id="s4-f1" transform="translate(1350 880) scale(.6)"></g>
+      <g id="s4-f2" transform="translate(1730 760) scale(.6)"></g>
+      <g id="s4-moths"></g>
+    </svg>
+    <div class="copy s4-copy">
+      <div class="log"><span class="clock">04:50</span>Lights out</div>
+      <h2>Lights out for<br><em>the night shift</em></h2>
+      <p class="lead">Bright outdoor lights can draw moths away from flowers. <strong>Tonight, switch off the outdoor lights you don't need.</strong></p>
+      <ul class="tips">
+        <li><svg viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="18" fill="none" stroke="#f5c445" stroke-width="2.5"/><path d="M21 9v12" stroke="#f5c445" stroke-width="3" stroke-linecap="round"/><path d="M13.5 15a10 10 0 1 0 15 0" fill="none" stroke="#f5c445" stroke-width="2.5" stroke-linecap="round"/></svg>
+          <div><b>Switch off</b>Garden, porch and decorative lights when no one is using them.</div></li>
+        <li><svg viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="22" r="16" fill="none" stroke="#f5c445" stroke-width="2.5"/><path d="M21 13v9l6 4" fill="none" stroke="#f5c445" stroke-width="2.5" stroke-linecap="round"/></svg>
+          <div><b>Use sensors or timers</b>Light only the moments when people actually need it.</div></li>
+        <li><svg viewBox="0 0 42 42" aria-hidden="true"><path d="M9 14h24l-5-7H14Z" fill="none" stroke="#f5c445" stroke-width="2.5" stroke-linejoin="round"/><path d="M14 18l-4 16M21 18v18M28 18l4 16" stroke="#f5c445" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="3 4"/></svg>
+          <div><b>Shield it, warm it, dim it</b>Aim fixtures downward and choose warm-coloured, lower-brightness bulbs.</div></li>
+      </ul>
+      <div class="switch-row">
+        <button class="switch" id="lampSwitch" aria-pressed="true" aria-label="Toggle the outdoor light"><span class="knob"></span></button>
+        <div><div class="sw-label">Outdoor light</div><div class="sw-state" id="lampState">On</div></div>
+        <div class="sw-hint">← Try the switch</div>
+      </div>
+    </div>
+    <div class="demo-caption" id="s4-caption">Light on: the moths circle the lamp, not the flowers.</div>
+  </section>
+</div>
+</div>
+
+<script>
+(function(){
+"use strict";
+const $=(s,r=document)=>r.querySelector(s);
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+const ease=t=>(1-Math.cos(Math.PI*clamp(t)))/2;
+const lerp=(a,b,t)=>a+(b-a)*t;
+const seg=(t,a,b)=>clamp((t-a)/(b-a));
+const DEG=180/Math.PI;
+const RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* deterministic pseudo-random */
+function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+
+/* smooth path through points */
+function catmull(pts){
+  let d=`M${pts[0][0]} ${pts[0][1]}`;
+  for(let i=0;i<pts.length-1;i++){
+    const p0=pts[i-1]||pts[i],p1=pts[i],p2=pts[i+1],p3=pts[i+2]||p2;
+    const c1=[p1[0]+(p2[0]-p0[0])/6,p1[1]+(p2[1]-p0[1])/6];
+    const c2=[p2[0]-(p3[0]-p1[0])/6,p2[1]-(p3[1]-p1[1])/6];
+    d+=` C${c1[0].toFixed(1)} ${c1[1].toFixed(1)} ${c2[0].toFixed(1)} ${c2[1].toFixed(1)} ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`;
+  }
+  return d;
+}
+class Track{
+  constructor(el){this.el=el;this.len=null;}
+  L(){if(this.len===null)this.len=this.el.getTotalLength();return this.len;}
+  at(u){
+    const len=this.L(),l=clamp(u)*len,p=this.el.getPointAtLength(l);
+    const a=this.el.getPointAtLength(Math.max(0,l-2)),b=this.el.getPointAtLength(Math.min(len,l+2));
+    return {x:p.x,y:p.y,ang:Math.atan2(b.y-a.y,b.x-a.x)*DEG};
+  }
+  nearestU(pt){let best=0,bd=1e9;for(let i=0;i<=400;i++){const p=this.at(i/400),d=Math.hypot(p.x-pt[0],p.y-pt[1]);if(d<bd){bd=d;best=i/400;}}return best;}
+}
+const angTo=(a,b,k)=>{const d=((b-a)%360+540)%360-180;return a+d*k;};
+
+/* ---------- artwork generators ---------- */
+function flowerMarkup(id){
+  let p=`<circle class="fglow" r="230" fill="url(#petalGlow)"/>`;
+  for(let i=0;i<5;i++){
+    const a=i*72;
+    p+=`<path class="petal" transform="rotate(${a})" fill="url(#petalGrad)" d="M0 -6 C -60 -40 -72 -118 -22 -150 C -9 -157 9 -157 22 -150 C 72 -118 60 -40 0 -6Z"/>`;
+    p+=`<path class="vein" transform="rotate(${a})" d="M0 -16 Q -5 -80 0 -136"/>`;
+  }
+  p+=`<circle r="38" fill="url(#throatGrad)"/>`;
+  for(let i=0;i<5;i++){
+    p+=`<g transform="rotate(${i*72+36})"><line class="filament" y1="-6" y2="-46"/><ellipse class="anther" cy="-51" rx="6" ry="9"/></g>`;
+  }
+  p+=`<circle class="stigma-glow" id="${id}-stigma" r="30" opacity="0"/><line class="stigma-style" x1="0" y1="0" x2="0" y2="-4"/><circle class="stigma-tip" r="9"/>`;
+  return `<g class="flower" id="${id}">${p}</g>`;
+}
+function mothMarkup(id,s){
+  return `<g id="${id}" class="moth" style="opacity:0"><g transform="scale(${s})">
+    <ellipse rx="78" ry="70" fill="url(#mothHalo)"/>
+    <line class="proboscis" x1="24" y1="0" x2="24" y2="0"/>
+    <g class="wings">
+      <animateTransform attributeName="transform" type="scale" values="1 1;1 0.16;1 1" dur="0.15s" repeatCount="indefinite"/>
+      <path class="hw" d="M-2 -3 C -10 -26 -34 -46 -56 -40 C -60 -22 -38 -8 -8 0 Z"/>
+      <path class="hw" d="M-2 3 C -10 26 -34 46 -56 40 C -60 22 -38 8 -8 0 Z"/>
+      <path class="fw" d="M12 -4 C 8 -34 -14 -66 -44 -72 C -54 -52 -38 -24 -6 -2 Z"/>
+      <path class="fw" d="M12 4 C 8 34 -14 66 -44 72 C -54 52 -38 24 -6 2 Z"/>
+      <path class="band" d="M4 -12 C -8 -30 -22 -46 -36 -56"/>
+      <path class="band" d="M4 12 C -8 30 -22 46 -36 56"/>
+      <circle class="spot" cx="-12" cy="-40" r="5"/><circle class="spot" cx="-12" cy="40" r="5"/>
+    </g>
+    <ellipse class="abdomen" cx="-18" rx="27" ry="8"/>
+    <path class="stripes" d="M-10 -7 v14 M-20 -8 v16 M-30 -7 v14"/>
+    <ellipse class="thorax" cx="6" rx="12" ry="10"/>
+    <circle class="head" cx="20" r="7"/>
+    <path class="antenna f" d="M24 -4 C 32 -10 38 -20 41 -32"/><path class="antenna f" d="M24 4 C 32 10 38 20 41 32"/>
+    <path class="antenna" d="M24 -4 C 32 -10 38 -20 41 -32"/><path class="antenna" d="M24 4 C 32 10 38 20 41 32"/>
+    <g class="moth-pollen" opacity="0">
+      <circle cx="21" cy="-3" r="2.6"/><circle cx="25" cy="3" r="2.2"/><circle cx="10" cy="-7" r="2.5"/>
+      <circle cx="6" cy="6" r="2.7"/><circle cx="14" cy="1" r="2.1"/><circle cx="31" cy="0" r="1.9"/><circle cx="-2" cy="-2" r="2.2"/>
+    </g>
+  </g></g>`;
+}
+class Moth{
+  constructor(el,s){this.el=el;this.s=s;this.prob=el.querySelector('.proboscis');this.pollen=el.querySelector('.moth-pollen');this.x=-500;this.y=-500;this.ang=0;this.p=0;this.fresh=true;}
+  set(x,y,ang,probLocal,op){
+    this.x=x;this.y=y;this.ang=ang;
+    this.el.setAttribute('transform',`translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${ang.toFixed(1)})`);
+    this.prob.setAttribute('x2',(24+Math.max(0,probLocal)).toFixed(1));
+    this.el.style.opacity=op;
+  }
+  head(){const r=this.ang/DEG,d=27*this.s;return {x:this.x+Math.cos(r)*d,y:this.y+Math.sin(r)*d};}
+}
+function hoverPose(H,C,s){const dx=C.x-H.x,dy=C.y-H.y;return {ang:Math.atan2(dy,dx)*DEG,prob:(Math.hypot(dx,dy)-27*s)/s};}
+
+/* ---------- star field ---------- */
+(function(){
+  const r=rng(7),sky=$('#sky');let h='';
+  for(let i=0;i<170;i++){
+    const x=r()*1920,y=r()*r()*900,rad=(r()*1.4+.4).toFixed(2),o=(r()*.6+.25).toFixed(2);
+    const tw=r()<.35;
+    h+=`<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${rad}" opacity="${o}"${tw?` class="twinkle" style="animation-delay:-${(r()*4.5).toFixed(2)}s"`:''}/>`;
+  }
+  sky.innerHTML=h;
+})();
+
+/* ================= SCENE 1 ================= */
+const S1=(function(){
+  $('#s1-flower').innerHTML=flowerMarkup('f1');
+  $('#s1-moth').innerHTML=mothMarkup('m1',1.4);
+  const C={x:1330,y:640},H={x:1170,y:560},s=1.4;
+  $('#s1-in').setAttribute('d',catmull([[2040,170],[1780,200],[1500,330],[1110,330],[940,470],[1020,610],[H.x,H.y]]));
+  $('#s1-out').setAttribute('d',catmull([[H.x,H.y],[1080,470],[1010,300],[1200,140],[1480,-120]]));
+  const tin=new Track($('#s1-in')),tout=new Track($('#s1-out'));
+  const moth=new Moth($('#m1'),s),label=$('#s1-mothlabel'),hv=hoverPose(H,C,s);
+  const D=13000;
+  return {
+    enter(){moth.fresh=true;},
+    update(t,dt){
+      t=RM?6000:t%D;
+      let x,y,a,prob=0,op=1;
+      if(t<4200){const p=tin.at(ease(t/4200));x=p.x;y=p.y;a=p.ang;op=seg(t,0,500);}
+      else if(t<8200){const k=t-4200;x=H.x+Math.sin(k/260)*3;y=H.y+Math.sin(k/190)*4;a=hv.ang;prob=hv.prob*ease(seg(k,250,900))*(1-ease(seg(k,3400,3950)));}
+      else if(t<11000){const p=tout.at(ease((t-8200)/2800));x=p.x;y=p.y;a=p.ang;op=1-seg(t,10400,11000);}
+      else{x=-400;y=-400;a=0;op=0;}
+      const ang=(moth.fresh||RM)?a:angTo(moth.ang,a,1-Math.exp(-dt/90));
+      moth.fresh=false;
+      moth.set(x,y,ang,prob,op);
+      label.classList.toggle('on',t>4700&&t<8000);
+    }
+  };
+})();
+
+/* ================= SCENE 2 ================= */
+const S2=(function(){
+  const C={x:1560,y:560},s=1.1,yc=x=>560+(1560-x)*0.06;
+  $('#s2-flower').innerHTML=flowerMarkup('f2');
+  $('#s2-moth').innerHTML=mothMarkup('m2',s);
+  /* scent puffs + ribbons */
+  const r=rng(11);let ph='';const N=30;
+  for(let i=0;i<N;i++){
+    const y1=(42+(r()-.5)*90).toFixed(0),y2=(90+(r()-.5)*190).toFixed(0);
+    ph+=`<circle class="puff" cx="${C.x-50}" cy="${C.y+(r()-.5)*30}" r="${(34+r()*16).toFixed(0)}" fill="url(#puffGrad)" style="--y1:${y1}px;--y2:${y2}px;animation-delay:-${(i/N*10).toFixed(2)}s"/>`;
+  }
+  $('#s2-puffs').innerHTML=ph;
+  let rb='';
+  for(let j=0;j<3;j++){
+    const pts=[];for(let x=1500;x>=-60;x-=130){const k=(1560-x);pts.push([x,yc(x)+Math.sin(x/160+j*2.1)*(10+k*.045)+(j-1)*(8+k*.05)]);}
+    rb+=`<path class="ribbon" d="${catmull(pts)}" style="animation-delay:-${j*.8}s;opacity:${.75-j*.15}"/>`;
+  }
+  $('#s2-ribbons').innerHTML=rb;
+  /* flight path: cast below the plume, catch it, then zigzag upwind */
+  const pts=[[-120,770],[130,740],[270,780],[400,712]];
+  const n=9;
+  for(let i=0;i<n;i++){const x=540+i*(1380-540)/(n-1),amp=110*(1-i/(n-1))+16;pts.push([x,yc(x)+(i%2?-amp:amp)]);}
+  const H={x:1425,y:532};pts.push([H.x,H.y]);
+  const pathEl=$('#s2-path');pathEl.setAttribute('d',catmull(pts));
+  const track=new Track(pathEl);
+  const mk=[pts[3],pts[5],pts[9],[1468,486]];
+  $('#s2-markers').innerHTML=mk.map((p,i)=>`<g class="marker" transform="translate(${p[0]} ${p[1]-(i===3?0:46)})"><circle r="20"/><text y="1">${i+1}</text></g>`).join('');
+  const markers=[...document.querySelectorAll('#s2-markers .marker')];
+  const steps=[...document.querySelectorAll('#s2 .step')];
+  const moth=new Moth($('#m2'),s),hv=hoverPose(H,C,s);
+  let thr=null;const D=15000,FLY=10000;
+  return {
+    enter(){moth.fresh=true;},
+    update(t,dt){
+      if(!thr)thr=[track.nearestU(mk[0]),track.nearestU(mk[1]),track.nearestU(mk[2]),1];
+      t=RM?6200:t%D;
+      let x,y,a,prob=0,op=1,u;
+      if(t<FLY){const tt=t/FLY;u=lerp(tt,ease(tt),.5);const p=track.at(u);x=p.x;y=p.y;a=p.ang;op=seg(t,0,600);}
+      else{u=1;const k=t-FLY;x=H.x+Math.sin(k/250)*3;y=H.y+Math.sin(k/180)*4;a=hv.ang;
+        prob=hv.prob*ease(seg(k,200,800))*(1-ease(seg(k,2600,3100)));op=1-seg(t,13200,14200);}
+      const ang=(moth.fresh||RM)?a:angTo(moth.ang,a,1-Math.exp(-dt/80));
+      moth.fresh=false;
+      moth.set(x,y,ang,prob,op);
+      const len=track.L();
+      pathEl.style.strokeDasharray=len;pathEl.style.strokeDashoffset=len*(1-u);
+      pathEl.style.opacity=1-seg(t,13200,14200);
+      let cur=-1;
+      for(let i=0;i<4;i++){
+        const on=(i<3?u>=thr[i]-0.002:t>=FLY)&&t<14200;
+        if(on)cur=i;
+        markers[i].classList.toggle('on',on);
+        steps[i].classList.toggle('on',on);
+      }
+      steps.forEach((el,i)=>el.classList.toggle('now',i===cur));
+    }
+  };
+})();
+
+/* ================= SCENE 3 ================= */
+const S3=(function(){
+  const s=1.15,fs=.95,CA={x:600,y:560},CB={x:1360,y:560};
+  const HA={x:CA.x-125,y:CA.y-55},HB={x:CB.x-125,y:CB.y-55};
+  $('#s3-flowerA').innerHTML=flowerMarkup('fA');
+  $('#s3-flowerB').innerHTML=flowerMarkup('fB');
+  $('#s3-moth').innerHTML=mothMarkup('m3',s);
+  $('#s3-in').setAttribute('d',catmull([[-140,660],[180,720],[360,630],[HA.x,HA.y]]));
+  $('#s3-ab').setAttribute('d',catmull([[HA.x,HA.y],[560,400],[900,330],[1180,400],[HB.x,HB.y]]));
+  $('#s3-out').setAttribute('d',catmull([[HB.x,HB.y],[1440,380],[1700,320],[2080,290]]));
+  const tin=new Track($('#s3-in')),tab=new Track($('#s3-ab')),tout=new Track($('#s3-out'));
+  const moth=new Moth($('#m3'),s),hA=hoverPose(HA,CA,s),hB=hoverPose(HB,CB,s);
+  const stigmaB=$('#fB-stigma'),tagA=$('#s3-tagA'),tagB=$('#s3-tagB');
+  const steps=[...document.querySelectorAll('#s3 .step')];
+  const anthers=[];for(let i=0;i<5;i++){const a=(36+72*i)/DEG;anthers.push({x:CA.x+51*fs*Math.sin(a),y:CA.y-51*fs*Math.cos(a)});}
+  let ph='';for(let i=0;i<10;i++)ph+=`<circle r="${i<5?4:3.6}" opacity="0"/>`;
+  $('#s3-particles').innerHTML=ph;
+  const parts=[...document.querySelectorAll('#s3-particles circle')];
+  const jit=[[-8,4],[6,-6],[2,8],[-5,-4],[8,2]];
+  const D=12600;
+  return {
+    enter(){moth.fresh=true;},
+    update(t,dt){
+      t=RM?9000:t%D;
+      let x,y,a,prob=0,op=1;
+      if(t<1800){const p=tin.at(ease(t/1800));x=p.x;y=p.y;a=p.ang;op=seg(t,0,400);}
+      else if(t<4400){const k=t-1800;x=HA.x+Math.sin(k/240)*3;y=HA.y+Math.sin(k/170)*4;a=hA.ang;prob=hA.prob*ease(seg(k,150,700))*(1-ease(seg(k,2100,2550)));}
+      else if(t<7000){const p=tab.at(ease((t-4400)/2600));x=p.x;y=p.y;a=p.ang;}
+      else if(t<9600){const k=t-7000;x=HB.x+Math.sin(k/240)*3;y=HB.y+Math.sin(k/170)*4;a=hB.ang;prob=hB.prob*ease(seg(k,150,700))*(1-ease(seg(k,2100,2550)));}
+      else if(t<11200){const p=tout.at(ease((t-9600)/1600));x=p.x;y=p.y;a=p.ang;op=1-seg(t,10800,11200);}
+      else{x=-400;y=-400;a=0;op=0;}
+      const ang=(moth.fresh||RM)?a:angTo(moth.ang,a,1-Math.exp(-dt/80));
+      moth.fresh=false;
+      moth.set(x,y,ang,prob,op);
+      /* pollen on the moth: picked up at A, partly left at B */
+      const pol=t<7000?seg(t,2600,3800):1-.65*seg(t,7600,8800);
+      moth.pollen.setAttribute('opacity',(pol*(t<11200?1:0)).toFixed(3));
+      /* stigma of flower B lights up as pollen lands */
+      stigmaB.setAttribute('opacity',(seg(t,7700,8900)*(1-seg(t,11400,12400))).toFixed(3));
+      /* flying grains */
+      const hd=moth.head();
+      for(let i=0;i<10;i++){
+        const c=parts[i];let p,from,to;
+        if(i<5){p=seg(t,2300+i*190,3300+i*190);from=anthers[i];to={x:hd.x+jit[i][0]*.6,y:hd.y+jit[i][1]*.6};}
+        else{const j=i-5;p=seg(t,7500+j*190,8500+j*190);from={x:hd.x+jit[j][0]*.6,y:hd.y+jit[j][1]*.6};to={x:CB.x+jit[j][0],y:CB.y+jit[j][1]};}
+        const e=ease(p);
+        c.setAttribute('cx',lerp(from.x,to.x,e).toFixed(1));
+        c.setAttribute('cy',(lerp(from.y,to.y,e)-Math.sin(Math.PI*p)*14).toFixed(1));
+        c.setAttribute('opacity',(p>0&&p<1?Math.sin(Math.PI*p)*.95+.05:0).toFixed(3));
+      }
+      tagA.classList.toggle('on',t>3800&&t<11600);
+      tagB.classList.toggle('on',t>8800&&t<12000);
+      const cur=t<1800?-1:t<4400?0:t<7000?1:t<11600?2:-1;
+      steps.forEach((el,i)=>{el.classList.toggle('now',i===cur);el.classList.toggle('on',cur>=0&&i<=cur);});
+    }
+  };
+})();
+
+/* ================= SCENE 4 ================= */
+const S4=(function(){
+  const slide=$('#s4'),L={x:1480,y:298},fs=.6,ms=.8;
+  const F=[{x:1130,y:720},{x:1350,y:880},{x:1730,y:760}];
+  F.forEach((f,i)=>{$('#s4-f'+i).innerHTML=flowerMarkup('f4'+i);});
+  const glows=F.map((f,i)=>$('#f4'+i+' .fglow'));
+  const Hs=F.map(f=>({x:f.x-80,y:f.y-36}));
+  const poses=F.map((f,i)=>hoverPose(Hs[i],f,ms));
+  $('#s4-moths').innerHTML=[0,1,2].map(i=>mothMarkup('m4'+i,ms)).join('');
+  const orbit=[{r:92,w:2.7,ph:0},{r:132,w:-2.2,ph:2.1},{r:168,w:1.9,ph:4.2}];
+  const moths=[0,1,2].map(i=>new Moth($('#m4'+i),ms));
+  const sw=$('#lampSwitch'),state=$('#lampState'),cap=$('#s4-caption');
+  let lit=true,auto=true,last=0,now=0;
+  function setLit(v){
+    lit=v;slide.classList.toggle('lit',v);sw.setAttribute('aria-pressed',String(v));
+    state.textContent=v?'On':'Off';
+    cap.textContent=v?'Light on: the moths circle the lamp, not the flowers.':'Light off: the moths return to the flowers.';
+  }
+  sw.addEventListener('mousedown',e=>e.preventDefault());
+  sw.addEventListener('click',()=>{auto=false;setLit(!lit);last=now;});
+  function orbitPt(i,t){
+    const o=orbit[i],ts=t/1000,th=o.ph+o.w*ts,rr=o.r*(1+.22*Math.sin(ts*2.3+i));
+    return {x:L.x+Math.cos(th)*rr,y:L.y+Math.sin(th)*rr*.75+Math.sin(ts*3.1+i*2)*14};
+  }
+  return {
+    enter(){
+      auto=true;last=0;setLit(true);
+      moths.forEach((m,i)=>{const p=orbitPt(i,0);m.x=p.x;m.y=p.y;m.p=0;m.fresh=true;});
+    },
+    update(t,dt){
+      now=t;
+      if(auto&&!RM&&t-last>(lit?5200:7500)){setLit(!lit);last=t;}
+      const tt=RM?1200:t;
+      moths.forEach((m,i)=>{
+        const H=Hs[i];let tx,ty;
+        if(lit){const p=orbitPt(i,tt);tx=p.x;ty=p.y;}
+        else{tx=H.x+Math.sin(tt/300+i)*3;ty=H.y+Math.sin(tt/230+i)*3;}
+        const k=RM?1:1-Math.exp(-dt/1000*(lit?5:1.5));
+        const ox=m.x,oy=m.y,nx=ox+(tx-ox)*k,ny=oy+(ty-oy)*k;
+        const sp=dt>0?Math.hypot(nx-ox,ny-oy)/dt*1000:0;
+        const near=!lit&&Math.hypot(nx-H.x,ny-H.y)<16;
+        let a;
+        if(near||(!lit&&RM))a=poses[i].ang;
+        else if(sp>25)a=Math.atan2(ny-oy,nx-ox)*DEG;
+        else a=m.ang;
+        const ang=(m.fresh||RM)?a:angTo(m.ang,a,1-Math.exp(-dt/110));
+        m.fresh=false;
+        m.p=RM?(near||!lit?1:0):lerp(m.p,near?1:0,1-Math.exp(-dt/250));
+        m.set(nx,ny,ang,poses[i].prob*m.p,1);
+        glows[i].classList.toggle('visited',near);
+      });
+    }
+  };
+})();
+
+/* ================= deck controller ================= */
+const stage=$('#stage');
+const slides=[...document.querySelectorAll('section.slide')];
+const scenes=[S1,S2,S3,S4];
+const navBtns=[...document.querySelectorAll('#shiftlog button')];
+let idx=0,t0=performance.now(),prev=t0;
+
+function fit(){
+  const s=Math.min(window.innerWidth/1920,window.innerHeight/1080);
+  stage.style.transform=`translate(${(window.innerWidth-1920*s)/2}px,${(window.innerHeight-1080*s)/2}px) scale(${s})`;
+}
+function show(i){
+  i=Math.max(0,Math.min(slides.length-1,i));
+  idx=i;
+  slides.forEach((el,j)=>{const on=j===i;el.classList.toggle('active',on);el.setAttribute('aria-hidden',String(!on));});
+  navBtns.forEach((b,j)=>{b.classList.toggle('on',j===i);if(j===i)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');});
+  t0=performance.now();prev=t0;
+  scenes[i].enter();
+  scenes[i].update(0,16);
+  if(history.replaceState)try{history.replaceState(null,'','#'+(i+1));}catch(e){}
+}
+document.addEventListener('keydown',e=>{
+  if(e.altKey||e.ctrlKey||e.metaKey)return;
+  const k=e.key;
+  if(k==='ArrowRight'||k==='PageDown'||k===' '||k==='Spacebar'){e.preventDefault();if(idx<slides.length-1)show(idx+1);}
+  else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();if(idx>0)show(idx-1);}
+  else if(k==='Home'){e.preventDefault();show(0);}
+  else if(k==='End'){e.preventDefault();show(slides.length-1);}
+});
+document.addEventListener('keyup',e=>{if(e.key===' '||e.key==='Spacebar')e.preventDefault();});
+navBtns.forEach(b=>{
+  b.addEventListener('mousedown',e=>e.preventDefault());
+  b.addEventListener('click',()=>show(+b.dataset.go));
+});
+window.addEventListener('resize',fit);
+
+if(RM)document.querySelectorAll('svg.scene').forEach(s=>{try{s.pauseAnimations();}catch(e){}});
+
+function loop(now){
+  const dt=Math.min(50,Math.max(0,now-prev));prev=now;
+  scenes[idx].update(now-t0,dt);
+  requestAnimationFrame(loop);
+}
+fit();
+const h=parseInt((location.hash||'').slice(1),10);
+show(h>=1&&h<=slides.length?h-1:0);
+requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

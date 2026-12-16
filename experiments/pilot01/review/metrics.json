@@ -1,0 +1,1883 @@
+{
+  "sa": {
+    "id": "sa",
+    "diagnostic": null,
+    "model": [
+      "claude-sonnet-5"
+    ],
+    "title": "The Night Shift",
+    "ready": true,
+    "effort": "high",
+    "files": {
+      "index.html": "d981f59dfddbb953654d38910744c5f5de2c15919c884665d706ddf9a5a8971e"
+    },
+    "judges": {
+      "slides-v33-aesthetic": {
+        "backend": "official",
+        "effort": "low"
+      },
+      "slides-v33-motion": {
+        "backend": "official",
+        "effort": "low"
+      }
+    },
+    "seconds": 176,
+    "cli_ms": 175314,
+    "output_tokens": 17415,
+    "thinking_tokens": 3837,
+    "tools": [
+      "Bash",
+      "Write",
+      "Bash",
+      "Bash",
+      "Bash ×",
+      "Bash ×",
+      "Read"
+    ],
+    "errors": 2,
+    "tier": 3,
+    "masked": false,
+    "scores": {
+      "S_static": 0.362344,
+      "S_motion": 0.0,
+      "A": 0.714286,
+      "B": 0.636364,
+      "C": 0.25,
+      "MA": 1.0,
+      "MB": 0.0,
+      "MC": 0.0,
+      "s_L2": 1.0,
+      "a_L3": 0.362344,
+      "R": 0.792398
+    },
+    "timing": {
+      "deadline_s": 450.0,
+      "judge_retries": {
+        "l2": [
+          {
+            "tries": 1,
+            "seconds": 8.2,
+            "failures": [],
+            "stopped": "window",
+            "items": 4,
+            "unanswered": 0
+          }
+        ],
+        "v33": {
+          "tries": 1,
+          "seconds": 93.4,
+          "failures": [],
+          "stopped": "tries"
+        }
+      },
+      "L0-L1": 164.6,
+      "stages": {
+        "canvas": {
+          "size": "1920x1080",
+          "source": "default"
+        },
+        "measure": 27.7,
+        "runtime": 145.8,
+        "rule_checks": 0.1,
+        "ledger": 0.3,
+        "l0": 0.0,
+        "render": 15.9
+      },
+      "L2": 8.3,
+      "L3": 93.4,
+      "v33_prep": 61.3,
+      "v33_judge": 32.1,
+      "v33_static": 31.7,
+      "v33_motion": 20.7,
+      "v33_total": 93.4,
+      "v33_wall": 32.1
+    },
+    "judge_seconds": 258.1,
+    "status": "success",
+    "stage": null,
+    "requests": null,
+    "feedback": {
+      "A1_no_broken_render": {
+        "answer": false,
+        "raw": false,
+        "rule": null,
+        "evidence": "S4: bottom-left 'SHIELD IT' card's second line 'not the sky or nearby flowers' is overprinted by the '04 / 04' slide number, and nav dots sit on the third card; no clean clearance."
+      },
+      "A2_no_scaffolding": {
+        "answer": true,
+        "raw": true,
+        "rule": null,
+        "evidence": "S1-S4: only museum-styled kickers, '01 / 04' folios and nav dots; no Lorem/TBD, no build badges, no loading frames."
+      },
+      "A3_text_contrast": {
+        "answer": true,
+        "raw": true,
+        "rule": null,
+        "evidence": "S1-S3: warm off-white and cyan display/body text on uniform dark navy; S4 card text on dark cards remains legible; illuminated bloom never sits under text."
+      },
+      "A5_alignment": {
+        "answer": true,
+        "raw": true,
+        "rule": null,
+        "evidence": "S1-S4: all kickers, headlines and body blocks share one left margin (~x=100); S4 twin panels and three cards align on a common grid; nav marks sit bottom-right consistently."
+      },
+      "A6_no_cramped_or_touching_elements": {
+        "answer": false,
+        "raw": false,
+        "rule": null,
+        "evidence": "S4: intro paragraph nearly touches the two panel tops; the 'SHIELD IT' card's second line runs into the card's bottom edge and under the folio; bottom row boxes feel pinched."
+      },
+      "A7_consistent_geometry_and_chrome": {
+        "answer": true,
+        "raw": true,
+        "rule": null,
+        "evidence": "S4: panels and cards share ~18-22px radii; 2 radius families measured; same glow shadow, same star field, same folio and dot chrome throughout."
+      },
+      "A8_image_quality": {
+        "answer": true,
+        "raw": true,
+        "rule": null,
+        "evidence": "No photographs; all illustrated elements (bloom, moths, lighting) are sharp vector-like shapes, evenly drawn at native resolution with no stretched or duplicated assets."
+      },
+      "B1_single_focal": {
+        "answer": true,
+        "raw": true,
+        "rule": null,
+        "evidence": "S1-S4: the glowing pale bloom anchors every still (opening with moon plus bloom, S2 bloom with scent ring, S3 twin blooms, S4 two lighting panels)."
+      },
+      "B2_scale_contrast": {
+        "answer": true,
+        "raw": true,
+        "rule": null,
+        "evidence": "Largest type 76px vs 28px body (2.7x) and 16px captions; clear three-step jump from headline to body to metadata on all stills."
+      },
+      "B3_type_economy": {
+        "answer": true,
+        "raw": true,
+        "rule": null,
+        "evidence": "Single sans family at weights 400/600/700/800 with distinct roles: bold display, regular body, small uppercase kicker; clear size steps."
+      },
+      "B4_display_setting": {
+        "answer": false,
+        "raw": false,
+        "rule": null,
+        "evidence": "Facts give display letter-spacing +1.3% (positive) and line height 1.05; headlines are not tightened, default tracking visible on S1-S4."
+      },
+      "B5_comfortable_body": {
+        "answer": true,
+        "raw": true,
+        "rule": null,
+        "evidence": "S1-S3: 28px body at 1.55x leading, ~39 characters per line in a left column about 40% of slide width, paragraphs of 3-4 lines."
+      },
+      "B6_palette_restraint": {
+        "answer": true,
+        "raw": true,
+        "rule": null,
+        "evidence": "Night navy ground, cream moonlight, honey bloom, single cyan accent across S1-S4; no saturated multi-hue or primary collisions anywhere."
+      },
+      "B7_accent_discipline": {
+        "answer": true,
+        "raw": true,
+        "rule": null,
+        "evidence": "Cyan used only for kicker, one highlighted headline word, bold inline emphasis and the active nav dot; sparse coherent signal, no multi-hue confetti."
+      },
+      "B8_shaped_whitespace": {
+        "answer": false,
+        "raw": true,
+        "rule": "quiet=0.7309, range=0.0954, dom_c1_failed=True",
+        "evidence": "Facts: quiet share 67-76%, lopsided half-empty stills 0; large dark negative space left of the illustrations on S1-S3 and around S4 panels reads deliberate."
+      },
+      "B9_grouping_without_boxes": {
+        "answer": false,
+        "raw": true,
+        "rule": "equal_box_sections=4, share=1.0",
+        "evidence": "S1-S3 group by alignment and distance with no cards at all; only S4 uses boxes (2 panels + 3 cards), so box grids cover 1 of 4 slides; code's '31 boxes' appears to count bloom petals."
+      },
+      "B10_layout_variety": {
+        "answer": false,
+        "raw": false,
+        "rule": null,
+        "evidence": "S1-S3 repeat the same kicker+headline+three-paragraph left column with an illustration on the right; only S4 changes to a two-panel comparison, 3 of 4 slides cloned."
+      },
+      "B11_single_primary_emphasis": {
+        "answer": true,
+        "raw": true,
+        "rule": null,
+        "evidence": "Facts: filled CTA boxes 0; each slide has one glow focal (bloom) and quiet secondary chrome; S4's two panels are tonal peers with no filled highlight."
+      },
+      "C1_no_template_tics": {
+        "answer": false,
+        "raw": true,
+        "rule": "uppers=9, pills_ps=1.0, eq_sh=1.0",
+        "evidence": "9 short uppercase labels total (6 on S4 only), 1.0 pill per still, no glassmorphism cards, no emoji chips, no numbered SaaS step rows; glow belongs to the illustrated night scene."
+      },
+      "C2_specific_coherent_imagery": {
+        "answer": false,
+        "raw": false,
+        "rule": null,
+        "evidence": "Facts Media: 0 raster photos, 0 verified canvas stills, 0 bespoke SVG illustrations, 0 hero SVG; the bloom/moth/lamp scenes are simple rounded-shape primitives, not verified bespoke media."
+      },
+      "C3_signature_motif": {
+        "answer": true,
+        "raw": true,
+        "rule": null,
+        "evidence": "The glowing pale night-bloom with its hover moth recurs across S1, S2, S3 and S4 in changing states (approach, scent ring, twin blooms, lit/unlit panel)."
+      },
+      "C4_information_as_object": {
+        "answer": false,
+        "raw": false,
+        "rule": null,
+        "evidence": "S2 only a thin circle, S3 only a dashed arc, S4 simple lamp-with-cone schematics; no multi-part cross-section, true map or custom geometric apparatus in any still."
+      },
+      "C5_copy_economy": {
+        "answer": true,
+        "raw": true,
+        "rule": null,
+        "evidence": "Facts: ~373 characters and 76.5 effective words per still, largest block ~32 words; each slide carries one thesis headline with 2-3 short paragraphs."
+      },
+      "C6_palette_from_subject": {
+        "answer": true,
+        "raw": true,
+        "rule": null,
+        "evidence": "Navy night sky, cream moon and pale petals, honey anther, warm lamp glow: colours trace directly to the nocturnal-pollination material rather than a generic template skin."
+      },
+      "C7_deliberate_crop_or_scale": {
+        "answer": false,
+        "raw": false,
+        "rule": null,
+        "evidence": "Facts: 0 edge-bleeding large visuals; headlines are 76px (~7% of frame height) and organize nothing beyond ordinary left-aligned titles; no monumental crop or cover scale."
+      },
+      "C8_image_text_integration": {
+        "answer": false,
+        "raw": false,
+        "rule": null,
+        "evidence": "Facts: 0 full-bleed stills, 0 photos, 0 canvas, 0 bespoke SVG; text sits in a left column beside the illustration rather than integrated with verified bespoke media."
+      },
+      "C9_finished_art_direction": {
+        "answer": false,
+        "raw": false,
+        "rule": null,
+        "evidence": "S1-S3 clone the same left-text/right-scene arrangement (near-identical pairs 2/3 = 0.67) with zero verified bespoke media, and S4 has a folio/text collision; clean but not studio-grade throughout."
+      },
+      "MA1_no_gratuitous_motion": {
+        "answer": true,
+        "raw": true,
+        "rule": null,
+        "evidence": "S1–S4 motion_plus: frames 700ms vs 1600ms identical; facts report post-rest pixel churn none, no visible spinning/pulsing/ticker; loops inert"
+      },
+      "MA2_legible_timing_and_transitions": {
+        "answer": true,
+        "raw": true,
+        "rule": null,
+        "evidence": "S1–S4 strips: resting frames at 1600ms crisp, all content settled; facts unfinished entries none, no raw layout flashes"
+      },
+      "MB1_staged_reading_choreography": {
+        "answer": false,
+        "raw": false,
+        "rule": null,
+        "evidence": "S1–S4: at 80ms title, body text and flower already fully present; 80ms–1600ms frames near-identical, no staged reading order visible"
+      },
+      "MB2_purposeful_slide_transitions": {
+        "answer": false,
+        "raw": false,
+        "rule": null,
+        "evidence": "S2 80ms, S3 80ms, S4 80ms: hard cuts from PrevRest (e.g. S3 rest→S4 80ms); only slide 4 flagged, no spatial momentum or morphing figure"
+      },
+      "MB3_kinetic_visual_hierarchy": {
+        "answer": false,
+        "raw": false,
+        "rule": null,
+        "evidence": "S1–S4 strips: no focal element leads motion; everything is already placed by 80ms, no staged hierarchy across frames"
+      },
+      "MC1_data_or_mechanism_draws": {
+        "answer": false,
+        "raw": false,
+        "rule": null,
+        "evidence": "S1–S4 strips: no bars, paths or canvas tracing; facts drawing_slides none, count-up-only none, RAF/Canvas none"
+      },
+      "MC2_signature_recurring_motion": {
+        "answer": false,
+        "raw": false,
+        "rule": null,
+        "evidence": "S1–S4: flower/moth illustration recurs but sits motionless within each strip's frames (80→1600ms identical); facts recurring_moving_objects none"
+      },
+      "MC3_alive_interactive_exploration": {
+        "answer": false,
+        "raw": false,
+        "rule": null,
+        "evidence": "Facts: content_controls 0, none verified working; strips show no slider or toggle updating a figure"
+      }
+    },
+    "issues": [
+      {
+        "id": "layout.text_graze",
+        "severity": "defect_minor",
+        "slides": [
+          4
+        ],
+        "evidence": [
+          "a line's edge overprinted by another text (14% ink overlap) · Point fixtures downward so light falls on the ground, not the sky or nearby flowers.  ×  04 / 04"
+        ]
+      },
+      {
+        "id": "craft.text_overflow",
+        "severity": "monitor",
+        "slides": [
+          1
+        ],
+        "evidence": [
+          "THE NIGHT"
+        ]
+      },
+      {
+        "id": "craft.text_overflow",
+        "severity": "monitor",
+        "slides": [
+          2
+        ],
+        "evidence": [
+          "Following an"
+        ]
+      },
+      {
+        "id": "craft.text_overflow",
+        "severity": "monitor",
+        "slides": [
+          3
+        ],
+        "evidence": [
+          "A Delivery,"
+        ]
+      },
+      {
+        "id": "craft.text_overflow",
+        "severity": "monitor",
+        "slides": [
+          4
+        ],
+        "evidence": [
+          "Turn Down the"
+        ]
+      }
+    ],
+    "misses": []
+  },
+  "ha": {
+    "id": "ha",
+    "diagnostic": null,
+    "model": [
+      "claude-haiku-4-5-20251001"
+    ],
+    "title": "The Night Shift",
+    "ready": true,
+    "effort": "default",
+    "files": {
+      "index.html": "ad33d884c8017c277b92c970eb6a8d1d3ed66e55c6392f9be720f4b36261df7c"
+    },
+    "judges": {
+      "slides-v33-aesthetic": {
+        "backend": "official",
+        "effort": "low"
+      },
+      "slides-v33-motion": {
+        "backend": "official",
+        "effort": "low"
+      }
+    },
+    "seconds": 60,
+    "cli_ms": 58688,
+    "output_tokens": 8556,
+    "thinking_tokens": 866,
+    "tools": [
+      "Bash",
+      "Write",
+      "Bash",
+      "Bash"
+    ],
+    "errors": 0,
+    "tier": 3,
+    "masked": false,
+    "scores": {
+      "S_static": 0.538059,
+      "S_motion": 0.20119,
+      "A": 1.0,
+      "B": 0.727273,
+      "C": 0.416667,
+      "MA": 1.0,
+      "MB": 0.0,
+      "MC": 0.333333,
+      "s_L2": 0.818182,
+      "a_L3": 0.602037,
+      "R": 0.862429
+    },
+    "timing": {
+      "deadline_s": 450.0,
+      "judge_retries": {
+        "l2": [
+          {
+            "tries": 1,
+            "seconds": 10.5,
+            "failures": [],
+            "stopped": "window",
+            "items": 4,
+            "unanswered": 0
+          }
+        ],
+        "v33": {
+          "tries": 1,
+          "seconds": 101.9,
+          "failures": [],
+          "stopped": "tries"
+        }
+      },
+      "L0-L1": 98.7,
+      "stages": {
+        "canvas": {
+          "size": "1920x1080",
+          "source": "default"
+        },
+        "measure": 32.6,
+        "runtime": 69.7,
+        "rule_checks": 0.2,
+        "ledger": 0.4,
+        "l0": 0.0,
+        "render": 24.2
+      },
+      "L2": 10.6,
+      "L3": 101.9,
+      "v33_prep": 64.2,
+      "v33_judge": 37.7,
+      "v33_static": 37.3,
+      "v33_motion": 35.3,
+      "v33_total": 101.9,
+      "v33_wall": 37.7
+    },
+    "judge_seconds": 200.8,
+    "status": "success",
+    "stage": null,
+    "requests": null,
+    "feedback": {
+      "A1_no_broken_render": {
+        "answer": true,
+        "raw": true,
+        "rule": null,
+        "evidence": "S1-S4: all three inline SVG scenes (moth silhouette, glowing bloom, yellow moon circles, stems) render cleanly; no broken frames, alt text, stray strokes or raw code."
+      },
+      "A2_no_scaffolding": {
+        "answer": true,
+        "raw": true,
+        "rule": null,
+        "evidence": "S1-S4: only footer legends '1 / 4' and '← or Space to continue' appear; no Lorem/TBD, build badges, demo banners or Loading frames."
+      },
+      "A3_text_contrast": {
+        "answer": true,
+        "raw": true,
+        "rule": null,
+        "evidence": "S3 left body copy in light lavender on dark navy gradient; S4 yellow bold emphasis and white rows on tinted boxes; all clearly legible."
+      },
+      "A5_alignment": {
+        "answer": true,
+        "raw": true,
+        "rule": null,
+        "evidence": "S1-S4 titles on a shared centre axis; S4 four rows share one left edge with evenly centred text; S3 body column left-aligned at a consistent margin."
+      },
+      "A6_no_cramped_or_touching_elements": {
+        "answer": true,
+        "raw": true,
+        "rule": null,
+        "evidence": "S4 rows hold text with ~20px inset and even ~22px gaps; S3 paragraphs spaced generously; no text touching a box edge under 8px."
+      },
+      "A7_consistent_geometry_and_chrome": {
+        "answer": true,
+        "raw": true,
+        "rule": null,
+        "evidence": "Facts: single 4px radius family, zero shadows; S1-S4 share one Segoe UI family, same navy/lavender palette and identical bottom nav chrome."
+      },
+      "A8_image_quality": {
+        "answer": true,
+        "raw": true,
+        "rule": null,
+        "evidence": "S2, S4 flat vector moth/bloom shapes are crisp and undistorted at 1920x1080; no photos, no stretched or pixelated images."
+      },
+      "B1_single_focal": {
+        "answer": true,
+        "raw": true,
+        "rule": null,
+        "evidence": "S1 centred hero title anchors the frame; S2 the moth-bloom-moon scene is the clear focal; S3 title-led text block; S4 row stack. 3 of 4 have one focal anchor."
+      },
+      "B2_scale_contrast": {
+        "answer": false,
+        "raw": false,
+        "rule": null,
+        "evidence": "Facts: largest type 72px vs 28px body = 2.6x, below ~3x; S1 subtitle 48px sits close under the 72px title; S3/S4 titles only 48px."
+      },
+      "B3_type_economy": {
+        "answer": true,
+        "raw": true,
+        "rule": null,
+        "evidence": "One family (Segoe UI) with three weight roles (300 display, 400 body, 700 emphasis) and clear 72/48/28/18/14 steps; no competing faces."
+      },
+      "B4_display_setting": {
+        "answer": false,
+        "raw": false,
+        "rule": null,
+        "evidence": "Facts: display letter-spacing is +2.8% of size (positive, not tightened) and mean weight 300; S1 headline reads loosely tracked."
+      },
+      "B5_comfortable_body": {
+        "answer": false,
+        "raw": false,
+        "rule": null,
+        "evidence": "Facts: body line height 1.80x sits above the 1.75 ceiling; S3 three paragraphs read airy and slightly double-spaced at 28px."
+      },
+      "B6_palette_restraint": {
+        "answer": true,
+        "raw": true,
+        "rule": null,
+        "evidence": "S1-S4: one navy-to-purple night ground, lavender ink, single yellow light accent plus muted green stems; no oversaturated or clashing hues."
+      },
+      "B7_accent_discipline": {
+        "answer": true,
+        "raw": true,
+        "rule": null,
+        "evidence": "S4 has two glowing yellow blooms plus one yellow bold phrase; S2 one moon and one bloom centre; sparse marks, no multi-hue confetti."
+      },
+      "B8_shaped_whitespace": {
+        "answer": true,
+        "raw": true,
+        "rule": null,
+        "evidence": "Facts: quiet 92/92/83/64%, quiet range 28 points, lopsided half-empty stills 0; S1-S2 carry generous outer margins."
+      },
+      "B9_grouping_without_boxes": {
+        "answer": true,
+        "raw": true,
+        "rule": null,
+        "evidence": "Only S4 uses a 4-row bordered list; S2, S3 group by position and heading alone; equal-box share 0.25, sections 1 of 4."
+      },
+      "B10_layout_variety": {
+        "answer": true,
+        "raw": true,
+        "rule": null,
+        "evidence": "Four distinct archetypes: S1 centred cover, S2 full-stage illustration, S3 text column with icon accent, S4 scene plus stacked rows; layout change 0.07/0.17/0.28."
+      },
+      "B11_single_primary_emphasis": {
+        "answer": true,
+        "raw": true,
+        "rule": null,
+        "evidence": "S4 only the first row is highlighted (yellow bold + accent bar), other rows quieter; facts: filled CTAs 0 per still."
+      },
+      "C1_no_template_tics": {
+        "answer": true,
+        "raw": true,
+        "rule": null,
+        "evidence": "Facts: 0 short uppercase labels, 0 pills, equal-box share 0.25; no glow blobs, glassmorphism, emoji chips, stat heroes or FIG. card grids."
+      },
+      "C2_specific_coherent_imagery": {
+        "answer": false,
+        "raw": false,
+        "rule": null,
+        "evidence": "Facts: 0 photo rasters, 0 verified canvas, 1 bespoke illustration with max 24 primitives; S2/S4 shapes are flat primitives (circle moon, daisy, silhouette)."
+      },
+      "C3_signature_motif": {
+        "answer": true,
+        "raw": true,
+        "rule": null,
+        "evidence": "S2, S3, S4: the same hand-drawn grey moth silhouette paired with glowing yellow bloom/moon light recurs as a subject-specific device; recurring_non_chrome_visuals=1."
+      },
+      "C4_information_as_object": {
+        "answer": false,
+        "raw": false,
+        "rule": null,
+        "evidence": "S2 and S4 only place flat decorative circles, a daisy and a silhouette; no cross-section, map, apparatus or evolving domain model on any still."
+      },
+      "C5_copy_economy": {
+        "answer": true,
+        "raw": true,
+        "rule": null,
+        "evidence": "Facts: 80/42/264/239 chars per still, 29 effective words, largest block ~14 words; each slide carries one thesis headline."
+      },
+      "C6_palette_from_subject": {
+        "answer": true,
+        "raw": true,
+        "rule": null,
+        "evidence": "S2, S4 midnight navy-to-indigo ground, moonlight yellow discs, cream petal bloom and green stem echo the nocturnal pollination brief rather than a stock skin."
+      },
+      "C7_deliberate_crop_or_scale": {
+        "answer": false,
+        "raw": false,
+        "rule": null,
+        "evidence": "Facts: full_bleed_stills 0; S1 72px centred title floats in an empty gradient and does not structure the frame edge-to-edge."
+      },
+      "C8_image_text_integration": {
+        "answer": false,
+        "raw": false,
+        "rule": null,
+        "evidence": "S2/S4 title sits above the small flat scene, not overlapping it; S3 icons sit beside the text column; no callouts pinned onto a bespoke scene."
+      },
+      "C9_finished_art_direction": {
+        "answer": false,
+        "raw": false,
+        "rule": null,
+        "evidence": "S1-S4: default Segoe UI with +2.8% tracking, flat crude shapes, S3 tiny floating icons and inert voids; reads sparse and unfinished rather than studio-grade."
+      },
+      "MA1_no_gratuitous_motion": {
+        "answer": true,
+        "raw": true,
+        "rule": null,
+        "evidence": "S2-S4 strips: elements settle and stay sharp at 700-1600ms; code logs 10 tiny infinite loops but post-rest pixel churn ~0.001, no visible competing churn or spinners"
+      },
+      "MA2_legible_timing_and_transitions": {
+        "answer": true,
+        "raw": true,
+        "rule": null,
+        "evidence": "S2, S3, S4 strips: all content fully settled and crisp by 700-1600ms, no half-frozen frames or raw layout flashes; 80ms dark frames are brief fade-in overlap"
+      },
+      "MB1_staged_reading_choreography": {
+        "answer": false,
+        "raw": false,
+        "rule": null,
+        "evidence": "S3, S4 strips: at 300ms title, body, scene and all cards appear together; 80ms shows everything faint simultaneously, no headline-then-figure-then-details staging"
+      },
+      "MB2_purposeful_slide_transitions": {
+        "answer": false,
+        "raw": false,
+        "rule": null,
+        "evidence": "S2, S3, S4 80ms frames are near-black with faint content fading up; whole-slide opacity dissolve with no spatial translation, scale momentum or persistent figure through 80ms"
+      },
+      "MB3_kinetic_visual_hierarchy": {
+        "answer": false,
+        "raw": false,
+        "rule": null,
+        "evidence": "S3, S4 strips: headline, scene and cards all fade up together at 300ms with no lead focal element; no interactive controls"
+      },
+      "MC1_data_or_mechanism_draws": {
+        "answer": false,
+        "raw": false,
+        "rule": null,
+        "evidence": "S2-S4 strips: moth, flower and moon simply fade in / shift position; no bars, line traces, SVG path drawing or canvas simulation; code drawing_slides none"
+      },
+      "MC2_signature_recurring_motion": {
+        "answer": true,
+        "raw": true,
+        "rule": null,
+        "evidence": "S2-S4 strips: night-sky motif (moon, moth, flower) recurs on 3 slides (~24% area), re-scales and repositions from S2 large scene to S3 small moon/moth to S4 two flowers"
+      },
+      "MC3_alive_interactive_exploration": {
+        "answer": false,
+        "raw": false,
+        "rule": null,
+        "evidence": "Code facts: content_controls 0, none verified working; strips show only static content, no sliders or toggles updating a figure"
+      }
+    },
+    "issues": [],
+    "misses": [
+      "l2.t0",
+      "l2.t2"
+    ]
+  },
+  "a": {
+    "id": "a",
+    "diagnostic": null,
+    "model": [
+      "claude-opus-5-5"
+    ],
+    "title": "The Night Shift",
+    "ready": true,
+    "effort": "high",
+    "files": {
+      "index.html": "a333a2fbd9f3ea2a95aef411f0165819ea0823bf65f6269effa2da2eda94ba6d"
+    },
+    "judges": {
+      "slides-v33-aesthetic": {
+        "backend": "official",
+        "effort": "low"
+      },
+      "slides-v33-motion": {
+        "backend": "official",
+        "effort": "low"
+      }
+    },
+    "seconds": 654,
+    "cli_ms": 653132,
+    "output_tokens": 70160,
+    "thinking_tokens": 42758,
+    "tools": [
+      "Bash",
+      "Write",
+      "Bash ×",
+      "Bash ×",
+      "Edit",
+      "Bash ×",
+      "Bash ×",
+      "Bash ×",
+      "Edit",
+      "Bash ×",
+      "Edit",
+      "Edit",
+      "Edit",
+      "Edit",
+      "Edit",
+      "Edit",
+      "Grep ×",
+      "Grep",
+      "Read"
+    ],
+    "errors": 7,
+    "tier": 3,
+    "masked": false,
+    "scores": {
+      "S_static": 0.493348,
+      "S_motion": 0.714667,
+      "A": 1.0,
+      "B": 0.909091,
+      "C": 0.291667,
+      "MA": 1.0,
+      "MB": 1.0,
+      "MC": 0.666667,
+      "s_L2": 1.0,
+      "a_L3": 0.595617,
+      "R": 0.878685
+    },
+    "timing": {
+      "deadline_s": 450.0,
+      "judge_retries": {
+        "l2": [
+          {
+            "tries": 1,
+            "seconds": 6.5,
+            "failures": [],
+            "stopped": "window",
+            "items": 4,
+            "unanswered": 0
+          }
+        ],
+        "v33": {
+          "tries": 1,
+          "seconds": 156.4,
+          "failures": [],
+          "stopped": "tries"
+        }
+      },
+      "L0-L1": 149.9,
+      "stages": {
+        "canvas": {
+          "size": "1920x1080",
+          "source": "default"
+        },
+        "measure": 87.8,
+        "runtime": 117.6,
+        "rule_checks": 0.1,
+        "ledger": 0.3,
+        "l0": 0.1,
+        "render": 29.9
+      },
+      "L2": 6.7,
+      "L3": 156.5,
+      "v33_prep": 84.4,
+      "v33_judge": 72.1,
+      "v33_static": 71.6,
+      "v33_motion": 19.7,
+      "v33_total": 156.4,
+      "v33_wall": 72.1
+    },
+    "judge_seconds": 306.6,
+    "status": "success",
+    "stage": null,
+    "requests": null,
+    "feedback": {
+      "A1_no_broken_render": {
+        "answer": true,
+        "raw": true,
+        "rule": null,
+        "evidence": "S1-S4: SVG illustrations (flower, moth, moon, lamp, trail) render cleanly; no broken frames, alt text, or code leaks; S2/S3 leader lines stay clear of labels."
+      },
+      "A2_no_scaffolding": {
+        "answer": true,
+        "raw": true,
+        "rule": null,
+        "evidence": "S1 'PRESS → TO START THE SHIFT' and the SHIFT LOG timeline on S1-S4 are deck navigation legends, not build badges; no Lorem, draft, or Loading frames."
+      },
+      "A3_text_contrast": {
+        "answer": true,
+        "raw": true,
+        "rule": null,
+        "evidence": "S1-S4: white body copy sits on clean navy, S1 'PALE PETALS' caption on dark ground, S4 toggle label crisp; S2/S3 dimmed inactive step cards are intentional hierarchy."
+      },
+      "A5_alignment": {
+        "answer": true,
+        "raw": true,
+        "rule": null,
+        "evidence": "All four slides keep headline and kicker on a common left edge (~x105); S2/S3 bottom card rows share one baseline; S4 icon rows align with body copy."
+      },
+      "A6_no_cramped_or_touching_elements": {
+        "answer": true,
+        "raw": true,
+        "rule": null,
+        "evidence": "S2/S3 card text keeps ~30 px inset from borders; S4 list rows and toggle have even gaps; no heading jammed against its paragraph anywhere."
+      },
+      "A7_consistent_geometry_and_chrome": {
+        "answer": true,
+        "raw": true,
+        "rule": null,
+        "evidence": "Two non-pill radii only (6 px, 16 px), one faint shadow treatment; Bodoni/Avenir/SF Mono and identical SHIFT LOG chrome recur on all four slides."
+      },
+      "A8_image_quality": {
+        "answer": true,
+        "raw": true,
+        "rule": null,
+        "evidence": "Illustrations are sharp vector shapes (S1 flower, S3 flowers, S4 lamp with cone); proportions intact, and each slide has its own distinct scene."
+      },
+      "B1_single_focal": {
+        "answer": true,
+        "raw": true,
+        "rule": null,
+        "evidence": "S1 large flower and title; S2 trail plus right-hand flower; S3 two-flower diagram; S4 lit lamp post. Each anchors one focal subject (squint top-15% energy 48-71%)."
+      },
+      "B2_scale_contrast": {
+        "answer": true,
+        "raw": true,
+        "rule": null,
+        "evidence": "S1-S4: display headline up to 176 px against 31 px body (5.7x), with clear intermediate level (88/92 px)."
+      },
+      "B3_type_economy": {
+        "answer": true,
+        "raw": true,
+        "rule": null,
+        "evidence": "Facts list 3 role-separated families: Bodoni serif display, Avenir Next sans body, SF Mono kickers, with only weights 400/600/700."
+      },
+      "B4_display_setting": {
+        "answer": true,
+        "raw": true,
+        "rule": null,
+        "evidence": "Facts: display tracking -0.6%, line height 0.98x; S1 'The Night / Shift' and S4 'Lights out for / the night shift' break deliberately with italic accent, no true orphan."
+      },
+      "B5_comfortable_body": {
+        "answer": true,
+        "raw": true,
+        "rule": null,
+        "evidence": "Facts: body 31 px, 34 chars/line, 1.35x leading; S1-S4 prose blocks occupy under half the slide width and stay within 4-5 lines."
+      },
+      "B6_palette_restraint": {
+        "answer": true,
+        "raw": true,
+        "rule": null,
+        "evidence": "Cohesive night-navy ground, cream/pale petal whites, single warm moon-yellow accent through all four slides; no neon or multi-hue clashing."
+      },
+      "B7_accent_discipline": {
+        "answer": true,
+        "raw": true,
+        "rule": null,
+        "evidence": "Warm yellow used as sparse signal (time badges, italic accent word, anther dots, lamp glow) on every slide; zero multi-hue card confetti."
+      },
+      "B8_shaped_whitespace": {
+        "answer": false,
+        "raw": true,
+        "rule": "quiet=0.6034, range=0.1023, dom_c1_failed=True",
+        "evidence": "Quiet area 60/59/67/56%, zero lopsided half-empty stills; generous outer margins (73-84%) and deliberate asymmetric text/scene split."
+      },
+      "B9_grouping_without_boxes": {
+        "answer": true,
+        "raw": true,
+        "rule": null,
+        "evidence": "Only S2 (4 cards) and S3 (3 cards) use boxed groups, 2 of 4 stills; S1 and S4 group by alignment, rules and icons without card walls."
+      },
+      "B10_layout_variety": {
+        "answer": true,
+        "raw": true,
+        "rule": null,
+        "evidence": "S1 full split cover, S2 trail diagram with 4-card strip, S3 two-specimen diagram with 3-card strip, S4 text/list plus lamp scene; no layout dominates."
+      },
+      "B11_single_primary_emphasis": {
+        "answer": true,
+        "raw": true,
+        "rule": null,
+        "evidence": "At most one highlighted focal per still; the only filled control is the S4 'Outdoor light Off' toggle; S2/S3 highlight one active step card each."
+      },
+      "C1_no_template_tics": {
+        "answer": false,
+        "raw": true,
+        "rule": "uppers=20, pills_ps=0.0, eq_sh=0.5",
+        "evidence": "short_upper_labels=20 below max(12,24), pills_per_section=0, equal_box_share 0.50<0.65; no glassmorphism, glow blobs, or FIG-grid tics; one running time kicker per slide."
+      },
+      "C2_specific_coherent_imagery": {
+        "answer": false,
+        "raw": true,
+        "rule": "unique_photo=0, large_raster=0, canvas=0, bespoke_svg=0 (max_prims=0), hero_svg=0, eq_sh=0.5, bleeds=0",
+        "evidence": "Pixels contradict facts' 0 bespoke_svg: custom multi-layer vector art of the pale five-petal flower, feathery moth, cratered moon, lamp cone recurs, all subject-specific."
+      },
+      "C3_signature_motif": {
+        "answer": true,
+        "raw": true,
+        "rule": null,
+        "evidence": "The bespoke pale night-bloom flower with yellow anthers, magenta-free moth partner recurs on S1, S2, S3 and S4 (lamp scene), though facts report recurring_non_chrome_visuals=0."
+      },
+      "C4_information_as_object": {
+        "answer": true,
+        "raw": true,
+        "rule": null,
+        "evidence": "S2 zigzag flight trail with scent puffs, breeze arrows and numbered callouts 1/2; S3 two-flower pollen-transfer arc; S4 lamp light-cone diverting moths - custom domain spatial models."
+      },
+      "C5_copy_economy": {
+        "answer": true,
+        "raw": true,
+        "rule": null,
+        "evidence": "Visible characters 287-471 per still, about 399 mean (<=450), effective words ~92, largest block ~27 words; each slide carries one thesis headline."
+      },
+      "C6_palette_from_subject": {
+        "answer": true,
+        "raw": true,
+        "rule": null,
+        "evidence": "Night-sky navy, moonlit petal cream and warm lamp yellow derive directly from the nocturnal pollination subject and its illustrated scenes, not a stock tech skin."
+      },
+      "C7_deliberate_crop_or_scale": {
+        "answer": false,
+        "raw": false,
+        "rule": null,
+        "evidence": "full_bleed_stills=0; S1's 176 px title is large but a conventional left column, and the flower is a centred inset rather than an edge-to-edge monument."
+      },
+      "C8_image_text_integration": {
+        "answer": false,
+        "raw": true,
+        "rule": "bleeds=0,photo=0,canvas=0,bespoke_svg=0",
+        "evidence": "Precision callouts anchored on the bespoke scenes: S2 numbered points and 'BREEZE CARRIES THE SCENT' arrow on the trail, S3 'POLLEN PICKED UP' at anthers, S1 petal leader."
+      },
+      "C9_finished_art_direction": {
+        "answer": false,
+        "raw": false,
+        "rule": null,
+        "evidence": "Cohesive illustration and type, but boxed card strips on S2 and S3 give equal_box_section_share 0.50, above the 0.35 studio-grade threshold."
+      },
+      "MA1_no_gratuitous_motion": {
+        "answer": true,
+        "raw": true,
+        "rule": null,
+        "evidence": "S1-S4 strips 1600ms: star twinkle/moth ambient loops stay whisper-subtle behind text; no marquees, bouncing badges or churn competing with prose."
+      },
+      "MA2_legible_timing_and_transitions": {
+        "answer": true,
+        "raw": true,
+        "rule": null,
+        "evidence": "S1-S4 motion_plus: at 1600ms headline, illustration, steps and lantern beam are all crisp and fully readable; no frozen half-invisible or raw unstyled frames."
+      },
+      "MB1_staged_reading_choreography": {
+        "answer": true,
+        "raw": true,
+        "rule": null,
+        "evidence": "S2 strip: headline lands 300ms, dotted trail and 4 numbered steps settle 700-1600ms; S4: list 300ms then blossom row and lantern beam 700-1600ms."
+      },
+      "MB2_purposeful_slide_transitions": {
+        "answer": true,
+        "raw": true,
+        "rule": null,
+        "evidence": "S2-S4 strips: the persistent night-garden scene (moon, blossom, trail, lantern ~76% area) updates state slide to slide as the moth's journey continues from PrevRest through 300ms."
+      },
+      "MB3_kinetic_visual_hierarchy": {
+        "answer": true,
+        "raw": true,
+        "rule": null,
+        "evidence": "S2 and S4: headline animates first (300ms) while focal illustration/trail and small caption steps settle quietly behind it by 700-1600ms."
+      },
+      "MC1_data_or_mechanism_draws": {
+        "answer": true,
+        "raw": true,
+        "rule": null,
+        "evidence": "S2 motion_plus: dotted flight path traces from call to blossom across 300-700ms; S4 lantern beam and light glow draw in around the lamp post."
+      },
+      "MC2_signature_recurring_motion": {
+        "answer": false,
+        "raw": true,
+        "rule": "recurring_content_objects=1, moving_slides=4",
+        "evidence": "S1-S4: same blossom+moon+moth SVG scene recurs on all four slides and evolves state (trail, second blossom, lantern beam) as a narrative protagonist."
+      },
+      "MC3_alive_interactive_exploration": {
+        "answer": true,
+        "raw": true,
+        "rule": null,
+        "evidence": "S4 motion_plus 1600ms: 'Lights on/Lights off' toggle labelled 'Toggle the outdoor light' visibly switches the lantern's beam and glow on the scene."
+      }
+    },
+    "issues": [
+      {
+        "id": "craft.text_overflow",
+        "severity": "monitor",
+        "slides": [
+          1
+        ],
+        "evidence": [
+          "The Night",
+          "Press to start the shift"
+        ]
+      },
+      {
+        "id": "craft.text_overflow",
+        "severity": "monitor",
+        "slides": [
+          2
+        ],
+        "evidence": [
+          "1",
+          "2",
+          "Scent draws"
+        ]
+      },
+      {
+        "id": "craft.text_overflow",
+        "severity": "monitor",
+        "slides": [
+          3
+        ],
+        "evidence": [
+          "Pollen hitches"
+        ]
+      },
+      {
+        "id": "craft.text_overflow",
+        "severity": "monitor",
+        "slides": [
+          4
+        ],
+        "evidence": [
+          "Lights out for"
+        ]
+      }
+    ],
+    "misses": []
+  },
+  "sb": {
+    "id": "sb",
+    "diagnostic": {
+      "seconds": 199.7,
+      "masked": false,
+      "a_L3": 0.476721,
+      "S_static": 0.417829,
+      "S_motion": 0.226667
+    },
+    "model": [
+      "claude-sonnet-5"
+    ],
+    "title": "Room for Rain",
+    "ready": true,
+    "effort": "high",
+    "files": {
+      "index.html": "b30bf02dc6bd4643787a36bb81fd39141dbbf32ae38a59f043b353cec44adff0",
+      "script.js": "283af25d5c7913cd1e4220e9504e78081123dde50bc89ac337a11b8e73c2ec27",
+      "style.css": "fc1579c11875a303e7ef8ecb23d3b0aa9c0b82eb4b8dea5b63ec19afc35b8741"
+    },
+    "judges": {},
+    "seconds": 300,
+    "cli_ms": 299738,
+    "output_tokens": 27505,
+    "thinking_tokens": 9725,
+    "tools": [
+      "Bash",
+      "Write",
+      "Write",
+      "Write",
+      "Bash ×",
+      "Bash ×",
+      "Bash ×",
+      "Bash ×",
+      "Bash ×",
+      "Bash ×",
+      "Bash",
+      "Bash",
+      "Bash ×",
+      "Write",
+      "Bash",
+      "Edit",
+      "Bash",
+      "Read",
+      "Bash",
+      "Bash"
+    ],
+    "errors": 7,
+    "tier": 1,
+    "masked": false,
+    "scores": {
+      "S_static": null,
+      "S_motion": null,
+      "s_L2": null,
+      "a_L3": null,
+      "R": 0.09
+    },
+    "timing": {
+      "deadline_s": 450.0,
+      "L0-L1": 65.1,
+      "stages": {
+        "canvas": {
+          "size": "1920x1080",
+          "source": "default"
+        },
+        "measure": 29.2,
+        "runtime": 62.5,
+        "rule_checks": 0.1,
+        "ledger": 0.2,
+        "l0": 0.0,
+        "render_skipped": "pre_tier 1"
+      },
+      "L2": 0.1
+    },
+    "judge_seconds": 65.4,
+    "status": "success",
+    "stage": null,
+    "requests": null,
+    "feedback": {},
+    "issues": [
+      {
+        "id": "hidden.svg_text_outside",
+        "severity": "fatal",
+        "slides": [
+          1
+        ],
+        "evidence": [
+          "76% outside the SVG box, cut off · full text: slow release"
+        ]
+      },
+      {
+        "id": "hidden.svg_text_outside",
+        "severity": "fatal",
+        "slides": [
+          2
+        ],
+        "evidence": [
+          "76% outside the SVG box, cut off · full text: slow release"
+        ]
+      },
+      {
+        "id": "hidden.svg_text_outside",
+        "severity": "fatal",
+        "slides": [
+          3
+        ],
+        "evidence": [
+          "76% outside the SVG box, cut off · full text: slow release"
+        ]
+      },
+      {
+        "id": "hidden.svg_text_outside",
+        "severity": "fatal",
+        "slides": [
+          4
+        ],
+        "evidence": [
+          "76% outside the SVG box, cut off · full text: slow release"
+        ]
+      },
+      {
+        "id": "delivery.small_text",
+        "severity": "minor",
+        "slides": [
+          3
+        ],
+        "evidence": [
+          "body · 17 px (floor 18, hard 12) · (37.5% less runoff, same storm)"
+        ]
+      }
+    ],
+    "misses": []
+  },
+  "hb": {
+    "id": "hb",
+    "diagnostic": null,
+    "model": [
+      "claude-haiku-4-5-20251001"
+    ],
+    "title": "Room for Rain",
+    "ready": true,
+    "effort": "default",
+    "files": {
+      "index.html": "19ec4d947c5d2ef8859ed5904a007dd0d0d6a6f9a8fb8250d98b459751b58ed9"
+    },
+    "judges": {
+      "slides-v33-aesthetic": {
+        "backend": "official",
+        "effort": "low"
+      },
+      "slides-v33-motion": {
+        "backend": "official",
+        "effort": "low"
+      }
+    },
+    "seconds": 52,
+    "cli_ms": 51319,
+    "output_tokens": 7688,
+    "thinking_tokens": 886,
+    "tools": [
+      "Bash",
+      "Write"
+    ],
+    "errors": 0,
+    "tier": 3,
+    "masked": false,
+    "scores": {
+      "S_static": 0.414367,
+      "S_motion": 0.0,
+      "A": 0.857143,
+      "B": 0.727273,
+      "C": 0.25,
+      "MA": 1.0,
+      "MB": 0.0,
+      "MC": 0.0,
+      "s_L2": 1.0,
+      "a_L3": 0.414367,
+      "R": 0.818095
+    },
+    "timing": {
+      "deadline_s": 450.0,
+      "judge_retries": {
+        "l2": [
+          {
+            "tries": 1,
+            "seconds": 11.9,
+            "failures": [],
+            "stopped": "window",
+            "items": 3,
+            "unanswered": 0
+          }
+        ],
+        "v33": {
+          "tries": 1,
+          "seconds": 103.1,
+          "failures": [],
+          "stopped": "tries"
+        }
+      },
+      "L0-L1": 87.3,
+      "stages": {
+        "canvas": {
+          "size": "1920x1080",
+          "source": "default"
+        },
+        "measure": 49.4,
+        "runtime": 56.2,
+        "rule_checks": 0.2,
+        "ledger": 1.0,
+        "l0": 0.0,
+        "render": 27.2
+      },
+      "L2": 12.1,
+      "L3": 103.2,
+      "v33_prep": 72.4,
+      "v33_judge": 30.8,
+      "v33_static": 30.2,
+      "v33_motion": 13.6,
+      "v33_total": 103.1,
+      "v33_wall": 30.8
+    },
+    "judge_seconds": 190.7,
+    "status": "success",
+    "stage": null,
+    "requests": null,
+    "feedback": {
+      "A1_no_broken_render": {
+        "answer": false,
+        "raw": false,
+        "rule": null,
+        "evidence": "S3 left 'Rain Garden Mechanics' card: label '3. Relea…' is clipped off by the card's right border; the rest of both SVG panels render."
+      },
+      "A2_no_scaffolding": {
+        "answer": true,
+        "raw": true,
+        "rule": null,
+        "evidence": "S1–S4: no Lorem/TBD, no build/parse badges, no loading frames; only the deck nav legend 'Space / → Next' at bottom right, which is allowed."
+      },
+      "A3_text_contrast": {
+        "answer": true,
+        "raw": true,
+        "rule": null,
+        "evidence": "S1/S4 white type on teal gradient and on the translucent card stays legible; S2 dark text on white and mint bands is crisp."
+      },
+      "A5_alignment": {
+        "answer": true,
+        "raw": true,
+        "rule": null,
+        "evidence": "S2 bands share left/right edges; S3 two panels share top edge with caption and CTA aligned beneath; S4 card and list centred on one axis."
+      },
+      "A6_no_cramped_or_touching_elements": {
+        "answer": true,
+        "raw": true,
+        "rule": null,
+        "evidence": "S2 band text sits clear of the stripe; S4 card copy has generous padding; S1/S3 margins wide, gaps even."
+      },
+      "A7_consistent_geometry_and_chrome": {
+        "answer": true,
+        "raw": true,
+        "rule": null,
+        "evidence": "Facts: 0 radius families, 0% shadowed boxes; same Segoe UI, navy/teal roles and page-number chrome across S1–S4."
+      },
+      "A8_image_quality": {
+        "answer": true,
+        "raw": true,
+        "rule": null,
+        "evidence": "No photographs in deck; S3 diagram and bar chart are sharp vector shapes, proportions undistorted."
+      },
+      "B1_single_focal": {
+        "answer": true,
+        "raw": true,
+        "rule": null,
+        "evidence": "S1 monumental centred title; S2 centred header plus one wide lead line; S4 title plus one hero card; only S3 splits into two equal small panels."
+      },
+      "B2_scale_contrast": {
+        "answer": true,
+        "raw": true,
+        "rule": null,
+        "evidence": "S1 title 96 px vs 32 px body (facts: 3.0x); S2/S4 headers 56–64 px step down clearly to 32 px body."
+      },
+      "B3_type_economy": {
+        "answer": true,
+        "raw": true,
+        "rule": null,
+        "evidence": "Facts: segoe ui 99%, weights 400 and 700, size ladder 96/64/56/32/24/16; clear hierarchy, no competing faces."
+      },
+      "B4_display_setting": {
+        "answer": false,
+        "raw": false,
+        "rule": null,
+        "evidence": "Facts: display letter-spacing +0.0% (not negative) and line height 1.20x; S1 title is default-tracked."
+      },
+      "B5_comfortable_body": {
+        "answer": false,
+        "raw": false,
+        "rule": null,
+        "evidence": "S2 lead paragraph runs ~82 characters per line and spans ~74% of slide width, with 1.80x leading (facts)."
+      },
+      "B6_palette_restraint": {
+        "answer": true,
+        "raw": true,
+        "rule": null,
+        "evidence": "Facts: 2 hue families, oversaturated 0%; teal/navy/mint/beige are value-matched, no clashing primaries."
+      },
+      "B7_accent_discipline": {
+        "answer": true,
+        "raw": true,
+        "rule": null,
+        "evidence": "Facts: largest connected coloured region holds 55% of coloured area (teal gradient field), no multi-hue card confetti."
+      },
+      "B8_shaped_whitespace": {
+        "answer": false,
+        "raw": false,
+        "rule": null,
+        "evidence": "S2 and S3 pack all content into the top ~60% leaving the entire bottom half blank; quiet 68–91% reads as unanchored void, not shaped margin."
+      },
+      "B9_grouping_without_boxes": {
+        "answer": true,
+        "raw": true,
+        "rule": null,
+        "evidence": "Facts: 0 equal-box groups on any still; S2 pairs items by stacked bands and lede, S4 by a single card plus indented checklist."
+      },
+      "B10_layout_variety": {
+        "answer": true,
+        "raw": true,
+        "rule": null,
+        "evidence": "Four distinct archetypes: full gradient cover, text+two bands, two-panel diagram, gradient card+checklist; near-identical pairs 0 of 3."
+      },
+      "B11_single_primary_emphasis": {
+        "answer": true,
+        "raw": true,
+        "rule": null,
+        "evidence": "S3's filled 'View Detailed Numbers' button is the only filled control; S4 has one card; facts: filled CTA per still 0–1."
+      },
+      "C1_no_template_tics": {
+        "answer": true,
+        "raw": true,
+        "rule": null,
+        "evidence": "Facts: 0 short uppercase labels, 0 pills, 0 equal-box groups, 0 glow blobs or icon chips; no eyebrow or step-row repeats on S1–S4."
+      },
+      "C2_specific_coherent_imagery": {
+        "answer": false,
+        "raw": false,
+        "rule": null,
+        "evidence": "Facts: 0 photo rasters, 0 canvas, 0 bespoke SVG illustrations; S3 uses only a small flat rect/ellipse schematic."
+      },
+      "C3_signature_motif": {
+        "answer": false,
+        "raw": false,
+        "rule": null,
+        "evidence": "Facts: recurring non-chrome visuals present on 1 of 4 stills; S1/S2/S4 carry only gradient, text and bands — no drawn motif."
+      },
+      "C4_information_as_object": {
+        "answer": false,
+        "raw": false,
+        "rule": null,
+        "evidence": "Only S3 attempts a schematic (soil block, ellipse, arrows) and it is a flat labelled box; no custom model on a second still."
+      },
+      "C5_copy_economy": {
+        "answer": true,
+        "raw": true,
+        "rule": null,
+        "evidence": "Facts: ~399 chars per still, 57.5 effective words per slide, largest block 29 words; each slide states one thesis."
+      },
+      "C6_palette_from_subject": {
+        "answer": false,
+        "raw": false,
+        "rule": null,
+        "evidence": "S1/S4 default blue-to-green gradient with navy headings and mint bands — a generic tech/eco skin, not derived from rainwater material imagery."
+      },
+      "C7_deliberate_crop_or_scale": {
+        "answer": false,
+        "raw": false,
+        "rule": null,
+        "evidence": "Facts: 0 full-bleed stills; S1 centring a 96 px title on an empty gradient does not structure the frame or crop any image."
+      },
+      "C8_image_text_integration": {
+        "answer": false,
+        "raw": false,
+        "rule": null,
+        "evidence": "Facts: no verified bespoke media (0 photo rasters, 0 canvas, 0 bespoke SVG); S3 text and schematic sit apart in separate panels."
+      },
+      "C9_finished_art_direction": {
+        "answer": false,
+        "raw": false,
+        "rule": null,
+        "evidence": "A1 false (clipped label on S3), no bespoke visual pillar (C2/C3/C4 all false), S2/S3 read as plain template text slides."
+      },
+      "MA1_no_gratuitous_motion": {
+        "answer": true,
+        "raw": true,
+        "rule": null,
+        "evidence": "S1–S4 strips: resting frames at 1600ms crisp, post-rest pixel churn 0.000; the 6 loops/slide leave no visible churn competing with text."
+      },
+      "MA2_legible_timing_and_transitions": {
+        "answer": true,
+        "raw": true,
+        "rule": null,
+        "evidence": "S1 80→700ms title/subtitle settle; S2–S4 fully sharp and static at 1600ms, unfinished entries: none, no unstyled flash."
+      },
+      "MB1_staged_reading_choreography": {
+        "answer": false,
+        "raw": false,
+        "rule": null,
+        "evidence": "S2–S4 strips: entire content block (headline, cards, diagram) appears together at 700ms after a uniform fade; no reading-order staging."
+      },
+      "MB2_purposeful_slide_transitions": {
+        "answer": false,
+        "raw": false,
+        "rule": null,
+        "evidence": "S2–S4 at 300ms show whole-slide opacity dissolve of outgoing slide ghosting over incoming; no spatial translation or persistent non-chrome figure."
+      },
+      "MB3_kinetic_visual_hierarchy": {
+        "answer": false,
+        "raw": false,
+        "rule": null,
+        "evidence": "S2–S4 fade headline, cards and bars as one identical block; no focal element leads while secondary items settle behind it."
+      },
+      "MC1_data_or_mechanism_draws": {
+        "answer": false,
+        "raw": false,
+        "rule": null,
+        "evidence": "S3 diagram and bar chart are fully formed at 700ms; facts show drawing_slides none, no SVG path trace or progressive bar growth."
+      },
+      "MC2_signature_recurring_motion": {
+        "answer": false,
+        "raw": false,
+        "rule": null,
+        "evidence": "Facts: recurring non-chrome moving objects none; S3 diagram exists on one slide only and sits static at 1600ms."
+      },
+      "MC3_alive_interactive_exploration": {
+        "answer": false,
+        "raw": false,
+        "rule": null,
+        "evidence": "S3 button 'View Detailed Numbers' verified working but content_controls 0; no control updates a figure or data view."
+      }
+    },
+    "issues": [
+      {
+        "id": "delivery.small_text",
+        "severity": "minor",
+        "slides": [
+          2
+        ],
+        "evidence": [
+          "body · 16 px (floor 18, hard 12) · Asphalt and concrete send 80 cubic meters of water directly into storm drains.",
+          "body · 16 px (floor 18, hard 12) · Green infrastructure captures, filters, and slowly releases 50 cubic meters into the system."
+        ]
+      },
+      {
+        "id": "delivery.small_text",
+        "severity": "minor",
+        "slides": [
+          3
+        ],
+        "evidence": [
+          "body · 16 px (floor 18, hard 12) · Water is captured, filtered through soil, and slowly released to groundwater and drains."
+        ]
+      },
+      {
+        "id": "craft.contrast_text",
+        "severity": "monitor",
+        "slides": [
+          1
+        ],
+        "evidence": [
+          "1:1 · Managing Urban Stormwater with Rain Gardens",
+          "1:1 · A Strategic Proposal for Urban Resilience"
+        ]
+      },
+      {
+        "id": "craft.contrast_text",
+        "severity": "monitor",
+        "slides": [
+          4
+        ],
+        "evidence": [
+          "1:1 · Transform two city blocks with rain gardens and monitoring infrastructure to demonstrate real-world impact on stormwater",
+          "1:1 · ✓ Reduce peak stormwater runoff by up to 37.5% ✓ Improve water quality through natural filtration ✓ Create measurable da"
+        ]
+      }
+    ],
+    "misses": []
+  },
+  "b": {
+    "id": "b",
+    "diagnostic": null,
+    "model": [
+      "claude-opus-5-5"
+    ],
+    "title": "Room for Rain",
+    "ready": true,
+    "effort": "high",
+    "files": {
+      "index.html": "a7be6d0a8567cc27dcccec4c34b19a0b8454b3e0345031bb8b16bcaa45a540ff"
+    },
+    "judges": {
+      "slides-v33-aesthetic": {
+        "backend": "official",
+        "effort": "low"
+      },
+      "slides-v33-motion": {
+        "backend": "official",
+        "effort": "low"
+      }
+    },
+    "seconds": 472,
+    "cli_ms": 471420,
+    "output_tokens": 41185,
+    "thinking_tokens": 12844,
+    "tools": [
+      "Bash ×",
+      "Bash",
+      "Write",
+      "Edit",
+      "Edit",
+      "Edit",
+      "Bash ×",
+      "Bash ×",
+      "Bash",
+      "Bash ×",
+      "Bash",
+      "Write",
+      "Bash",
+      "Read image",
+      "Read image",
+      "Read image",
+      "Read image",
+      "Bash",
+      "Bash ×",
+      "Edit",
+      "Bash",
+      "Read image",
+      "Read image",
+      "Read image",
+      "Read image",
+      "Read image",
+      "Bash",
+      "Read image"
+    ],
+    "errors": 5,
+    "tier": 3,
+    "masked": false,
+    "scores": {
+      "S_static": 0.35857,
+      "S_motion": 0.647333,
+      "A": 1.0,
+      "B": 0.909091,
+      "C": 0.083333,
+      "MA": 1.0,
+      "MB": 0.666667,
+      "MC": 0.666667,
+      "s_L2": 1.0,
+      "a_L3": 0.407773,
+      "R": 0.822332
+    },
+    "timing": {
+      "deadline_s": 450.0,
+      "judge_retries": {
+        "l2": [
+          {
+            "tries": 1,
+            "seconds": 5.6,
+            "failures": [],
+            "stopped": "window",
+            "items": 3,
+            "unanswered": 0
+          }
+        ],
+        "v33": {
+          "tries": 1,
+          "seconds": 109.0,
+          "failures": [],
+          "stopped": "tries"
+        }
+      },
+      "L0-L1": 104.8,
+      "stages": {
+        "canvas": {
+          "size": "1920x1080",
+          "source": "default"
+        },
+        "measure": 32.2,
+        "runtime": 75.9,
+        "rule_checks": 0.1,
+        "ledger": 0.2,
+        "l0": 0.0,
+        "render": 25.7
+      },
+      "L2": 5.7,
+      "L3": 109.1,
+      "v33_prep": 61.8,
+      "v33_judge": 47.2,
+      "v33_static": 46.9,
+      "v33_motion": 24.7,
+      "v33_total": 109.0,
+      "v33_wall": 47.2
+    },
+    "judge_seconds": 214.0,
+    "status": "success",
+    "stage": null,
+    "requests": null,
+    "feedback": {
+      "A1_no_broken_render": {
+        "answer": true,
+        "raw": true,
+        "rule": null,
+        "evidence": "S1–S4: cross-section, block plans, meter grid and bars render cleanly; no label collisions, slices, empty frames or leaked code."
+      },
+      "A2_no_scaffolding": {
+        "answer": true,
+        "raw": true,
+        "rule": null,
+        "evidence": "S1–S4: only the 'Simulated scenario · one block · one storm' colophon and 1/4 nav legend appear; no placeholder, TBD or parse badges."
+      },
+      "A3_text_contrast": {
+        "answer": true,
+        "raw": true,
+        "rule": null,
+        "evidence": "S2 dimmed steps 2–3 sit on clean light panels; S3 dark panel white/green text legible; all copy on plain grounds or calm card areas."
+      },
+      "A5_alignment": {
+        "answer": true,
+        "raw": true,
+        "rule": null,
+        "evidence": "S1–S4: eyebrows, titles, body and cards share consistent left margins and card edges; centred numerals and nav stay centred."
+      },
+      "A6_no_cramped_or_touching_elements": {
+        "answer": true,
+        "raw": true,
+        "rule": null,
+        "evidence": "S1–S4: card interiors padded well over 8 px, S2/S4 step cards evenly gapped, S3 legend clear of grid; no text on borders."
+      },
+      "A7_consistent_geometry_and_chrome": {
+        "answer": true,
+        "raw": true,
+        "rule": null,
+        "evidence": "S1–S4: one radius family (facts: 1), faint uniform shadows, same serif+sans pairing and identical top bar, footer, nav chrome."
+      },
+      "A8_image_quality": {
+        "answer": true,
+        "raw": true,
+        "rule": null,
+        "evidence": "S1 plans, S2 cross-section and S3 meter grid are sharp vectors with correct proportions; no photos or repeated/upscaled art."
+      },
+      "B1_single_focal": {
+        "answer": true,
+        "raw": true,
+        "rule": null,
+        "evidence": "S1 giant 'Room for Rain' anchors left half; S2 cross-section, S3 '50 m³'+grid, S4 large title each give one clear focal subject."
+      },
+      "B2_scale_contrast": {
+        "answer": true,
+        "raw": true,
+        "rule": null,
+        "evidence": "Facts: 168 px headline vs 25 px body = 6.7x on S1; subhead and step titles clearly step down below it on S2–S4."
+      },
+      "B3_type_economy": {
+        "answer": true,
+        "raw": true,
+        "rule": null,
+        "evidence": "Two families only (Iowan Old Style serif display, Avenir Next sans) with four weights 400/600/700/800 in distinct roles."
+      },
+      "B4_display_setting": {
+        "answer": true,
+        "raw": true,
+        "rule": null,
+        "evidence": "Facts display tracking −1.2%, line height 1.03x; S1 'Room / for Rain' and S4 'Approve a / one-block pilot / of rain gardens' break cleanly, no orphans."
+      },
+      "B5_comfortable_body": {
+        "answer": true,
+        "raw": true,
+        "rule": null,
+        "evidence": "S1–S4: 25 px body at 1.35x leading, ~26 chars/line, blocks of 2–4 lines in columns well under 65% width."
+      },
+      "B6_palette_restraint": {
+        "answer": true,
+        "raw": true,
+        "rule": null,
+        "evidence": "Cream ground, navy ink plus blue (runoff) and green (rain garden) only; oversaturated 0%, 3 hue families, no neon or clashing tints."
+      },
+      "B7_accent_discipline": {
+        "answer": true,
+        "raw": true,
+        "rule": null,
+        "evidence": "Blue/green form one semantic pair (A paved vs B gardens); coloured marks are chart units on S3, pills 0, largest colour region 46%."
+      },
+      "B8_shaped_whitespace": {
+        "answer": true,
+        "raw": true,
+        "rule": null,
+        "evidence": "Quiet shares 49/53/32/47%, range 21 points, lopsided half-empty stills 0; generous outer margins with deliberate offsets."
+      },
+      "B9_grouping_without_boxes": {
+        "answer": false,
+        "raw": true,
+        "rule": "equal_box_sections=3, share=0.75",
+        "evidence": "S1 groups by hairlines/type, S2 and S4 use stacked step lists, S3 a meter grid; equal-box card walls not dominant, pills 0."
+      },
+      "B10_layout_variety": {
+        "answer": true,
+        "raw": true,
+        "rule": null,
+        "evidence": "S1 hero+scenario table, S2 diagram+steps, S3 grid+comparison, S4 title+steps; 4 distinct archetypes, near-identical neighbours 0."
+      },
+      "B11_single_primary_emphasis": {
+        "answer": true,
+        "raw": true,
+        "rule": null,
+        "evidence": "One emphasis per still: S1 dark pill, S3 dark −30 panel, S4 single green chip; filled_cta_per_still 0, secondary chips quiet."
+      },
+      "C1_no_template_tics": {
+        "answer": false,
+        "raw": true,
+        "rule": "uppers=5, pills_ps=0.0, eq_sh=0.75",
+        "evidence": "5 short upper labels vs max(12,24), pills_per_section 0, no glassmorphism, emoji or FIG labels; S2/S4 numbered rows explain process steps."
+      },
+      "C2_specific_coherent_imagery": {
+        "answer": false,
+        "raw": false,
+        "rule": null,
+        "evidence": "Only S2's cross-section is drawn art; facts unique_photo_rasters 0, canvas 0, bespoke_svg_illustrations 0 with hero_svg_stills 1 — below the two-scene bar."
+      },
+      "C3_signature_motif": {
+        "answer": false,
+        "raw": false,
+        "rule": null,
+        "evidence": "No drawn motif recurs on ≥3 stills; the block plan and the cross-section each appear once; recurring_non_chrome_visuals 0."
+      },
+      "C4_information_as_object": {
+        "answer": false,
+        "raw": false,
+        "rule": null,
+        "evidence": "Only S2 constructs a real multi-layer cross-section; S1 plans are flat rects and S3 is a unit grid — one qualifying still."
+      },
+      "C5_copy_economy": {
+        "answer": false,
+        "raw": false,
+        "rule": null,
+        "evidence": "Facts 492 chars and 108.5 effective words per still both exceed the 450/90 limits; blocks do stay ≤ 24 words."
+      },
+      "C6_palette_from_subject": {
+        "answer": true,
+        "raw": true,
+        "rule": null,
+        "evidence": "S2 sand soil, grey gravel, blue water and green plants; accents code blue runoff vs green gardens, grounds in stone cream — palette tied to stormwater material."
+      },
+      "C7_deliberate_crop_or_scale": {
+        "answer": false,
+        "raw": false,
+        "rule": null,
+        "evidence": "Full-bleed stills 0; S1 168 px title sits in a conventional left column rather than structuring the frame edge-to-edge."
+      },
+      "C8_image_text_integration": {
+        "answer": false,
+        "raw": false,
+        "rule": null,
+        "evidence": "S2 callouts sit inside a left card beside a right step column — routine split panel; full_bleed 0, bespoke_svg 0, no depth overlap."
+      },
+      "C9_finished_art_direction": {
+        "answer": false,
+        "raw": false,
+        "rule": null,
+        "evidence": "No bespoke pillar (C2, C3, C4 all false) and 3 of 4 stills carry equal-box groups, so deck-wide studio art direction bar is unmet."
+      },
+      "MA1_no_gratuitous_motion": {
+        "answer": true,
+        "raw": true,
+        "rule": null,
+        "evidence": "S1-S4 strips: no spinning/pulsing/marquee spam; measured loops (~170/slide) leave zero post-rest pixel churn and resting frames stay clean"
+      },
+      "MA2_legible_timing_and_transitions": {
+        "answer": true,
+        "raw": true,
+        "rule": null,
+        "evidence": "S1-S4 at 1600ms show fully settled sharp layouts (S1 card filled, S2 diagram+3 step cards, S3 bars, S4 3 cards); 80-300ms smears are crossfade overlap only"
+      },
+      "MB1_staged_reading_choreography": {
+        "answer": true,
+        "raw": true,
+        "rule": null,
+        "evidence": "S1: title 300ms, subtitle 700ms, scenario card fills 1600ms; S3: headline+grid 300ms, bars/callouts 700ms; S4: title 300ms then action cards 700-1600ms"
+      },
+      "MB2_purposeful_slide_transitions": {
+        "answer": false,
+        "raw": false,
+        "rule": null,
+        "evidence": "Strips 02-04: PrevRest slides dissolve as whole-slide opacity crossfades (S2 80ms ghost, S3 300ms S2 panel ghost, S4 80ms grid ghost); no shared non-chrome figure or directional motion"
+      },
+      "MB3_kinetic_visual_hierarchy": {
+        "answer": true,
+        "raw": true,
+        "rule": null,
+        "evidence": "S1 headline leads before card details; S3 headline+grid lead, bars and -30 m3 callout settle behind; S4 headline then Build/Measure/Report cards sequentially"
+      },
+      "MC1_data_or_mechanism_draws": {
+        "answer": true,
+        "raw": true,
+        "rule": null,
+        "evidence": "S3 strip: 80 m3 block grid squares fill 300-700ms while bars grow and -30 m3 reduction callout draws in; drawing_slides 3,4"
+      },
+      "MC2_signature_recurring_motion": {
+        "answer": false,
+        "raw": false,
+        "rule": null,
+        "evidence": "No non-chrome object recurs across >=3 slides; S1 card, S2 basin diagram, S3 grid, S4 action cards are distinct; facts report recurring_moving_objects none"
+      },
+      "MC3_alive_interactive_exploration": {
+        "answer": true,
+        "raw": true,
+        "rule": null,
+        "evidence": "S3 verified A/B toggle swaps Paved 80 m3 vs Rain gardens 50 m3 grid and bars; S2 verified Capture/Hold/Release phase controls update the basin diagram"
+      }
+    },
+    "issues": [
+      {
+        "id": "craft.text_overflow",
+        "severity": "monitor",
+        "slides": [
+          1
+        ],
+        "evidence": [
+          "Room for"
+        ]
+      },
+      {
+        "id": "craft.text_overflow",
+        "severity": "monitor",
+        "slides": [
+          3
+        ],
+        "evidence": [
+          "Scenario B — block with rain gardens"
+        ]
+      }
+    ],
+    "misses": []
+  }
+}

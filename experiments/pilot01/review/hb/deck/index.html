@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Room for Rain - City Council Presentation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #1a1a1a;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            width: 100vw;
+        }
+
+        .presentation-container {
+            width: 1920px;
+            height: 1080px;
+            background: white;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .slide {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 0.8s ease-in-out;
+            pointer-events: none;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 60px;
+        }
+
+        .slide.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        /* Slide 1: Title */
+        .slide-1 {
+            background: linear-gradient(135deg, #2c5f8d 0%, #1e9e74 100%);
+            justify-content: space-between;
+            align-items: flex-start;
+            padding: 120px 60px 60px 60px;
+        }
+
+        .slide-1 .content {
+            width: 100%;
+            text-align: center;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .slide-1 h1 {
+            font-size: 96px;
+            color: white;
+            margin-bottom: 30px;
+            animation: slideInDown 1s ease-out;
+            font-weight: 700;
+        }
+
+        .slide-1 .subtitle {
+            font-size: 36px;
+            color: rgba(255, 255, 255, 0.95);
+            animation: slideInUp 1s ease-out 0.3s both;
+            font-weight: 300;
+        }
+
+        .slide-1 .footer {
+            text-align: right;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 18px;
+            align-self: flex-end;
+        }
+
+        /* Slide 2: Scenario */
+        .slide-2 {
+            background: linear-gradient(to bottom, #f8f9fa 0%, #ffffff 100%);
+            justify-content: flex-start;
+            padding-top: 80px;
+        }
+
+        .slide-2 h2 {
+            font-size: 56px;
+            color: #2c5f8d;
+            margin-bottom: 40px;
+            animation: slideInDown 0.8s ease-out;
+        }
+
+        .slide-2 .scenario-content {
+            width: 100%;
+            max-width: 1600px;
+        }
+
+        .scenario-text {
+            font-size: 28px;
+            line-height: 1.8;
+            color: #333;
+            margin-bottom: 30px;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+
+        .scenario-highlight {
+            background: linear-gradient(120deg, #d4f1e4 0%, #e8f8f5 100%);
+            padding: 30px 40px;
+            border-left: 6px solid #1e9e74;
+            border-radius: 8px;
+            margin: 20px 0;
+            font-weight: 500;
+            color: #1a3a3a;
+            animation: slideInRight 0.8s ease-out 0.4s both;
+        }
+
+        /* Slide 3: Visualization */
+        .slide-3 {
+            background: linear-gradient(to bottom, #f8f9fa 0%, #ffffff 100%);
+            justify-content: flex-start;
+            padding-top: 60px;
+            overflow-y: auto;
+        }
+
+        .slide-3 h2 {
+            font-size: 56px;
+            color: #2c5f8d;
+            margin-bottom: 40px;
+            animation: slideInDown 0.8s ease-out;
+        }
+
+        .visualization-wrapper {
+            width: 100%;
+            max-width: 1700px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: start;
+        }
+
+        .rain-garden-vis {
+            animation: fadeInLeft 0.8s ease-out 0.3s both;
+        }
+
+        .comparison-vis {
+            animation: fadeInRight 0.8s ease-out 0.3s both;
+        }
+
+        .vis-title {
+            font-size: 24px;
+            font-weight: 600;
+            color: #2c5f8d;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .interactive-controls {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 16px;
+            color: #666;
+        }
+
+        .toggle-btn {
+            background: linear-gradient(135deg, #1e9e74 0%, #2c5f8d 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: transform 0.2s, box-shadow 0.2s;
+            font-weight: 600;
+        }
+
+        .toggle-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(30, 158, 116, 0.3);
+        }
+
+        .toggle-btn:active {
+            transform: translateY(0);
+        }
+
+        .comparison-container {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .comparison-item {
+            text-align: center;
+        }
+
+        .comparison-value {
+            font-size: 48px;
+            font-weight: 700;
+            margin: 15px 0;
+            transition: all 0.5s ease;
+        }
+
+        .comparison-item.paved .comparison-value {
+            color: #8b7355;
+        }
+
+        .comparison-item.garden .comparison-value {
+            color: #1e9e74;
+        }
+
+        .comparison-item.reduction .comparison-value {
+            color: #2c5f8d;
+        }
+
+        .comparison-label {
+            font-size: 18px;
+            color: #666;
+            font-weight: 500;
+        }
+
+        /* Slide 4: Recommendation */
+        .slide-4 {
+            background: linear-gradient(135deg, #2c5f8d 0%, #1e9e74 100%);
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .slide-4 h2 {
+            font-size: 64px;
+            color: white;
+            margin-bottom: 50px;
+            animation: slideInDown 0.8s ease-out;
+            font-weight: 700;
+        }
+
+        .slide-4 .recommendation-content {
+            max-width: 1400px;
+            animation: fadeInUp 0.8s ease-out 0.3s both;
+        }
+
+        .recommendation-text {
+            font-size: 32px;
+            color: white;
+            line-height: 1.8;
+            margin-bottom: 40px;
+            font-weight: 300;
+        }
+
+        .recommendation-highlight {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 40px 50px;
+            border-radius: 12px;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            margin: 30px 0;
+            animation: scaleIn 0.8s ease-out 0.5s both;
+        }
+
+        .recommendation-highlight h3 {
+            font-size: 36px;
+            color: white;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .recommendation-highlight p {
+            font-size: 26px;
+            color: rgba(255, 255, 255, 0.95);
+            font-weight: 300;
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        .nav-hint {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            font-size: 14px;
+            color: #999;
+            z-index: 1000;
+        }
+
+        .slide-counter {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            font-size: 18px;
+            color: #999;
+            z-index: 1000;
+            font-weight: 500;
+        }
+
+        /* Animations */
+        @keyframes slideInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes waterFlow {
+            0%, 100% {
+                fill: #3498db;
+                opacity: 0.8;
+            }
+            50% {
+                fill: #2980b9;
+                opacity: 1;
+            }
+        }
+
+        @keyframes waterRipple {
+            0%, 100% {
+                r: 20px;
+                opacity: 1;
+            }
+            100% {
+                r: 60px;
+                opacity: 0;
+            }
+        }
+
+        .water-animated {
+            animation: waterFlow 2s ease-in-out infinite;
+        }
+
+        svg {
+            display: block;
+            margin: 0 auto;
+        }
+
+        @media (max-width: 1920px) {
+            .presentation-container {
+                transform: scale(calc(min(100vw / 1920, 100vh / 1080)));
+                transform-origin: top center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="presentation-container">
+        <!-- Slide 1: Title -->
+        <section class="slide slide-1 active">
+            <div class="content">
+                <h1>Room for Rain</h1>
+                <p class="subtitle">Managing Urban Stormwater with Rain Gardens</p>
+            </div>
+            <div class="footer">A Strategic Proposal for Urban Resilience</div>
+        </section>
+
+        <!-- Slide 2: Scenario -->
+        <section class="slide slide-2">
+            <h2>The Storm Scenario</h2>
+            <div class="scenario-content">
+                <p class="scenario-text">A single storm event brings sustained rainfall to our city. We examine two adjacent urban blocks, identical in size and layout, but with fundamentally different approaches to stormwater management.</p>
+
+                <div class="scenario-highlight">
+                    <strong>Block A — Traditional Paved Surface:</strong><br>
+                    Asphalt and concrete send 80 cubic meters of water directly into storm drains.
+                </div>
+
+                <div class="scenario-highlight">
+                    <strong>Block B — Enhanced with Rain Gardens:</strong><br>
+                    Green infrastructure captures, filters, and slowly releases 50 cubic meters into the system.
+                </div>
+
+                <p class="scenario-text" style="margin-top: 50px; font-weight: 500; font-size: 32px; color: #1e9e74;">
+                    The difference: 30 cubic meters of reduced peak runoff and improved water quality.
+                </p>
+            </div>
+        </section>
+
+        <!-- Slide 3: Visualization -->
+        <section class="slide slide-3">
+            <h2>How Rain Gardens Work</h2>
+            <div class="visualization-wrapper">
+                <!-- Rain Garden Mechanics -->
+                <div class="rain-garden-vis">
+                    <div class="vis-title">Rain Garden Mechanics</div>
+                    <svg width="400" height="400" viewBox="0 0 400 400" style="border: 1px solid #e0e0e0; border-radius: 8px; background: white;">
+                        <!-- Ground -->
+                        <rect x="20" y="200" width="360" height="180" fill="#8b7355" opacity="0.3"/>
+                        <!-- Rain garden bed -->
+                        <ellipse cx="200" cy="180" rx="120" ry="60" fill="#90EE90" opacity="0.4"/>
+                        <!-- Soil layers -->
+                        <rect x="100" y="180" width="200" height="80" fill="#d2b48c" opacity="0.6"/>
+                        <!-- Water infiltration -->
+                        <circle cx="140" cy="140" r="15" class="water-animated"/>
+                        <circle cx="200" cy="130" r="15" class="water-animated" style="animation-delay: 0.3s;"/>
+                        <circle cx="260" cy="140" r="15" class="water-animated" style="animation-delay: 0.6s;"/>
+                        <!-- Arrows for percolation -->
+                        <defs>
+                            <marker id="arrowhead" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto">
+                                <polygon points="0,0 10,5 0,10" fill="#1e9e74" opacity="0.6"/>
+                            </marker>
+                        </defs>
+                        <line x1="140" y1="160" x2="140" y2="210" stroke="#1e9e74" stroke-width="2" marker-end="url(#arrowhead)" opacity="0.6"/>
+                        <line x1="200" y1="150" x2="200" y2="210" stroke="#1e9e74" stroke-width="2" marker-end="url(#arrowhead)" opacity="0.6"/>
+                        <line x1="260" y1="160" x2="260" y2="210" stroke="#1e9e74" stroke-width="2" marker-end="url(#arrowhead)" opacity="0.6"/>
+                        <!-- Labels -->
+                        <text x="200" y="30" font-size="18" font-weight="bold" text-anchor="middle" fill="#2c5f8d">Rainfall</text>
+                        <text x="200" y="250" font-size="14" text-anchor="middle" fill="#666">1. Capture</text>
+                        <text x="50" y="310" font-size="14" fill="#666">2. Infiltrate</text>
+                        <text x="350" y="310" font-size="14" fill="#666">3. Release</text>
+                    </svg>
+                    <div class="interactive-controls">
+                        <p>Water is captured, filtered through soil, and slowly released to groundwater and drains.</p>
+                    </div>
+                </div>
+
+                <!-- Comparison Chart -->
+                <div class="comparison-vis">
+                    <div class="vis-title">Runoff Comparison</div>
+                    <svg width="400" height="400" viewBox="0 0 400 400" style="border: 1px solid #e0e0e0; border-radius: 8px; background: white;">
+                        <!-- Paved Block -->
+                        <rect x="30" y="80" width="80" height="240" fill="#8b7355" opacity="0.3"/>
+                        <text x="70" y="40" font-size="14" font-weight="bold" text-anchor="middle" fill="#2c5f8d">Paved Block</text>
+                        <text x="70" y="340" font-size="20" font-weight="bold" text-anchor="middle" fill="#8b7355">80 m³</text>
+
+                        <!-- Rain Garden Block -->
+                        <rect x="150" y="140" width="80" height="180" fill="#1e9e74" opacity="0.4"/>
+                        <text x="190" y="40" font-size="14" font-weight="bold" text-anchor="middle" fill="#2c5f8d">Rain Garden</text>
+                        <text x="190" y="340" font-size="20" font-weight="bold" text-anchor="middle" fill="#1e9e74">50 m³</text>
+
+                        <!-- Reduction -->
+                        <line x1="270" y1="150" x2="320" y2="150" stroke="#2c5f8d" stroke-width="3" stroke-dasharray="5,5"/>
+                        <text x="295" y="140" font-size="12" text-anchor="middle" fill="#2c5f8d">30 m³</text>
+                        <text x="295" y="175" font-size="12" text-anchor="middle" fill="#2c5f8d">reduction</text>
+
+                        <!-- Labels -->
+                        <text x="70" y="370" font-size="12" text-anchor="middle" fill="#666">Peak Runoff</text>
+                        <text x="190" y="370" font-size="12" text-anchor="middle" fill="#666">Peak Runoff</text>
+                    </svg>
+                    <div class="interactive-controls">
+                        <button class="toggle-btn" onclick="toggleComparison()">View Detailed Numbers</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Detailed Comparison (Hidden by default) -->
+            <div id="detailedComparison" style="display: none; margin-top: 50px; animation: fadeInUp 0.5s ease-out;">
+                <div class="comparison-container">
+                    <div class="comparison-item paved">
+                        <div class="comparison-label">Paved Block</div>
+                        <div class="comparison-value">80 m³</div>
+                        <div class="comparison-label">Direct to drains</div>
+                    </div>
+                    <div class="comparison-item garden">
+                        <div class="comparison-label">Rain Garden Block</div>
+                        <div class="comparison-value">50 m³</div>
+                        <div class="comparison-label">Managed infiltration</div>
+                    </div>
+                    <div class="comparison-item reduction">
+                        <div class="comparison-label">System Reduction</div>
+                        <div class="comparison-value">37.5%</div>
+                        <div class="comparison-label">Stormwater decrease</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 4: Recommendation -->
+        <section class="slide slide-4">
+            <div class="recommendation-content">
+                <h2>Pilot Program Recommendation</h2>
+
+                <div class="recommendation-highlight">
+                    <h3>Launch a 12-Month Pilot</h3>
+                    <p>Transform two city blocks with rain gardens and monitoring infrastructure to demonstrate real-world impact on stormwater management and urban flood resilience.</p>
+                </div>
+
+                <div class="recommendation-text">
+                    <strong>Expected Outcomes:</strong><br>
+                    ✓ Reduce peak stormwater runoff by up to 37.5%<br>
+                    ✓ Improve water quality through natural filtration<br>
+                    ✓ Create measurable data for future citywide rollout<br>
+                    ✓ Enhance urban aesthetics with green infrastructure
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Navigation Hints -->
+    <div class="slide-counter"><span id="current">1</span> / 4</div>
+    <div class="nav-hint">Space / → Next  |  ← Previous  |  Home / End</div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+
+        function showSlide(n) {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (n + totalSlides) % totalSlides;
+            slides[currentSlide].classList.add('active');
+            document.getElementById('current').textContent = currentSlide + 1;
+
+            // Hide detailed comparison when changing slides
+            const detailedComp = document.getElementById('detailedComparison');
+            if (detailedComp) {
+                detailedComp.style.display = 'none';
+            }
+        }
+
+        function nextSlide() {
+            showSlide(currentSlide + 1);
+        }
+
+        function prevSlide() {
+            showSlide(currentSlide - 1);
+        }
+
+        function toggleComparison() {
+            const detailedComp = document.getElementById('detailedComparison');
+            if (detailedComp.style.display === 'none') {
+                detailedComp.style.display = 'block';
+            } else {
+                detailedComp.style.display = 'none';
+            }
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+                e.preventDefault();
+                nextSlide();
+            } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+                e.preventDefault();
+                prevSlide();
+            } else if (e.key === 'Home') {
+                e.preventDefault();
+                showSlide(0);
+            } else if (e.key === 'End') {
+                e.preventDefault();
+                showSlide(totalSlides - 1);
+            }
+        });
+
+        // Show first slide on load
+        showSlide(0);
+    </script>
+</body>
+</html>

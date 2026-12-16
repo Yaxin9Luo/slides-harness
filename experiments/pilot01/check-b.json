@@ -1,0 +1,71 @@
+{
+  "items": [
+    {
+      "id": "c01",
+      "owner": "code",
+      "kind": "page_count",
+      "params": {
+        "min": 4,
+        "max": 4
+      },
+      "severity": "severe"
+    },
+    {
+      "id": "c02",
+      "owner": "code",
+      "kind": "language",
+      "params": {
+        "code": "en"
+      },
+      "severity": "severe"
+    },
+    {
+      "id": "n0",
+      "owner": "code",
+      "kind": "number",
+      "params": {
+        "value": "80"
+      },
+      "severity": "severe"
+    },
+    {
+      "id": "n1",
+      "owner": "code",
+      "kind": "number",
+      "params": {
+        "value": "50"
+      },
+      "severity": "severe"
+    },
+    {
+      "id": "n2",
+      "owner": "code",
+      "kind": "number",
+      "params": {
+        "value": "30"
+      },
+      "severity": "severe"
+    },
+    {
+      "id": "t0",
+      "owner": "text",
+      "claim": "The figures compare simulated storm outcomes.",
+      "check": "Check the slide text for this meaning, allowing accurate paraphrase. Quote the supporting text.",
+      "severity": "normal"
+    },
+    {
+      "id": "t1",
+      "owner": "text",
+      "claim": "The garden retains rainwater and releases it gradually.",
+      "check": "Check the slide text for this meaning, allowing accurate paraphrase. Quote the supporting text.",
+      "severity": "normal"
+    },
+    {
+      "id": "t2",
+      "owner": "text",
+      "claim": "A pilot is recommended.",
+      "check": "Check the slide text for this meaning, allowing accurate paraphrase. Quote the supporting text.",
+      "severity": "normal"
+    }
+  ]
+}

@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Room for Rain — City Council Briefing</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="viewport" id="viewport">
+  <div class="stage" id="stage">
+
+    <!-- SLIDE 1 — TITLE / SCENARIO -->
+    <section class="slide slide-1" data-index="0">
+      <div class="rain-bg" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span>
+      </div>
+      <div class="content">
+        <p class="kicker">City Council Briefing · Stormwater Program</p>
+        <h1 class="title-main">Room for&nbsp;Rain</h1>
+        <p class="subtitle">What one storm teaches us about paving less and planting more</p>
+
+        <div class="scenario-box">
+          <p class="scenario-label">THE SIMULATION</p>
+          <p class="scenario-text">
+            A city hydrology model replays <strong>one identical storm</strong> over a
+            <strong>1,000&nbsp;m² residential block</strong> — once as it is built today, and once
+            retrofitted with rain gardens — to compare how much water reaches the storm drains.
+          </p>
+          <div class="scenario-pair">
+            <div class="scenario-card paved">
+              <svg class="mini-icon" viewBox="0 0 64 64"><rect x="6" y="40" width="52" height="16" rx="2" fill="#9aa7af"/><rect x="6" y="34" width="52" height="6" fill="#7c8992"/><path d="M14 34 L20 20 M30 34 L36 18 M46 34 L52 22" stroke="#c7ced2" stroke-width="2" stroke-linecap="round"/></svg>
+              <p class="scenario-card-title">Block A — Fully Paved</p>
+              <p class="scenario-card-sub">Same storm, impervious surface</p>
+            </div>
+            <div class="scenario-vs">vs</div>
+            <div class="scenario-card garden">
+              <svg class="mini-icon" viewBox="0 0 64 64"><ellipse cx="32" cy="48" rx="26" ry="10" fill="#bfe3c8"/><path d="M32 44c-6-10-2-18 0-24 2 6 6 14 0 24z" fill="#3fae5b"/><path d="M24 40c-4-6-1-12 1-16 1 4 4 9 0 16z" fill="#2f8f49"/><path d="M40 40c4-6 1-12-1-16-1 4-4 9 0 16z" fill="#2f8f49"/></svg>
+              <p class="scenario-card-title">Block B — With Rain Gardens</p>
+              <p class="scenario-card-sub">Same storm, 30% converted</p>
+            </div>
+          </div>
+        </div>
+
+        <p class="footnote">Figures are from a single simulated storm event, not long-term averages.</p>
+      </div>
+    </section>
+
+    <!-- SLIDE 2 — HOW A RAIN GARDEN WORKS -->
+    <section class="slide slide-2" data-index="1">
+      <div class="content">
+        <p class="kicker">How the design works</p>
+        <h2 class="title-sub">How a Rain Garden Holds and Releases Water</h2>
+        <p class="lede">Pavement sends a storm straight to the drain. A rain garden interrupts that path —
+          catching, soaking in, storing, then releasing water slowly.</p>
+
+        <div class="diagrams">
+          <div class="diagram-panel">
+            <p class="diagram-title">Block A · Paved surface</p>
+            <svg viewBox="0 0 600 420" class="diagram-svg paved-svg">
+              <rect x="0" y="330" width="600" height="90" fill="#eef3f5"/>
+              <rect x="0" y="330" width="600" height="18" fill="#9aa7af"/>
+              <rect x="0" y="312" width="600" height="18" fill="#c7ced2"/>
+              <rect x="500" y="330" width="40" height="70" fill="#5c6a72"/>
+              <rect x="508" y="340" width="24" height="50" fill="#2a343a"/>
+              <text x="520" y="412" text-anchor="middle" class="svg-label">drain</text>
+              <g class="cloud">
+                <ellipse cx="150" cy="60" rx="70" ry="30" fill="#cfe0ea"/>
+                <ellipse cx="210" cy="50" rx="55" ry="26" fill="#cfe0ea"/>
+              </g>
+              <g class="rain-group-fast">
+                <line x1="150" y1="90" x2="140" y2="130" class="drop"/>
+                <line x1="190" y1="90" x2="180" y2="130" class="drop" style="animation-delay:.15s"/>
+                <line x1="230" y1="90" x2="220" y2="130" class="drop" style="animation-delay:.3s"/>
+                <line x1="270" y1="90" x2="260" y2="130" class="drop" style="animation-delay:.45s"/>
+              </g>
+              <path d="M170 312 C 260 312, 340 312, 500 345" class="flow-fast" fill="none"/>
+              <circle r="4" class="flow-dot-fast"><animateMotion dur="1.4s" repeatCount="indefinite" path="M170 312 C 260 312, 340 312, 500 345"/></circle>
+              <text x="300" y="300" text-anchor="middle" class="svg-caption">Runoff reaches the drain immediately</text>
+            </svg>
+          </div>
+
+          <div class="diagram-panel">
+            <p class="diagram-title">Block B · Rain garden cross-section</p>
+            <svg viewBox="0 0 600 420" class="diagram-svg garden-svg">
+              <rect x="0" y="380" width="600" height="40" fill="#5c6a72"/>
+              <rect x="0" y="330" width="600" height="50" fill="#8a6240"/>
+              <rect x="0" y="280" width="600" height="50" fill="#a97a4c"/>
+              <path d="M0 260 Q150 300 300 262 T600 260 L600 280 L0 280 Z" fill="#bfe3c8"/>
+              <path d="M0 260 Q150 300 300 262 T600 260" fill="none" stroke="#3fae5b" stroke-width="4"/>
+              <g class="plants">
+                <path d="M90 260c-6-10-2-18 0-24 2 6 6 14 0 24z" fill="#3fae5b"/>
+                <path d="M300 262c-6-10-2-18 0-24 2 6 6 14 0 24z" fill="#3fae5b"/>
+                <path d="M490 260c-6-10-2-18 0-24 2 6 6 14 0 24z" fill="#3fae5b"/>
+              </g>
+              <rect x="40" y="245" width="520" height="18" rx="9" class="ponding-water"/>
+              <g class="cloud">
+                <ellipse cx="150" cy="55" rx="70" ry="28" fill="#cfe0ea"/>
+                <ellipse cx="210" cy="46" rx="55" ry="24" fill="#cfe0ea"/>
+              </g>
+              <g class="rain-group-slow">
+                <line x1="150" y1="84" x2="140" y2="230" class="drop"/>
+                <line x1="200" y1="84" x2="190" y2="230" class="drop" style="animation-delay:.3s"/>
+                <line x1="250" y1="84" x2="240" y2="230" class="drop" style="animation-delay:.6s"/>
+              </g>
+              <rect x="40" y="263" width="520" height="17" class="seep-fill"/>
+              <rect x="40" y="280" width="520" height="50" class="storage-fill"/>
+              <rect x="280" y="375" width="40" height="10" fill="#2a343a"/>
+              <circle r="3" class="flow-dot-slow"><animateMotion dur="3.6s" repeatCount="indefinite" path="M300 380 C 340 385, 400 390, 520 405" begin="1.6s"/></circle>
+              <rect x="500" y="388" width="40" height="32" fill="#5c6a72"/>
+              <text x="520" y="430" text-anchor="middle" class="svg-label">slow release</text>
+              <text x="300" y="20" text-anchor="middle" class="svg-caption">Ponds → infiltrates → stores → trickles out</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="legend">
+          <span><i class="swatch" style="background:#bfe3c8"></i>Ponding &amp; mulch</span>
+          <span><i class="swatch" style="background:#8a6240"></i>Engineered soil</span>
+          <span><i class="swatch" style="background:#a97a4c"></i>Gravel storage layer</span>
+          <span><i class="swatch" style="background:#5c6a72"></i>Perforated underdrain</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 3 — NUMBERS + INTERACTIVE COMPARISON -->
+    <section class="slide slide-3" data-index="2">
+      <div class="content">
+        <p class="kicker">Simulated storm outcomes</p>
+        <h2 class="title-sub">Same Storm, Two Very Different Outcomes</h2>
+
+        <div class="stat-row">
+          <div class="stat-card paved-card">
+            <p class="stat-card-title">Block A — Fully Paved</p>
+            <div class="tank"><div class="water" style="height:80%"></div></div>
+            <p class="stat-figure">80 <span>m³</span></p>
+            <p class="stat-label">reaches storm drains</p>
+          </div>
+
+          <div class="reduction-card">
+            <p class="reduction-arrow">&#8595;</p>
+            <p class="reduction-figure">-30 m³</p>
+            <p class="reduction-label">absolute reduction</p>
+            <p class="reduction-sub">(37.5% less runoff, same storm)</p>
+          </div>
+
+          <div class="stat-card garden-card">
+            <p class="stat-card-title">Block B — With Rain Gardens</p>
+            <div class="tank"><div class="water" style="height:50%"></div></div>
+            <p class="stat-figure">50 <span>m³</span></p>
+            <p class="stat-label">reaches storm drains</p>
+          </div>
+        </div>
+
+        <div class="interactive-panel">
+          <div class="interactive-head">
+            <p class="interactive-title">Try it — slide the retrofit share for this block</p>
+            <div class="preset-buttons">
+              <button type="button" class="preset-btn" data-pct="0">Fully paved</button>
+              <button type="button" class="preset-btn" data-pct="30">Pilot (30%)</button>
+              <button type="button" class="preset-btn" data-pct="100">Fully rain garden</button>
+            </div>
+          </div>
+
+          <input type="range" id="pctSlider" min="0" max="100" step="1" value="30" class="pct-slider" aria-label="Share of block converted to rain gardens">
+
+          <div class="interactive-readout">
+            <div class="readout-item">
+              <p class="readout-label">Share converted to rain gardens</p>
+              <p class="readout-value" id="pctValue">30%</p>
+            </div>
+            <div class="readout-tank">
+              <div class="tank"><div class="water" id="liveWater" style="height:71%"></div></div>
+            </div>
+            <div class="readout-item">
+              <p class="readout-label">Simulated runoff to drains</p>
+              <p class="readout-value" id="runoffValue">71.0 m³</p>
+            </div>
+            <div class="readout-item">
+              <p class="readout-label">Reduction vs. fully paved</p>
+              <p class="readout-value accent" id="reductionValue">9.0 m³ (11%)</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 4 — RECOMMENDATION -->
+    <section class="slide slide-4" data-index="3">
+      <div class="content">
+        <p class="kicker">Recommendation</p>
+        <h2 class="title-sub">Fund a Rain Garden Pilot</h2>
+        <p class="lede">Confirm the simulation against real storms before committing to a citywide retrofit.</p>
+
+        <div class="reco-layout">
+          <ul class="reco-list">
+            <li><strong>Select one pilot block</strong> (~1,000 m², residential) matching this simulation.</li>
+            <li><strong>Retrofit ~30%</strong> of paved surface into engineered rain gardens.</li>
+            <li><strong>Instrument the storm drain</strong> with a flow monitor to measure real outcomes.</li>
+            <li><strong>Track three storm seasons</strong> and compare against the simulated 50&nbsp;m³ target.</li>
+            <li><strong>If validated,</strong> fold rain gardens into design standards for new developments and retrofits citywide.</li>
+          </ul>
+
+          <div class="reco-highlight">
+            <p class="reco-highlight-label">Target per storm event</p>
+            <p class="reco-highlight-figure">30 m³ less<br>runoff to drains</p>
+            <p class="reco-highlight-sub">80 m³ → 50 m³ &nbsp;·&nbsp; −37.5%</p>
+          </div>
+        </div>
+
+        <div class="timeline">
+          <div class="timeline-line"></div>
+          <div class="timeline-step">
+            <span class="timeline-dot"></span>
+            <p class="timeline-title">Year 1</p>
+            <p class="timeline-text">Select block &amp; install rain gardens + flow monitor</p>
+          </div>
+          <div class="timeline-step">
+            <span class="timeline-dot"></span>
+            <p class="timeline-title">Year 2</p>
+            <p class="timeline-text">Monitor storms, compare to simulation</p>
+          </div>
+          <div class="timeline-step">
+            <span class="timeline-dot"></span>
+            <p class="timeline-title">Year 3</p>
+            <p class="timeline-text">Evaluate results &amp; scale citywide if validated</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- NAVIGATION UI -->
+  <nav class="nav-ui" aria-label="Slide navigation">
+    <button type="button" class="nav-btn nav-prev" id="prevBtn" aria-label="Previous slide">&#8592;</button>
+    <div class="nav-dots" id="navDots">
+      <button type="button" class="nav-dot" data-goto="0" aria-label="Go to slide 1"></button>
+      <button type="button" class="nav-dot" data-goto="1" aria-label="Go to slide 2"></button>
+      <button type="button" class="nav-dot" data-goto="2" aria-label="Go to slide 3"></button>
+      <button type="button" class="nav-dot" data-goto="3" aria-label="Go to slide 4"></button>
+    </div>
+    <button type="button" class="nav-btn nav-next" id="nextBtn" aria-label="Next slide">&#8594;</button>
+    <span class="nav-count" id="navCount">1 / 4</span>
+  </nav>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

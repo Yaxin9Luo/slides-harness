@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>The Night Shift — Nocturnal Pollination</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root{
+    --navy-deep:#0a0e1f;
+    --navy:#121a33;
+    --navy-light:#1c2850;
+    --violet:#4a3b8c;
+    --teal:#2fd4c4;
+    --teal-dim:#1a8d82;
+    --cream:#f6efd9;
+    --cream-dim:#cfc6a3;
+    --moth-brown:#7a6350;
+    --moth-dark:#4a3a2d;
+    --gold:#e8b84b;
+    --warn:#ff8a5c;
+  }
+
+  *{box-sizing:border-box;}
+
+  html,body{
+    margin:0;
+    padding:0;
+    width:100%;
+    height:100%;
+    background:#000;
+    overflow:hidden;
+    font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;
+  }
+
+  .viewport{
+    position:fixed;
+    inset:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:radial-gradient(circle at 50% 30%, #141b36 0%, #05070f 70%);
+    overflow:hidden;
+  }
+
+  .stage{
+    position:relative;
+    width:1920px;
+    height:1080px;
+    flex-shrink:0;
+    transform-origin:center center;
+    background:var(--navy-deep);
+    box-shadow:0 0 160px rgba(0,0,0,0.8);
+  }
+
+  section.slide{
+    position:absolute;
+    inset:0;
+    width:1920px;
+    height:1080px;
+    display:none;
+    flex-direction:column;
+    color:var(--cream);
+    overflow:hidden;
+  }
+  section.slide.active{ display:flex; }
+
+  /* starfield background shared */
+  .stars{
+    position:absolute; inset:0; overflow:hidden; pointer-events:none;
+  }
+  .star{
+    position:absolute;
+    width:3px; height:3px;
+    background:var(--cream);
+    border-radius:50%;
+    opacity:.6;
+    animation:twinkle 3.4s ease-in-out infinite;
+  }
+  @keyframes twinkle{
+    0%,100%{opacity:.15; transform:scale(1);}
+    50%{opacity:.9; transform:scale(1.6);}
+  }
+
+  .moon{
+    position:absolute;
+    width:110px; height:110px;
+    border-radius:50%;
+    background:radial-gradient(circle at 35% 35%, #fffdf0, var(--cream-dim) 60%, #a9a07e 100%);
+    box-shadow:0 0 60px 18px rgba(246,239,217,0.25);
+  }
+
+  /* ---------- Header / layout chrome ---------- */
+  .content{
+    position:relative;
+    z-index:5;
+    flex:1;
+    display:flex;
+    flex-direction:column;
+    padding:86px 110px 60px 110px;
+  }
+  .eyebrow{
+    font-size:22px;
+    letter-spacing:6px;
+    text-transform:uppercase;
+    color:var(--teal);
+    font-weight:600;
+    margin-bottom:18px;
+  }
+  h1.title{
+    font-size:76px;
+    line-height:1.05;
+    margin:0 0 28px 0;
+    font-weight:800;
+    color:var(--cream);
+    letter-spacing:1px;
+  }
+  h1.title .accent{ color:var(--teal); }
+  .body-grid{
+    display:flex;
+    flex:1;
+    gap:70px;
+    align-items:center;
+  }
+  .text-col{
+    width:620px;
+    flex-shrink:0;
+  }
+  .text-col p{
+    font-size:28px;
+    line-height:1.55;
+    color:var(--cream-dim);
+    margin:0 0 26px 0;
+  }
+  .text-col p strong{ color:var(--cream); font-weight:700; }
+  .visual-col{
+    flex:1;
+    position:relative;
+    height:100%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .badge-row{ display:flex; gap:16px; margin-top:8px; }
+  .footer-progress{
+    position:absolute;
+    bottom:40px;
+    right:110px;
+    display:flex;
+    gap:12px;
+    z-index:20;
+  }
+  .dot{
+    width:12px; height:12px; border-radius:50%;
+    background:rgba(246,239,217,0.25);
+    transition:background .3s, transform .3s;
+  }
+  .dot.active{ background:var(--teal); transform:scale(1.3); }
+  .slide-index{
+    position:absolute;
+    bottom:38px;
+    left:110px;
+    font-size:20px;
+    color:var(--cream-dim);
+    letter-spacing:2px;
+    z-index:20;
+  }
+
+  /* ================= SLIDE 1 — INTRO ================= */
+  #s1 .visual-col{ justify-content:flex-end; padding-right:40px; }
+  .scene{
+    position:relative;
+    width:780px; height:780px;
+  }
+  .ground-glow{
+    position:absolute;
+    bottom:60px; left:0; right:0;
+    height:220px;
+    background:radial-gradient(ellipse at center, rgba(74,59,140,0.35), transparent 70%);
+  }
+
+  /* moonflower built from petals */
+  .flower{
+    position:absolute;
+    width:260px; height:260px;
+  }
+  .flower .petal{
+    position:absolute;
+    left:50%; top:50%;
+    width:130px; height:60px;
+    background:linear-gradient(180deg, #ffffff 0%, var(--cream) 60%, var(--cream-dim) 100%);
+    border-radius:60px 60px 60px 4px;
+    transform-origin:0% 50%;
+    box-shadow:0 0 18px rgba(246,239,217,0.55);
+    animation:bloomSway 6s ease-in-out infinite;
+  }
+  @keyframes bloomSway{
+    0%,100%{ filter:brightness(1); }
+    50%{ filter:brightness(1.18); }
+  }
+  .flower .center{
+    position:absolute;
+    left:50%; top:50%;
+    width:46px; height:46px;
+    margin:-23px 0 0 -23px;
+    border-radius:50%;
+    background:radial-gradient(circle, var(--gold), #a9790f 80%);
+    box-shadow:0 0 24px 8px rgba(232,184,75,0.55);
+    z-index:3;
+  }
+
+  .moth{
+    position:absolute;
+    width:120px; height:84px;
+    perspective:400px;
+  }
+  .moth .body{
+    position:absolute;
+    left:50%; top:10px;
+    width:16px; height:64px;
+    margin-left:-8px;
+    background:linear-gradient(180deg, var(--moth-brown), var(--moth-dark));
+    border-radius:10px;
+    z-index:4;
+  }
+  .moth .body::before{
+    content:"";
+    position:absolute;
+    top:-10px; left:50%;
+    width:10px; height:10px;
+    margin-left:-5px;
+    border-radius:50%;
+    background:var(--moth-dark);
+  }
+  .moth .antenna{
+    position:absolute;
+    top:-4px;
+    width:2px; height:26px;
+    background:var(--moth-dark);
+    transform-origin:bottom center;
+    z-index:4;
+  }
+  .moth .antenna.left{ left:44px; transform:rotate(-30deg); }
+  .moth .antenna.right{ left:66px; transform:rotate(30deg) scaleX(-1); }
+  .moth .wing{
+    position:absolute;
+    top:8px;
+    width:62px; height:58px;
+    background:linear-gradient(135deg, #a98c6f, var(--moth-brown) 55%, var(--moth-dark) 100%);
+    box-shadow:inset 0 0 14px rgba(0,0,0,0.35);
+  }
+  .moth .wing.left{
+    left:0;
+    border-radius:60% 40% 50% 20%;
+    transform-origin:right center;
+    animation:flapLeft 0.42s ease-in-out infinite;
+  }
+  .moth .wing.right{
+    right:0;
+    border-radius:40% 60% 20% 50%;
+    transform-origin:left center;
+    animation:flapRight 0.42s ease-in-out infinite;
+  }
+  @keyframes flapLeft{
+    0%,100%{ transform:rotateY(0deg) scaleX(1); }
+    50%{ transform:rotateY(55deg) scaleX(0.8); }
+  }
+  @keyframes flapRight{
+    0%,100%{ transform:rotateY(0deg) scaleX(1); }
+    50%{ transform:rotateY(-55deg) scaleX(0.8); }
+  }
+
+  #s1 .flower{ left:420px; top:300px; }
+  #s1 .moth-fly{
+    position:absolute;
+    left:0; top:0;
+    animation:mothPathIntro 7s ease-in-out infinite;
+  }
+  @keyframes mothPathIntro{
+    0%{   transform:translate(40px, 560px) rotate(-6deg); }
+    35%{  transform:translate(330px, 360px) rotate(4deg); }
+    55%{  transform:translate(480px, 310px) rotate(-3deg); }
+    75%{  transform:translate(430px, 250px) rotate(3deg); }
+    100%{ transform:translate(40px, 560px) rotate(-6deg); }
+  }
+
+  .title-block{
+    position:absolute;
+    left:110px; top:120px;
+    z-index:6;
+  }
+
+  /* ================= SLIDE 2 — SCENT ================= */
+  #s2 .visual-col .flower{ left:50%; top:50%; margin-left:-130px; margin-top:-60px; }
+  .scent-ring{
+    position:absolute;
+    left:50%; top:50%;
+    width:60px; height:60px;
+    margin-left:-30px; margin-top:-30px;
+    border:2px solid rgba(47,212,196,0.9);
+    border-radius:50%;
+    opacity:0;
+    animation:scentOut 3.6s ease-out infinite;
+  }
+  .scent-ring.r2{ animation-delay:1.2s; }
+  .scent-ring.r3{ animation-delay:2.4s; }
+  @keyframes scentOut{
+    0%{ width:60px; height:60px; margin-left:-30px; margin-top:-30px; opacity:0.9; border-color:rgba(47,212,196,0.9);}
+    100%{ width:620px; height:620px; margin-left:-310px; margin-top:-310px; opacity:0; border-color:rgba(47,212,196,0);}
+  }
+  #s2 .moth-fly{
+    position:absolute;
+    left:0; top:0;
+    animation:mothZigzag 4.8s ease-in-out infinite;
+  }
+  @keyframes mothZigzag{
+    0%{   transform:translate(640px, 40px)  rotate(20deg); }
+    15%{  transform:translate(480px, 170px) rotate(-18deg); }
+    32%{  transform:translate(560px, 300px) rotate(18deg); }
+    50%{  transform:translate(400px, 400px) rotate(-14deg); }
+    68%{  transform:translate(460px, 480px) rotate(10deg); }
+    84%{  transform:translate(350px, 500px) rotate(-6deg); }
+    100%{ transform:translate(640px, 40px) rotate(20deg); }
+  }
+  .antenna-callout{
+    position:absolute;
+    left:36px; top:4px;
+    width:170px;
+    font-size:15px;
+    color:var(--teal);
+    letter-spacing:1px;
+    opacity:0;
+    animation:calloutPulse 4.8s ease-in-out infinite;
+  }
+  @keyframes calloutPulse{
+    0%,55%{opacity:0;}
+    58%,78%{opacity:1;}
+    100%{opacity:0;}
+  }
+
+  /* ================= SLIDE 3 — POLLEN TRANSFER ================= */
+  #s3 .visual-col{ gap:0; }
+  .pollen-stage{
+    position:relative;
+    width:900px; height:560px;
+  }
+  .flower.small{ width:200px; height:200px; }
+  .pollen-stage .flower-a{ position:absolute; left:10px; bottom:40px; }
+  .pollen-stage .flower-b{ position:absolute; right:10px; bottom:40px; }
+  .pollen-stage .flower.small .petal{ width:100px; height:46px; border-radius:46px 46px 46px 4px; }
+  .pollen-stage .flower.small .center{ width:36px; height:36px; margin:-18px 0 0 -18px; }
+
+  .anther-dot{
+    position:absolute;
+    width:10px; height:10px;
+    border-radius:50%;
+    background:var(--gold);
+    box-shadow:0 0 6px var(--gold);
+  }
+
+  .pollen-moth{
+    position:absolute;
+    left:0; top:0;
+    animation:mothTransfer 6s ease-in-out infinite;
+  }
+  @keyframes mothTransfer{
+    0%{   transform:translate(150px, 420px) rotate(0deg); }
+    18%{  transform:translate(150px, 420px) rotate(0deg); }
+    45%{  transform:translate(600px, 180px) rotate(-6deg); }
+    62%{  transform:translate(640px, 420px) rotate(0deg); }
+    100%{ transform:translate(640px, 420px) rotate(0deg); }
+  }
+  .pollen-moth .stuck{
+    position:absolute;
+    width:7px; height:7px;
+    border-radius:50%;
+    background:var(--gold);
+    opacity:0;
+    box-shadow:0 0 5px var(--gold);
+  }
+  .pollen-moth .stuck.p1{ left:18px; top:26px; animation:stuckShow 6s ease-in-out infinite; }
+  .pollen-moth .stuck.p2{ left:30px; top:20px; animation:stuckShow 6s ease-in-out infinite; animation-delay:0.1s; }
+  .pollen-moth .stuck.p3{ left:40px; top:30px; animation:stuckShow 6s ease-in-out infinite; animation-delay:0.2s; }
+  @keyframes stuckShow{
+    0%,16%{opacity:0;}
+    20%,58%{opacity:1;}
+    64%,100%{opacity:0;}
+  }
+  .deposit-dot{
+    position:absolute;
+    width:7px; height:7px;
+    border-radius:50%;
+    background:var(--gold);
+    opacity:0;
+    box-shadow:0 0 6px var(--gold);
+    animation:depositShow 6s ease-in-out infinite;
+  }
+  @keyframes depositShow{
+    0%,60%{opacity:0;}
+    64%,100%{opacity:1;}
+  }
+  .path-arc{
+    position:absolute;
+    left:150px; top:120px;
+    width:500px; height:220px;
+    border-top:2px dashed rgba(207,198,163,0.3);
+    border-radius:50%;
+  }
+
+  /* ================= SLIDE 4 — LIGHTS OUT ================= */
+  #s4 .content{ padding-bottom:40px; }
+  .compare{
+    display:flex;
+    gap:50px;
+    width:100%;
+    height:580px;
+  }
+  .panel{
+    flex:1;
+    position:relative;
+    border-radius:18px;
+    overflow:hidden;
+    background:linear-gradient(180deg, #0c1230 0%, #090d1f 100%);
+    border:2px solid rgba(207,198,163,0.12);
+  }
+  .panel .label{
+    position:absolute;
+    top:22px; left:0; right:0;
+    text-align:center;
+    font-size:20px;
+    letter-spacing:3px;
+    text-transform:uppercase;
+    z-index:10;
+  }
+  .panel.bad .label{ color:var(--warn); }
+  .panel.good .label{ color:var(--teal); }
+
+  .pole{
+    position:absolute;
+    left:50%; bottom:0;
+    width:8px; height:300px;
+    margin-left:-4px;
+    background:#2a2f44;
+  }
+  .lamp{
+    position:absolute;
+    left:50%; top:230px;
+    width:46px; height:46px;
+    margin-left:-23px;
+    border-radius:10px;
+    background:#333a52;
+  }
+  .bulb{
+    position:absolute;
+    left:50%; top:244px;
+    width:22px; height:22px;
+    margin-left:-11px;
+    border-radius:50%;
+    z-index:5;
+  }
+  .panel.bad .bulb{
+    background:radial-gradient(circle, #fff, var(--warn) 60%);
+    box-shadow:0 0 70px 40px rgba(255,138,92,0.45);
+    animation:harshBuzz 2.6s ease-in-out infinite;
+  }
+  @keyframes harshBuzz{
+    0%,100%{ box-shadow:0 0 70px 40px rgba(255,138,92,0.45);}
+    50%{ box-shadow:0 0 90px 55px rgba(255,138,92,0.65);}
+  }
+  .panel.good .bulb{
+    background:radial-gradient(circle, #fff6df, var(--gold) 65%);
+    box-shadow:0 0 22px 10px rgba(232,184,75,0.4);
+  }
+  .shade{
+    position:absolute;
+    left:50%; top:210px;
+    width:70px; height:0;
+    margin-left:-35px;
+    border-left:35px solid transparent;
+    border-right:35px solid transparent;
+    border-top:26px solid #333a52;
+    z-index:6;
+  }
+  .cone-good{
+    position:absolute;
+    left:50%; top:266px;
+    width:0; height:0;
+    margin-left:-55px;
+    border-left:55px solid transparent;
+    border-right:55px solid transparent;
+    border-top:170px solid rgba(232,184,75,0.12);
+  }
+
+  .confused-moth{
+    position:absolute;
+    width:70px; height:50px;
+    left:50%; top:200px;
+    margin-left:-35px;
+  }
+  .confused-moth.m1{ animation:orbit1 1.8s linear infinite; }
+  .confused-moth.m2{ animation:orbit2 2.3s linear infinite reverse; }
+  .confused-moth.m3{ animation:orbit3 2.9s linear infinite; }
+  @keyframes orbit1{
+    from{ transform:rotate(0deg) translateX(60px) rotate(0deg) scale(0.55); }
+    to{   transform:rotate(360deg) translateX(60px) rotate(-360deg) scale(0.55); }
+  }
+  @keyframes orbit2{
+    from{ transform:rotate(0deg) translateX(85px) rotate(0deg) scale(0.5); }
+    to{   transform:rotate(360deg) translateX(85px) rotate(-360deg) scale(0.5); }
+  }
+  @keyframes orbit3{
+    from{ transform:rotate(40deg) translateX(100px) rotate(-40deg) scale(0.45); }
+    to{   transform:rotate(400deg) translateX(100px) rotate(-400deg) scale(0.45); }
+  }
+
+  .panel.bad .flower{ left:40px; bottom:60px; width:160px; height:160px; filter:grayscale(0.7) brightness(0.6); }
+  .panel.bad .flower .petal{ width:80px; height:36px; border-radius:36px; animation:none; }
+  .panel.bad .flower .center{ width:28px; height:28px; margin:-14px 0 0 -14px; }
+
+  .panel.good .flower{ right:60px; bottom:60px; left:auto; width:190px; height:190px; }
+  .panel.good .flower .petal{ width:95px; height:42px; border-radius:42px 42px 42px 4px; }
+  .panel.good .flower .center{ width:32px; height:32px; margin:-16px 0 0 -16px; }
+
+  .good-moth-fly{
+    position:absolute; left:0; top:0;
+    animation:mothToFlower 3.6s ease-in-out infinite;
+  }
+  @keyframes mothToFlower{
+    0%{   transform:translate(90px, 120px) rotate(18deg); opacity:1;}
+    70%{  transform:translate(560px, 400px) rotate(6deg); opacity:1;}
+    85%{  transform:translate(560px, 400px) rotate(0deg); opacity:1;}
+    100%{ transform:translate(90px, 120px) rotate(18deg); opacity:1;}
+  }
+
+  .tip-row{
+    display:flex;
+    gap:40px;
+    margin-top:30px;
+  }
+  .tip{
+    flex:1;
+    background:rgba(47,212,196,0.08);
+    border:1px solid rgba(47,212,196,0.3);
+    border-radius:12px;
+    padding:18px 22px;
+    font-size:21px;
+    color:var(--cream);
+  }
+  .tip b{ color:var(--teal); display:block; font-size:16px; letter-spacing:2px; text-transform:uppercase; margin-bottom:6px;}
+
+  .kicker{
+    font-size:30px;
+    color:var(--cream-dim);
+    margin:18px 0 0 0;
+    max-width:1500px;
+  }
+</style>
+</head>
+<body>
+
+<div class="viewport">
+  <div class="stage" id="stage">
+
+    <!-- ============ SLIDE 1 ============ -->
+    <section class="slide active" id="s1">
+      <div class="stars" id="stars1"></div>
+      <div class="moon" style="right:160px; top:90px;"></div>
+      <div class="content">
+        <div class="eyebrow">The Museum After Hours</div>
+        <h1 class="title">THE NIGHT <span class="accent">SHIFT</span></h1>
+        <div class="body-grid">
+          <div class="text-col">
+            <p>When the sun sets, a second shift of pollinators clocks in. <strong>Moths</strong> take over where bees left off, working flowers that save their best scent — and their palest colors — for the dark.</p>
+            <p>Tonight's subject: a <strong>pale, night-blooming flower</strong>, open and glowing faintly in the moonlight, waiting for one visitor in particular.</p>
+          </div>
+          <div class="visual-col">
+            <div class="scene">
+              <div class="ground-glow"></div>
+              <div class="flower">
+                <div class="petal" style="transform:rotate(0deg);"></div>
+                <div class="petal" style="transform:rotate(60deg);"></div>
+                <div class="petal" style="transform:rotate(120deg);"></div>
+                <div class="petal" style="transform:rotate(180deg);"></div>
+                <div class="petal" style="transform:rotate(240deg);"></div>
+                <div class="petal" style="transform:rotate(300deg);"></div>
+                <div class="center"></div>
+              </div>
+              <div class="moth-fly">
+                <div class="moth">
+                  <div class="wing left"></div>
+                  <div class="wing right"></div>
+                  <div class="body"></div>
+                  <div class="antenna left"></div>
+                  <div class="antenna right"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-index">01 / 04</div>
+    </section>
+
+    <!-- ============ SLIDE 2 ============ -->
+    <section class="slide" id="s2">
+      <div class="stars" id="stars2"></div>
+      <div class="content">
+        <div class="eyebrow">How It Finds the Flower</div>
+        <h1 class="title">Following an <span class="accent">Invisible Trail</span></h1>
+        <div class="body-grid">
+          <div class="text-col">
+            <p>In darkness, color barely helps. Night-blooming flowers instead release <strong>fragrance molecules</strong> that drift outward on the air.</p>
+            <p>A moth reads this plume with its feathery antennae, turning left and right across the scent — a <strong>zigzag search path</strong> — to climb toward where the smell is strongest.</p>
+            <p>The pale, wide-open petals act as a faint landing beacon only once the moth is already close.</p>
+          </div>
+          <div class="visual-col">
+            <div class="scene" style="width:700px; height:700px;">
+              <div class="scent-ring r1"></div>
+              <div class="scent-ring r2"></div>
+              <div class="scent-ring r3"></div>
+              <div class="flower">
+                <div class="petal" style="transform:rotate(0deg);"></div>
+                <div class="petal" style="transform:rotate(60deg);"></div>
+                <div class="petal" style="transform:rotate(120deg);"></div>
+                <div class="petal" style="transform:rotate(180deg);"></div>
+                <div class="petal" style="transform:rotate(240deg);"></div>
+                <div class="petal" style="transform:rotate(300deg);"></div>
+                <div class="center"></div>
+              </div>
+              <div class="moth-fly">
+                <div class="antenna-callout">scent gradient →</div>
+                <div class="moth">
+                  <div class="wing left"></div>
+                  <div class="wing right"></div>
+                  <div class="body"></div>
+                  <div class="antenna left"></div>
+                  <div class="antenna right"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-index">02 / 04</div>
+    </section>
+
+    <!-- ============ SLIDE 3 ============ -->
+    <section class="slide" id="s3">
+      <div class="stars" id="stars3"></div>
+      <div class="content">
+        <div class="eyebrow">What Happens Next</div>
+        <h1 class="title">A Delivery, <span class="accent">By Accident</span></h1>
+        <div class="body-grid">
+          <div class="text-col">
+            <p>While the moth drinks nectar, its body brushes against the flower's <strong>anthers</strong>, and fine pollen grains cling to its fuzzy coat.</p>
+            <p>The moth has no idea it's carrying anything. It simply flies on, following the next strongest scent trail to a <strong>second flower</strong> of the same species.</p>
+            <p>Brushing against that flower's <strong>stigma</strong>, a few grains rub off — and pollination is complete, one random flight at a time.</p>
+          </div>
+          <div class="visual-col">
+            <div class="pollen-stage">
+              <div class="path-arc"></div>
+              <div class="flower small flower-a">
+                <div class="petal" style="transform:rotate(0deg);"></div>
+                <div class="petal" style="transform:rotate(60deg);"></div>
+                <div class="petal" style="transform:rotate(120deg);"></div>
+                <div class="petal" style="transform:rotate(180deg);"></div>
+                <div class="petal" style="transform:rotate(240deg);"></div>
+                <div class="petal" style="transform:rotate(300deg);"></div>
+                <div class="center"></div>
+              </div>
+              <div class="flower small flower-b">
+                <div class="petal" style="transform:rotate(0deg);"></div>
+                <div class="petal" style="transform:rotate(60deg);"></div>
+                <div class="petal" style="transform:rotate(120deg);"></div>
+                <div class="petal" style="transform:rotate(180deg);"></div>
+                <div class="petal" style="transform:rotate(240deg);"></div>
+                <div class="petal" style="transform:rotate(300deg);"></div>
+                <div class="center"></div>
+                <div class="deposit-dot" style="left:94px; top:92px;"></div>
+                <div class="deposit-dot" style="left:106px; top:100px; animation-delay:0.08s;"></div>
+              </div>
+              <div class="pollen-moth">
+                <div class="moth">
+                  <div class="wing left"></div>
+                  <div class="wing right"></div>
+                  <div class="body"></div>
+                  <div class="antenna left"></div>
+                  <div class="antenna right"></div>
+                </div>
+                <div class="stuck p1"></div>
+                <div class="stuck p2"></div>
+                <div class="stuck p3"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-index">03 / 04</div>
+    </section>
+
+    <!-- ============ SLIDE 4 ============ -->
+    <section class="slide" id="s4">
+      <div class="content">
+        <div class="eyebrow">What You Can Do</div>
+        <h1 class="title">Turn Down the <span class="accent">Night</span></h1>
+        <p class="kicker">Bright, unshielded outdoor lights can pull moths away from flowers entirely, trapping them in orbit around a bulb instead. Simple changes to outdoor lighting let the night shift get back to work.</p>
+
+        <div class="compare">
+          <div class="panel bad">
+            <div class="label">Bright &amp; Unshielded</div>
+            <div class="pole"></div>
+            <div class="lamp"></div>
+            <div class="bulb"></div>
+            <div class="confused-moth m1">
+              <div class="moth"><div class="wing left"></div><div class="wing right"></div><div class="body"></div><div class="antenna left"></div><div class="antenna right"></div></div>
+            </div>
+            <div class="confused-moth m2">
+              <div class="moth"><div class="wing left"></div><div class="wing right"></div><div class="body"></div><div class="antenna left"></div><div class="antenna right"></div></div>
+            </div>
+            <div class="confused-moth m3">
+              <div class="moth"><div class="wing left"></div><div class="wing right"></div><div class="body"></div><div class="antenna left"></div><div class="antenna right"></div></div>
+            </div>
+            <div class="flower">
+              <div class="petal" style="transform:rotate(0deg);"></div>
+              <div class="petal" style="transform:rotate(60deg);"></div>
+              <div class="petal" style="transform:rotate(120deg);"></div>
+              <div class="petal" style="transform:rotate(180deg);"></div>
+              <div class="petal" style="transform:rotate(240deg);"></div>
+              <div class="petal" style="transform:rotate(300deg);"></div>
+              <div class="center"></div>
+            </div>
+          </div>
+
+          <div class="panel good">
+            <div class="label">Shielded, Warm &amp; Timed</div>
+            <div class="pole"></div>
+            <div class="shade"></div>
+            <div class="cone-good"></div>
+            <div class="lamp"></div>
+            <div class="bulb"></div>
+            <div class="good-moth-fly">
+              <div class="moth"><div class="wing left"></div><div class="wing right"></div><div class="body"></div><div class="antenna left"></div><div class="antenna right"></div></div>
+            </div>
+            <div class="flower">
+              <div class="petal" style="transform:rotate(0deg);"></div>
+              <div class="petal" style="transform:rotate(60deg);"></div>
+              <div class="petal" style="transform:rotate(120deg);"></div>
+              <div class="petal" style="transform:rotate(180deg);"></div>
+              <div class="petal" style="transform:rotate(240deg);"></div>
+              <div class="petal" style="transform:rotate(300deg);"></div>
+              <div class="center"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tip-row">
+          <div class="tip"><b>Shield It</b>Point fixtures downward so light falls on the ground, not the sky or nearby flowers.</div>
+          <div class="tip"><b>Warm It Down</b>Choose warmer, dimmer bulbs instead of bright white — they draw fewer night-flying insects.</div>
+          <div class="tip"><b>Time It Off</b>Use a timer or motion sensor so lights are only on when actually needed.</div>
+        </div>
+      </div>
+      <div class="slide-index">04 / 04</div>
+    </section>
+
+    <div class="footer-progress" id="dots"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var slides = Array.prototype.slice.call(document.querySelectorAll('section.slide'));
+  var current = 0;
+  var dotsWrap = document.getElementById('dots');
+  slides.forEach(function(_, i){
+    var d = document.createElement('div');
+    d.className = 'dot' + (i === 0 ? ' active' : '');
+    dotsWrap.appendChild(d);
+  });
+  var dots = Array.prototype.slice.call(dotsWrap.children);
+
+  function show(idx){
+    idx = Math.max(0, Math.min(slides.length - 1, idx));
+    if(idx === current){
+      slides[current].classList.add('active');
+    } else {
+      slides[current].classList.remove('active');
+      current = idx;
+      slides[current].classList.add('active');
+    }
+    dots.forEach(function(d, i){ d.classList.toggle('active', i === current); });
+  }
+
+  function next(){ show(current + 1); }
+  function prev(){ show(current - 1); }
+
+  window.addEventListener('keydown', function(e){
+    switch(e.key){
+      case 'ArrowRight':
+      case 'PageDown':
+      case ' ':
+      case 'Spacebar':
+        e.preventDefault(); next(); break;
+      case 'ArrowLeft':
+      case 'PageUp':
+        e.preventDefault(); prev(); break;
+      case 'Home':
+        e.preventDefault(); show(0); break;
+      case 'End':
+        e.preventDefault(); show(slides.length - 1); break;
+    }
+  }, {passive:false});
+
+  // Scale stage to fit viewport while preserving 1920x1080 aspect ratio.
+  var stage = document.getElementById('stage');
+  function resize(){
+    var sw = window.innerWidth / 1920;
+    var sh = window.innerHeight / 1080;
+    var scale = Math.min(sw, sh);
+    stage.style.transform = 'scale(' + scale + ')';
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  // Generate stars for each starfield container.
+  function scatterStars(container, count){
+    if(!container) return;
+    for(var i = 0; i < count; i++){
+      var s = document.createElement('div');
+      s.className = 'star';
+      s.style.left = (Math.random() * 100) + '%';
+      s.style.top = (Math.random() * 70) + '%';
+      s.style.animationDelay = (Math.random() * 3).toFixed(2) + 's';
+      s.style.width = s.style.height = (1 + Math.random() * 2).toFixed(1) + 'px';
+      container.appendChild(s);
+    }
+  }
+  scatterStars(document.getElementById('stars1'), 70);
+  scatterStars(document.getElementById('stars2'), 50);
+  scatterStars(document.getElementById('stars3'), 50);
+})();
+</script>
+
+</body>
+</html>

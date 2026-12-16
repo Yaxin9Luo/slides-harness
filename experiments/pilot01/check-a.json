@@ -1,0 +1,51 @@
+{
+  "items": [
+    {
+      "id": "c01",
+      "owner": "code",
+      "kind": "page_count",
+      "params": {
+        "min": 4,
+        "max": 4
+      },
+      "severity": "severe"
+    },
+    {
+      "id": "c02",
+      "owner": "code",
+      "kind": "language",
+      "params": {
+        "code": "en"
+      },
+      "severity": "severe"
+    },
+    {
+      "id": "t0",
+      "owner": "text",
+      "claim": "The subject is a moth visiting a pale flower at night.",
+      "check": "Check the slide text for this meaning, allowing accurate paraphrase. Quote the supporting text.",
+      "severity": "normal"
+    },
+    {
+      "id": "t1",
+      "owner": "text",
+      "claim": "Scent helps a moth locate flowers.",
+      "check": "Check the slide text for this meaning, allowing accurate paraphrase. Quote the supporting text.",
+      "severity": "normal"
+    },
+    {
+      "id": "t2",
+      "owner": "text",
+      "claim": "Pollen is transported to another flower.",
+      "check": "Check the slide text for this meaning, allowing accurate paraphrase. Quote the supporting text.",
+      "severity": "normal"
+    },
+    {
+      "id": "t3",
+      "owner": "text",
+      "claim": "The deck recommends reducing outdoor lighting at night.",
+      "check": "Check the slide text for this meaning, allowing accurate paraphrase. Quote the supporting text.",
+      "severity": "normal"
+    }
+  ]
+}

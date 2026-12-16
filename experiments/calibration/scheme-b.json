@@ -1,0 +1,12 @@
+{
+  "v33_scalar_mode": "weighted_channels",
+  "w_design": 0.5,
+  "w_motion": 0.4,
+  "w_content": 0.1,
+  "static_core_cap": 0.2,
+  "static_item_multipliers": {
+    "C1_no_template_tics": 0.25,
+    "C5_copy_economy": 0.25
+  },
+  "c1_motion_gate_strength": 0
+}
