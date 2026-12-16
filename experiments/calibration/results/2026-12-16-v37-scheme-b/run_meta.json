@@ -1,0 +1,69 @@
+{
+  "generated_at_utc": "2026-12-16T15:53:06Z",
+  "scorer_version": "2026-11-10.37",
+  "reward_commit": "5aeebf5",
+  "l3_mode": "v33",
+  "v33_spec_sha256": {
+    "aesthetic_spec.json": "9bd14dc97db785b969667351f46db4a9249e7614079f4a430e8739ac0850dffe",
+    "aesthetic-judge.md": "cc440c28d15673b99ce256336bb7c9ee74e224a69370b8ce6a1f83bc7ffe8f81",
+    "aesthetic-skill.md": "2fbf9bd77854dbd72854ba0841c6b141c8f5076c2fdbc28f6a87072ca4d22b09",
+    "motion_spec.json": "56947c2498ceabad3f0277a83bd204d692eecfab527a3750f68a344e1da37191",
+    "motion-judge.md": "8d25fb3e52e020104cfe7e79baffed03ff474a14b7c9f0d0fdc30b8738cb4b2b",
+    "motion-skill.md": "8cc41dc26de15c7a63ba45bcd30bb0db7f376f9f0de68d431e35cb5acddf5ae3"
+  },
+  "font_lock": "57f0188e00d1334f",
+  "scheme_b_params": {
+    "v33_scalar_mode": "weighted_channels",
+    "w_design": 0.5,
+    "w_motion": 0.4,
+    "w_content": 0.1,
+    "static_core_cap": 0.2,
+    "static_item_multipliers": {
+      "C1_no_template_tics": 0.25,
+      "C5_copy_economy": 0.25
+    },
+    "c1_motion_gate_strength": 0
+  },
+  "judge_policy_note": {
+    "tiered_auto": "tier3_only",
+    "continuous_scalar_auto": "non_circuit_zero",
+    "elo10_source_policy": "all",
+    "elo10_tier3_rate": 0.66,
+    "elo10_non_circuit_zero_rate": 0.89
+  },
+  "dataset_counts": {
+    "elo10_artifacts": 100,
+    "elo10_votes_active": 516,
+    "elo10_votes_decisive": 492,
+    "elo10_votes_tie": 21,
+    "elo10_votes_both_bad": 3,
+    "rl_g8_artifacts": 32,
+    "rl_g8_rows": 96,
+    "stress_dev_artifacts": 12,
+    "stress_holdout_artifacts": 22,
+    "stress_rows": 102,
+    "scores_csv_rows": 1192,
+    "pairs_csv_rows": 521
+  },
+  "capture_fix_summary": {
+    "implementation": "company_standalone_dom_fix_pre_6d669b8 (not slides-eval-b-v1 capture_profile; old_* variants use exact stored 5aeebf5 .37 records)",
+    "elo10_html_recaptured": 96,
+    "elo10_cached_fallback_non_t0": [
+      "art_746cee7617",
+      "art_69e2c246b1"
+    ],
+    "elo10_changed_scoring": 6,
+    "v37b_html_recaptured": 66,
+    "v37b_changed_scoring": 1
+  },
+  "missing_local_sets": {
+    "user_ceiling_picks_20_pairs": "Not present on this host; historical 2026-10 summary noted without .37 fabrication."
+  },
+  "auxiliary_references": {
+    "fdb_191_web_v37": {
+      "within_brief_hits": "94/120",
+      "holdout_hits": "56/72",
+      "gallery_macro_spearman": 0.5669
+    }
+  }
+}

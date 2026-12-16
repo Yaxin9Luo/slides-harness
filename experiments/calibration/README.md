@@ -62,3 +62,8 @@ python3 "$C/replay.py" "$RECORD" "$DECK" "$STILLS" "$LAYOUT"
 - Opus B 的数据阵列含 80 个空白小色块。修复后等尺寸框计数 89 → 9，静态分 0.256 → 0.307。0.513 的总分仍值得检查。不要依此样本继续调高分。
 - Haiku B 默认 DOM 重采未能区分页，已省略该对照行。修复后仅此例触发透明度切页恢复。另四套默认重采的总分均复现已存结果。
 - 两组 Opus 和 Haiku 的原始分层总分已同向，分差从 0.016、0.004 扩大到 0.398、0.312。两题都参与过诊断，不能据此估计独立人类一致率或高端命中率。
+
+## 公司侧回传结果
+
+- [2026-12-16 `.37` 人类偏好校准与方案 B 验证报告](results/2026-12-16-v37-scheme-b/summary.md)
+- [匿名逐行评分表 (`scores.csv`)](results/2026-12-16-v37-scheme-b/scores.csv) · [匿名盲投对表 (`pairs.csv`)](results/2026-12-16-v37-scheme-b/pairs.csv) · [运行与版本元数据 (`run_meta.json`)](results/2026-12-16-v37-scheme-b/run_meta.json)

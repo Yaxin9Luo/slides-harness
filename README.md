@@ -4,7 +4,7 @@
 
 ## 本轮进展
 
-**[公司侧 Agent 交接与人类偏好校准](experiments/calibration/README.md)** · [方案 B 参数](experiments/calibration/scheme-b.json)
+**[公司侧 Agent 交接与人类偏好校准](experiments/calibration/README.md)** · [方案 B 参数](experiments/calibration/scheme-b.json) · [校准回传报告](experiments/calibration/results/2026-12-16-v37-scheme-b/summary.md)
 
 - [首轮基线报告](experiments/pilot01/README.md) · [本地可视化](experiments/pilot01/review/index.html) · [生成与评审复现](experiments/pilot01/REPLAY.md)
 - [设计方案、多路径搜索和选择规则](DESIGN.md)
