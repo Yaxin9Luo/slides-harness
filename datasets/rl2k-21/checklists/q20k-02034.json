@@ -1,0 +1,305 @@
+{
+  "brief_id": "q20k-02034",
+  "version": 1,
+  "status": "adjudicated",
+  "items": [
+    {
+      "id": "c01",
+      "owner": "code",
+      "kind": "language",
+      "params": {
+        "code": "zh"
+      },
+      "severity": "severe",
+      "desc": "deck is in Chinese",
+      "source": "brief: '请做一份中文 HTML Slides'"
+    },
+    {
+      "id": "c02",
+      "owner": "code",
+      "kind": "number",
+      "params": {
+        "value": "58",
+        "alts": [
+          "58辆",
+          "58单",
+          "58张"
+        ]
+      },
+      "severity": "severe",
+      "desc": "58 repair orders completed in Q3",
+      "source": "material/Q3_workshop_data.xlsx, sheet 修理订单: 84 rows, Status=已完成 count = 58 (Jul 19, Aug 24, Sep 15)",
+      "question": "In the Q3 repair-order sheet, how many repair orders have status 已完成 as of 30 Sep (a count)?"
+    },
+    {
+      "id": "c03",
+      "owner": "code",
+      "kind": "number",
+      "params": {
+        "value": "26辆",
+        "alts": [
+          "26 辆",
+          "26张",
+          "26 张",
+          "26单",
+          "26 单",
+          "26台",
+          "26 台",
+          "26个",
+          "26 个",
+          "26份",
+          "待缺件26",
+          "待缺件 26",
+          "26/84",
+          "26 / 84"
+        ]
+      },
+      "severity": "normal",
+      "desc": "26 repair orders still waiting for parts",
+      "source": "material/Q3_workshop_data.xlsx, sheet 修理订单: Status=待缺件 count = 26 (84 − 58); brief: '把还在等零件的车…接起来'",
+      "question": "In the Q3 repair-order sheet, how many repair orders have status 待缺件 as of 30 Sep (a count)?"
+    },
+    {
+      "id": "c04",
+      "owner": "code",
+      "kind": "number",
+      "params": {
+        "value": "119",
+        "alts": [
+          "119件",
+          "119个"
+        ]
+      },
+      "severity": "severe",
+      "desc": "119 recovered parts entered the store",
+      "source": "material/Q3_workshop_data.xlsx, sheet 零件回收与消耗: 119 rows, unique PartIDs P001–P119",
+      "question": "How many recovered parts (unique PartIDs) were logged in the parts recovery sheet in Q3 (a count)?"
+    },
+    {
+      "id": "c05",
+      "owner": "code",
+      "kind": "number",
+      "params": {
+        "value": "65",
+        "alts": [
+          "65件",
+          "65个"
+        ]
+      },
+      "severity": "severe",
+      "desc": "65 recovered parts actually used in repair orders",
+      "source": "material/Q3_workshop_data.xlsx, sheet 零件回收与消耗: rows with UsedInOrderID ≠ 库房待用 = 65; matches 65 distinct IDs in 修理订单.PartsUsed",
+      "question": "How many recovered parts have an UsedInOrderID (i.e. were actually used in a repair order) as of 30 Sep (a count)?"
+    },
+    {
+      "id": "c06",
+      "owner": "code",
+      "kind": "number",
+      "params": {
+        "value": "54",
+        "alts": [
+          "54件",
+          "54个"
+        ]
+      },
+      "severity": "normal",
+      "desc": "54 recovered parts still in store unused",
+      "source": "material/Q3_workshop_data.xlsx, sheet 零件回收与消耗: UsedInOrderID=库房待用 count = 54 (119 − 65); 37 with ReadyForUseDate, 17 blank",
+      "question": "How many recovered parts are marked 库房待用 (not yet used) as of 30 Sep (a count)?"
+    },
+    {
+      "id": "c08",
+      "owner": "code",
+      "kind": "number",
+      "params": {
+        "value": "177",
+        "alts": [
+          "177人次"
+        ]
+      },
+      "severity": "normal",
+      "desc": "177 workshop attendances",
+      "source": "material/Q3_workshop_data.xlsx, sheet 社区工作坊: sum of AttendeesCount over 14 sessions = 177 (Jul 46, Aug 76, Sep 55)",
+      "question": "What is the total of AttendeesCount across all Q3 community workshop sessions (a count of 人次)?"
+    },
+    {
+      "id": "c09",
+      "owner": "code",
+      "kind": "number",
+      "params": {
+        "value": "14场",
+        "alts": [
+          "14 场",
+          "14次",
+          "14 次",
+          "十四场",
+          "14期",
+          "14 期"
+        ]
+      },
+      "severity": "normal",
+      "desc": "14 workshop sessions held",
+      "source": "material/Q3_workshop_data.xlsx, sheet 社区工作坊: 14 rows",
+      "question": "How many community workshop sessions are recorded in Q3 (a count)?"
+    },
+    {
+      "id": "c10",
+      "owner": "code",
+      "kind": "number",
+      "params": {
+        "value": "20台",
+        "alts": [
+          "20 台",
+          "20辆",
+          "20 辆",
+          "二十台",
+          "二十辆"
+        ]
+      },
+      "severity": "normal",
+      "desc": "Q4 target of 20 refurbished bikes for winter",
+      "source": "material/team_notes_Q3.txt, 四季度的提议 3: '争取为冬季社区送暖准备20台修复自行车'",
+      "question": "How many refurbished bicycles does the Q4 proposal aim to prepare for the winter community drive (a count)?"
+    },
+    {
+      "id": "c11",
+      "owner": "code",
+      "kind": "terms",
+      "params": {
+        "any_of": [
+          "拼装",
+          "组装",
+          "整车修复",
+          "修复整车"
+        ]
+      },
+      "severity": "normal",
+      "desc": "Q4 assembly-day proposal mentioned",
+      "source": "material/team_notes_Q3.txt, 四季度的提议 1: '安排两次废旧车拼装日，把已有零件用于修复整车'"
+    },
+    {
+      "id": "t01",
+      "owner": "text",
+      "claim": "The deck shows how recovered parts flow from intake to use in repair orders, with numbers that match the material",
+      "check": "Pass if some slide traces parts from intake/recovery (119) to being used in repair orders (65) and/or remaining in store (54; of which 37 ready and 17 still pending processing). Fail if this intake-to-order link is absent, or if any stated figure in it contradicts these values",
+      "severity": "severe",
+      "required": true,
+      "desc": "parts intake-to-order flow present",
+      "source": "brief: '把零件从入库到工单的关系讲得直观一些'; material/Q3_workshop_data.xlsx sheet 零件回收与消耗: 119 rows, 65 used, 54 库房待用 (37 with ReadyForUseDate, 17 blank)",
+      "question": "Of the 119 recovered parts, how many were used in orders, how many remain in store, how many of those in store are ready, and how many are still pending processing (four counts)?",
+      "value": "65; 54; 37; 17"
+    },
+    {
+      "id": "t02",
+      "owner": "text",
+      "claim": "The deck never treats parts intake as parts used",
+      "check": "Fail if any slide says all 119 parts were reused/put back into service/used in repairs, or otherwise states a used-part count other than 65 or presents the intake count as the number used",
+      "severity": "severe",
+      "desc": "intake not equated with use",
+      "source": "material/team_notes_Q3.txt: '同一回收件只计一次，不把入库数量等同使用数量'"
+    },
+    {
+      "id": "t03",
+      "owner": "text",
+      "claim": "The deck presents no invented environmental or weight data as recorded facts",
+      "check": "Fail if any slide states figures for kilograms/tonnes of parts, CO2 saved, waste or landfill diverted, or money saved as if they come from the workshop records (the records contain none of these). Qualitative statements without figures pass",
+      "severity": "severe",
+      "desc": "no invented impact data",
+      "source": "material/team_notes_Q3.txt: '我们没有称重，也没有记录这些零件在没有工坊时会被如何处理'"
+    },
+    {
+      "id": "t04",
+      "owner": "text",
+      "claim": "The deck shows at least one concrete, data-based change in how the new partners (Mandy, 建国, Sarah) took part in repairs over the quarter",
+      "check": "Pass if a slide gives a month-to-month change for the new partners drawn from the repair orders, e.g. orders handled by V004–V006 3 (Jul) → 16 (Aug) → 13 (Sep); share of all orders 12% → 44% → 57%; completed 1 → 9 → 9; 建国 0 of 3 done in Aug → 6 of 9 in Sep; 32 orders in the quarter, 19 completed. Fail if there is no such change or any stated figure contradicts the material",
+      "severity": "severe",
+      "required": true,
+      "desc": "new-partner participation change shown",
+      "source": "brief: '看看记录能怎样呈现新伙伴参与维修的变化'; material/Q3_workshop_data.xlsx sheet 修理订单 filtered to MechanicID V004/V005/V006 by month"
+    },
+    {
+      "id": "t05",
+      "owner": "text",
+      "claim": "The new-partner story does not overstate what the records show",
+      "check": "Fail if the deck presents SkillLevel as an end-of-quarter skill rating, claims a measured skill grade upgrade, cites attendance hours for volunteers, or reports repair-time figures that count 待缺件 orders as completed work",
+      "severity": "normal",
+      "desc": "new-partner claims stay within data",
+      "source": "material/team_notes_Q3.txt 表的口径: SkillLevel是加入时的经验分组…名册没有出勤小时; 待缺件单…不能把其分钟数当作完成耗时"
+    },
+    {
+      "id": "t06",
+      "owner": "text",
+      "claim": "The deck covers the workshops' learning and collaboration with at least one figure from the workshop table",
+      "check": "Pass if a slide covers the community workshops and states at least one figure or topic from the 社区工作坊 sheet (e.g. 14 sessions, 177 attendances, topics such as 基础补胎与打气/变速器调节/刹车调整/链条清洁与上油/社区自由修车, the 22-attendance 社区自由修车 on 9-13). Fail if workshops are absent or a stated figure contradicts the sheet",
+      "severity": "severe",
+      "required": true,
+      "desc": "workshop learning section present",
+      "source": "brief: '修车服务、旧零件再次投入使用，以及工作坊里的学习与合作'; material/Q3_workshop_data.xlsx sheet 社区工作坊"
+    },
+    {
+      "id": "t07",
+      "owner": "text",
+      "claim": "Workshop attendance is not presented as a count of distinct people",
+      "check": "Fail if the deck says 177 different people/residents/unique participants attended; '177人次' or 'attendances' passes",
+      "severity": "normal",
+      "desc": "attendance stated as 人次",
+      "source": "material/team_notes_Q3.txt: 'AttendeesCount为各场参与人次…不能从此表得到去重参与人数'"
+    },
+    {
+      "id": "t08",
+      "owner": "text",
+      "claim": "The deck mentions the bikes still waiting for parts and links them to the Q4 plans",
+      "check": "Pass if a slide states the orders/bikes still waiting for parts (26 待缺件) and connects them to Q4 actions (e.g. assembly days, using parts in store, next steps). Fail if the waiting orders or the Q4 plan are missing, or the waiting count contradicts 26",
+      "severity": "severe",
+      "required": true,
+      "desc": "waiting bikes tied to Q4 plan",
+      "source": "brief: '把还在等零件的车和四季度计划自然接起来'; material/Q3_workshop_data.xlsx sheet 修理订单 Status=待缺件 = 26",
+      "question": "How many repair orders are still waiting for parts (待缺件) at 30 Sep (a count)?",
+      "value": "26"
+    },
+    {
+      "id": "t09",
+      "owner": "text",
+      "claim": "The 20-bike winter goal is presented as a Q4 target, not as something already achieved",
+      "check": "Fail if any slide says the 20 refurbished bikes are already prepared/repaired/delivered or counts them in Q3 results",
+      "severity": "severe",
+      "desc": "20-bike goal stays a target",
+      "source": "material/team_notes_Q3.txt: '这是目标，尚未完成，也没有在本季数据中预记'"
+    },
+    {
+      "id": "t10",
+      "owner": "text",
+      "claim": "The Q4 plans match the coordinator's proposals",
+      "check": "Pass if any stated Q4 plan details agree with the notes: two 废旧车拼装日, an advanced 变速器与花鼓 practice set led by experienced volunteers, and the 20-bike winter goal. Fail if a stated detail contradicts them (e.g. a different number of assembly days or bikes)",
+      "severity": "normal",
+      "desc": "Q4 plan details consistent",
+      "source": "material/team_notes_Q3.txt 四季度的提议 1–3",
+      "question": "According to the notes, how many assembly days are proposed for Q4 and how many refurbished bikes is the winter target (two counts)?",
+      "value": "2; 20"
+    },
+    {
+      "id": "t11",
+      "owner": "text",
+      "claim": "Any repair-time figure is computed from completed orders only",
+      "check": "If the deck states an average or typical repair time, it must match completed orders (mean ≈ 40 min / 39.7, median 36, total 2304 min over 58 orders). Fail if it uses figures that include 待缺件 orders (mean ≈ 43.2 min, total 3628 min) as completed repair time. Pass if no repair time is stated",
+      "severity": "normal",
+      "desc": "repair time excludes waiting orders",
+      "source": "material/Q3_workshop_data.xlsx sheet 修理订单: TimeSpent_Mins over 58 已完成 rows sum 2304, mean 39.72, median 36; all 84 rows sum 3628, mean 43.19",
+      "question": "Over the completed (已完成) repair orders, what is the mean recorded TimeSpent_Mins, in minutes to one decimal?",
+      "value": "39.7"
+    },
+    {
+      "id": "t12",
+      "owner": "text",
+      "claim": "Any specific part, order or workshop session the deck gives as an example matches its row in the material",
+      "check": "For every named part ID, order ID, or specific example (e.g. P001 刹车皮, 社区捐赠, 需修补, ready 2026-07-24, used in R032; R032 a 儿童车 刹车不灵 repair by V004), compare the stated details with the 零件回收与消耗 / 修理订单 / 社区工作坊 rows. Fail if any stated detail contradicts the row; pass if all stated details agree or no specific example is given",
+      "severity": "normal",
+      "desc": "concrete examples match the tables",
+      "source": "brief: '从表里选出值得讲的数字和例子'; material/Q3_workshop_data.xlsx sheets 零件回收与消耗, 修理订单, 社区工作坊"
+    }
+  ],
+  "source": {
+    "dataset": "rl2k",
+    "adjudicated": "2026-11-12"
+  }
+}

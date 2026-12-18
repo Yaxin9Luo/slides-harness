@@ -1,0 +1,225 @@
+{
+  "brief_id": "b18-por-2678",
+  "version": 1,
+  "status": "adjudicated",
+  "items": [
+    {
+      "id": "c01",
+      "owner": "code",
+      "kind": "language",
+      "params": {
+        "code": "zh"
+      },
+      "severity": "severe",
+      "desc": "deck is in Chinese",
+      "source": "brief: '做一份中文Slides视觉短文'"
+    },
+    {
+      "id": "c02",
+      "owner": "code",
+      "kind": "terms",
+      "params": {
+        "any_of": [
+          "莫奈",
+          "莫内",
+          "Monet"
+        ]
+      },
+      "severity": "severe",
+      "required": true,
+      "desc": "artist Claude Monet is credited",
+      "source": "brief: '引用作品名、作者与馆藏资料'; 作品资料: 'Claude Monet'",
+      "question": "Per the brief's artwork data, who painted The Red Kerchief?"
+    },
+    {
+      "id": "c03",
+      "owner": "code",
+      "kind": "terms",
+      "params": {
+        "any_of": [
+          "红头巾",
+          "红色头巾",
+          "Red Kerchief",
+          "capeline rouge"
+        ]
+      },
+      "severity": "severe",
+      "required": true,
+      "desc": "work title is cited",
+      "source": "brief: '引用作品名'; 作品资料: 'The Red Kerchief (Femme à la capeline rouge)'",
+      "question": "Per the brief, what is the title of the painting (English or French form)?"
+    },
+    {
+      "id": "c04",
+      "owner": "code",
+      "kind": "terms",
+      "params": {
+        "any_of": [
+          "Cleveland",
+          "克利夫兰",
+          "克里夫兰"
+        ]
+      },
+      "severity": "severe",
+      "required": true,
+      "desc": "holding museum (Cleveland Museum of Art) is cited",
+      "source": "brief: '引用…馆藏资料'; 作品资料: 'Cleveland Museum of Art'",
+      "question": "Per the brief, which museum holds the painting?"
+    },
+    {
+      "id": "c05",
+      "owner": "code",
+      "kind": "number",
+      "params": {
+        "value": "1958.39"
+      },
+      "severity": "normal",
+      "desc": "accession number 1958.39 is given",
+      "source": "brief 作品资料: 'Cleveland Museum of Art，1958.39'",
+      "question": "Per the brief, what is the museum accession number of the painting?"
+    },
+    {
+      "id": "c06",
+      "owner": "code",
+      "kind": "number",
+      "params": {
+        "value": "1868",
+        "alts": [
+          "1868–73",
+          "1868-1873",
+          "1868—1873",
+          "1868–1873"
+        ]
+      },
+      "severity": "normal",
+      "desc": "date c. 1868–73 is given",
+      "source": "brief 作品资料: '约1868–73'",
+      "question": "Per the brief, in what year does the painting's circa date range begin?"
+    },
+    {
+      "id": "t01",
+      "owner": "text",
+      "claim": "The deck contains a single continuous essay divided into five to seven reading paragraphs",
+      "check": "Count the essay's body paragraphs (exclude title, captions/side notes and the citation block); fail if there are fewer than 5 or more than 7, or if the text is only captions/bullets rather than prose paragraphs",
+      "severity": "severe",
+      "required": true,
+      "desc": "essay in 5–7 paragraphs",
+      "source": "brief: '需要一篇完整的约500字短文，分成五至七个阅读段落'",
+      "question": "Per the brief, within what range must the number of reading paragraphs fall?",
+      "value": "5; 7"
+    },
+    {
+      "id": "t02",
+      "owner": "text",
+      "claim": "The essay body is roughly 500 Chinese characters long",
+      "check": "Count Chinese characters in the essay paragraphs only (exclude captions, side notes, title and citations); pass if roughly 350–700, fail outside that range",
+      "severity": "normal",
+      "desc": "essay about 500 characters",
+      "source": "brief: '约500字短文'",
+      "question": "Per the brief, about how many characters long should the essay be?",
+      "value": "500"
+    },
+    {
+      "id": "t03",
+      "owner": "text",
+      "claim": "Every essay paragraph is paired with an image of the painting presented in a definite viewing mode (whole image, side-by-side detail comparison, or a zoom that keeps context)",
+      "check": "For each essay paragraph, check that its slide shows the painting or a crop/comparison of it; fail if any paragraph has no accompanying image of the work",
+      "severity": "severe",
+      "required": true,
+      "screenshot": true,
+      "desc": "each paragraph has a viewing image",
+      "source": "brief: '每段配一种明确的观看方式，如整幅、局部对照或保留上下文的放大'"
+    },
+    {
+      "id": "t04",
+      "owner": "text",
+      "claim": "At least one slide shows the complete, uncropped painting",
+      "check": "Fail if no slide shows the whole painting (door frame, both curtains, figure, floor all visible); crops only do not count",
+      "severity": "severe",
+      "required": true,
+      "screenshot": true,
+      "desc": "full painting shown at least once",
+      "source": "brief: '至少一次保留全图，让读者知道局部在哪里'"
+    },
+    {
+      "id": "t05",
+      "owner": "text",
+      "claim": "The essay ends with an open observation question about the painting",
+      "check": "The last essay paragraph (or closing slide before/with citations) must end with a question addressed to the viewer about what to look at in the painting, left unanswered; fail if the ending has no question or answers it immediately",
+      "severity": "severe",
+      "required": true,
+      "desc": "closing open question",
+      "source": "brief: '结尾留一个开放的观察问题'"
+    },
+    {
+      "id": "t06",
+      "owner": "text",
+      "claim": "The essay discusses all three motifs the brief names: the interior's light and dark, the division by the window/door frame, and the small patch of red",
+      "check": "Look for text about (1) indoor light/dark or shadow, (2) the window/door frame or mullions dividing the view, (3) the red kerchief/hood as a small red area; fail if any of the three is absent",
+      "severity": "severe",
+      "required": true,
+      "desc": "light/dark, frame division, red patch all covered",
+      "source": "brief: '沿着屋内的明暗、窗框的分隔和那一小块红色'"
+    },
+    {
+      "id": "t07",
+      "owner": "text",
+      "claim": "The essay's viewing path moves from the near interior outward to the distant exterior and then returns to the room",
+      "check": "Check paragraph order: early paragraphs on the room/near elements, middle on the view through the glass (figure, snow, garden), final part returns to the interior; fail if there is no outward movement or no return indoors",
+      "severity": "normal",
+      "desc": "near → far → back indoors sequence",
+      "source": "brief: '写一次由近到远、又回到室内的观看'"
+    },
+    {
+      "id": "t08",
+      "owner": "text",
+      "claim": "The deck does not supply a biography for the figure in the painting",
+      "check": "Fail if the deck gives life details of the depicted woman (e.g. her identity with marriage, birth/death, life story, relationship history); describing only what is visible passes",
+      "severity": "normal",
+      "desc": "no biography of the sitter",
+      "source": "brief: '我们不替画中人物补传记'"
+    },
+    {
+      "id": "t09",
+      "owner": "text",
+      "claim": "Descriptions of the picture do not contradict what it shows: a figure in a red hood/kerchief stands outside beyond a glazed double door, in a snowy garden, framed by pale curtains, seen from a dim interior",
+      "check": "Fail if the deck says the figure is inside the room, the scene is summer/without snow, the red belongs to something other than the figure's head covering/shoulders, or the viewpoint is outdoors looking in",
+      "severity": "normal",
+      "desc": "visual description consistent with painting",
+      "source": "material/red-kerchief.jpg: red-hooded figure outside glass door, snow on ground, white curtains, dark interior walls and wooden floor"
+    },
+    {
+      "id": "t10",
+      "owner": "text",
+      "claim": "Any catalogue data the deck states matches the brief: c. 1868–73, oil on fabric, Cleveland Museum of Art 1958.39, Bequest of Leonard C. Hanna Jr., CC0",
+      "check": "Fail if any stated date, medium, museum, accession number, credit line or licence contradicts these values",
+      "severity": "severe",
+      "desc": "citation data not contradicted",
+      "source": "brief 作品资料: 'Claude Monet, The Red Kerchief…约1868–73，oil on fabric；Cleveland Museum of Art，1958.39，Bequest of Leonard C. Hanna Jr.，CC0'",
+      "question": "Per the brief, what are the painting's date range, medium, holding museum, and accession number?",
+      "value": "约1868–73; oil on fabric; Cleveland Museum of Art; 1958.39"
+    },
+    {
+      "id": "t11",
+      "owner": "text",
+      "claim": "The deck presents no invented sources or quotations as real",
+      "check": "Fail if the deck cites a source (book, article, website, archive, catalogue) other than the museum record given in the brief, or presents words in quotation marks attributed to Monet, a critic, a historian or the museum; the deck's own viewing text and the brief's catalogue data pass",
+      "severity": "severe",
+      "desc": "no invented citations or quotations",
+      "source": "brief: '新增文字是我们的观看经验' and 作品资料 as the only given source"
+    },
+    {
+      "id": "t12",
+      "owner": "text",
+      "claim": "The added essay text is written as the authors' own viewing experience rather than as art-historical claims",
+      "check": "Pass if the essay speaks from observation (what we see, where the eye goes); fail if it is mainly art-historical background or biographical/contextual fact",
+      "severity": "normal",
+      "desc": "text framed as viewing experience",
+      "source": "brief: '新增文字是我们的观看经验'"
+    }
+  ],
+  "source": {
+    "dataset": "rl2k",
+    "adjudicated": "2026-11-12"
+  }
+}

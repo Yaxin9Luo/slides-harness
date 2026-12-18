@@ -1,0 +1,208 @@
+{
+  "brief_id": "q20k-15605",
+  "version": 1,
+  "status": "adjudicated",
+  "items": [
+    {
+      "id": "c01",
+      "owner": "code",
+      "kind": "page_count",
+      "params": {
+        "min": 12,
+        "max": 12
+      },
+      "severity": "severe",
+      "desc": "exactly 12 slides",
+      "source": "brief: '准备一份 12 页的企业合规备忘录 HTML 幻灯片'"
+    },
+    {
+      "id": "c02",
+      "owner": "code",
+      "kind": "language",
+      "params": {
+        "code": "zh"
+      },
+      "severity": "severe",
+      "desc": "deck is in Chinese",
+      "source": "brief is written in Chinese for an internal finance team"
+    },
+    {
+      "id": "c03",
+      "owner": "code",
+      "kind": "terms",
+      "params": {
+        "any_of": [
+          "独立交易原则",
+          "独立交易",
+          "Arm's Length",
+          "Arm’s Length",
+          "arm's length",
+          "公平交易原则"
+        ]
+      },
+      "severity": "normal",
+      "desc": "arm's length principle named",
+      "source": "brief: '维持“独立交易原则”（Arm's Length Principle）文档'"
+    },
+    {
+      "id": "c04",
+      "owner": "code",
+      "kind": "terms",
+      "params": {
+        "any_of": [
+          "转让定价",
+          "Transfer Pricing",
+          "transfer pricing"
+        ]
+      },
+      "severity": "normal",
+      "desc": "transfer pricing named",
+      "source": "brief: '学习跨境转让定价（Transfer Pricing）规则'"
+    },
+    {
+      "id": "c05",
+      "owner": "code",
+      "kind": "terms",
+      "params": {
+        "any_of": [
+          "双重征税",
+          "重复征税",
+          "double taxation"
+        ]
+      },
+      "severity": "normal",
+      "desc": "double taxation named",
+      "source": "brief: '双重征税风险'"
+    },
+    {
+      "id": "c06",
+      "owner": "code",
+      "kind": "terms",
+      "params": {
+        "any_of": [
+          "罚款",
+          "罚金",
+          "处罚",
+          "penalty",
+          "penalties"
+        ]
+      },
+      "severity": "normal",
+      "desc": "penalties named",
+      "source": "brief: '严重罚款'"
+    },
+    {
+      "id": "c07",
+      "owner": "code",
+      "kind": "terms",
+      "params": {
+        "any_of": [
+          "审计",
+          "稽查",
+          "税务检查",
+          "调查"
+        ]
+      },
+      "severity": "normal",
+      "desc": "tax authority audit named",
+      "source": "brief: '在面临各国税务局审计时'"
+    },
+    {
+      "id": "c08",
+      "owner": "code",
+      "kind": "terms",
+      "params": {
+        "any_of": [
+          "逃税",
+          "偷税",
+          "偷逃税",
+          "逃避缴纳税款",
+          "tax evasion"
+        ]
+      },
+      "severity": "normal",
+      "desc": "tax evasion risk named",
+      "source": "brief: '可能会引发被视为逃税的严重罚款'"
+    },
+    {
+      "id": "t01",
+      "owner": "text",
+      "claim": "The deck explains what the arm's length principle is: transactions between related/affiliated entities must be priced as independent parties would price them under comparable conditions",
+      "check": "pass if some slide defines the arm's length principle in terms of pricing related-party transactions as between unrelated/independent parties in comparable circumstances; fail if it is only named without any definition, or defined in a way that contradicts this",
+      "severity": "severe",
+      "required": true,
+      "desc": "arm's length principle defined",
+      "source": "brief: '详细解释在国际子公司之间维持“独立交易原则”（Arm's Length Principle）文档'"
+    },
+    {
+      "id": "t02",
+      "owner": "text",
+      "claim": "The deck sets out the legal documentation requirements for supporting arm's length pricing between international subsidiaries, i.e. which transfer pricing documents must be prepared/maintained and what they must contain",
+      "check": "pass if at least one slide lists the required transfer pricing documentation (e.g. contemporaneous documentation, master file, local file, country-by-country report, special file, or equivalent) together with required contents or obligations (e.g. related-party transactions, functional/risk analysis, pricing method, comparables, deadlines/retention, provision on request); fail if documentation is mentioned only generically with no stated requirement",
+      "severity": "severe",
+      "required": true,
+      "desc": "documentation legal requirements explained",
+      "source": "brief: '详细解释…文档的严格法律要求'"
+    },
+    {
+      "id": "t03",
+      "owner": "text",
+      "claim": "The deck states that failing to prepare the core transfer pricing documentation can lead to severe penalties and may be treated as tax evasion when audited by tax authorities",
+      "check": "pass if a slide links missing/inadequate documentation to penalties (fines, surcharges, interest or similar) and to the risk of being treated as tax evasion/avoidance in an audit; fail if consequences of non-documentation are absent or the deck says missing documentation carries no penalty",
+      "severity": "severe",
+      "required": true,
+      "desc": "penalty and tax evasion consequence stated",
+      "source": "brief: '强调如果未能准备这些核心文档，在面临各国税务局审计时，可能会引发被视为逃税的严重罚款'"
+    },
+    {
+      "id": "t04",
+      "owner": "text",
+      "claim": "The deck states that lacking documentation creates a double taxation risk (e.g. a tax authority's transfer pricing adjustment in one country without a corresponding adjustment in the other)",
+      "check": "pass if a slide presents double taxation as a consequence/risk of missing or inadequate transfer pricing documentation or of audit adjustments; fail if double taxation is not presented as a risk",
+      "severity": "severe",
+      "required": true,
+      "desc": "double taxation risk stated",
+      "source": "brief: '…及双重征税风险'"
+    },
+    {
+      "id": "t05",
+      "owner": "text",
+      "claim": "The deck addresses cross-border related-party transactions between international subsidiaries/group entities in multiple tax jurisdictions",
+      "check": "pass if the deck frames the rules as applying to transactions between affiliated companies/subsidiaries in different countries; fail if it treats only domestic or unrelated-party transactions",
+      "severity": "normal",
+      "desc": "cross-border intra-group scope",
+      "source": "brief: '跨境转让定价…在国际子公司之间'"
+    },
+    {
+      "id": "t06",
+      "owner": "text",
+      "claim": "The deck is presented as an internal corporate compliance memo / training for the finance team",
+      "check": "pass if the visible text identifies the deck as a compliance memo, internal guidance or training for the finance team (or equivalent wording); fail if no such framing appears anywhere",
+      "severity": "normal",
+      "desc": "compliance memo for internal finance team",
+      "source": "brief: '企业合规备忘录…供内部财务团队学习'"
+    },
+    {
+      "id": "t07",
+      "owner": "text",
+      "claim": "Any well-known transfer pricing rule the deck cites is stated correctly (e.g. OECD three-tier documentation of BEPS Action 13 = master file, local file, country-by-country report; CbCR group revenue threshold EUR 750 million / China RMB 5.5 billion)",
+      "check": "fail only if the deck states a widely documented transfer pricing fact incorrectly, e.g. a wrong CbCR threshold, attributes the three-tier structure to a different BEPS action, or describes the arm's length principle as allowing related parties to set any price; pass if such facts are omitted or correct",
+      "severity": "normal",
+      "desc": "cited rules not misstated",
+      "source": "brief: '严格法律要求' (no material supplied; OECD Transfer Pricing Guidelines / BEPS Action 13)"
+    },
+    {
+      "id": "t08",
+      "owner": "text",
+      "claim": "The deck does not present invented case data, fines or statistics as real facts",
+      "check": "fail if the deck presents specific named cases, company penalty amounts or statistics as real events without them being labelled illustrative/hypothetical and they appear fabricated; pass if examples are labelled as hypothetical or no such data is given",
+      "severity": "normal",
+      "desc": "no invented data presented as real",
+      "source": "no material supplied; any concrete case figures would be invented"
+    }
+  ],
+  "source": {
+    "dataset": "rl2k",
+    "adjudicated": "2026-11-12"
+  }
+}

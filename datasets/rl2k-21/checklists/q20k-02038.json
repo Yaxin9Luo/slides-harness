@@ -1,0 +1,228 @@
+{
+  "brief_id": "q20k-02038",
+  "version": 1,
+  "status": "adjudicated",
+  "items": [
+    {
+      "id": "c01",
+      "owner": "code",
+      "kind": "page_count",
+      "params": {
+        "min": 12,
+        "max": 12
+      },
+      "severity": "severe",
+      "required": true,
+      "desc": "exactly 12 slides",
+      "source": "brief: '请据附件做一份 12 页中文 HTML 演示'"
+    },
+    {
+      "id": "c02",
+      "owner": "code",
+      "kind": "language",
+      "params": {
+        "code": "zh"
+      },
+      "severity": "severe",
+      "desc": "deck is in Chinese",
+      "source": "brief: '12 页中文 HTML 演示'"
+    },
+    {
+      "id": "c03",
+      "owner": "code",
+      "kind": "number",
+      "params": {
+        "value": "122",
+        "alts": [
+          "122 g",
+          "122g",
+          "122克",
+          "122 克"
+        ]
+      },
+      "severity": "severe",
+      "desc": "cumulative oxygen over the mission is 122 g",
+      "source": "material/MOXIE-primary-readings.docx, B (6 Sep 2023): 'MOXIE has generated a total of 122 grams of oxygen'",
+      "question": "According to NASA's 6 September 2023 mission-completion release, how many grams of oxygen did MOXIE produce in total over its mission?"
+    },
+    {
+      "id": "c04",
+      "owner": "code",
+      "kind": "number",
+      "params": {
+        "value": "98%",
+        "alts": [
+          "98％",
+          "98 %",
+          "0.98"
+        ]
+      },
+      "severity": "severe",
+      "desc": "oxygen purity of 98% or better",
+      "source": "material/MOXIE-primary-readings.docx, B (6 Sep 2023): 'at 98% purity or better'",
+      "question": "According to the 2023 final release, what minimum oxygen purity did MOXIE achieve, as a percentage?"
+    },
+    {
+      "id": "c05",
+      "owner": "code",
+      "kind": "number",
+      "params": {
+        "value": "800",
+        "alts": [
+          "800°C",
+          "800 °C",
+          "800℃",
+          "800摄氏度"
+        ]
+      },
+      "severity": "normal",
+      "desc": "electrolysis operates at about 800 °C",
+      "source": "material/MOXIE-primary-readings.docx, A: 'approximately 1,470 degrees Fahrenheit (800 Celsius)'; C: 'MOXIE operates at 800 degrees centigrade'",
+      "question": "At about what temperature, in degrees Celsius, does MOXIE's solid oxide electrolysis stack operate?"
+    },
+    {
+      "id": "c06",
+      "owner": "code",
+      "kind": "terms",
+      "params": {
+        "any_of": [
+          "JPL-Caltech",
+          "JPL Caltech",
+          "JPL–Caltech",
+          "JPL/Caltech",
+          "JPL‑Caltech"
+        ]
+      },
+      "severity": "severe",
+      "required": true,
+      "desc": "photo credit NASA/JPL-Caltech is kept",
+      "source": "brief: '请实际使用随附的硬件照片并保留署名'; material/MOXIE-primary-readings.docx, 硬件照片: 'Credit: NASA/JPL-Caltech'"
+    },
+    {
+      "id": "t01",
+      "owner": "text",
+      "claim": "The deck uses the supplied MOXIE hardware photo (PIA24203: gold hardware and tubing installed inside the rover body) on at least one slide",
+      "check": "Look at the slide images for the supplied photo of the gold MOXIE unit with tubing inside the rover. Fail if no slide shows this photo, or if it is replaced by a different image or a drawing.",
+      "severity": "severe",
+      "required": true,
+      "screenshot": true,
+      "desc": "supplied hardware photo actually used",
+      "source": "brief: '请实际使用随附的硬件照片并保留署名'; material/MOXIE-PIA24203.jpg"
+    },
+    {
+      "id": "t02",
+      "owner": "text",
+      "claim": "The photo is not described as taken on Mars, as an oxygen-production scene, or as a concept rendering",
+      "check": "Fail if any caption or text says the photo was taken on Mars or the Martian surface, shows MOXIE producing oxygen on site, or is an artist's rendering. Describing it as MOXIE installed inside Perseverance (published Jan 2021) passes",
+      "severity": "severe",
+      "desc": "photo not misrepresented as a Mars field photo",
+      "source": "brief: '不把照片说成火星现场拍摄'; material/MOXIE-primary-readings.docx, 硬件照片: '不是火星上拍摄的出氧现场，也不是概念渲染图'"
+    },
+    {
+      "id": "t03",
+      "owner": "text",
+      "claim": "The deck shows the system chain in order: CO2 from the Martian atmosphere is taken in, compressed, electrolysed at high temperature, the oxygen is measured (purity and/or quantity), and the gases are exhausted",
+      "check": "Pass only if the deck names all of these stages in this order: intake, compression, high-temperature electrolysis, oxygen measurement or analysis, exhaust or venting. A flow diagram counts. Fail if a stage is missing or the order contradicts the material, for example measurement placed before electrolysis.",
+      "severity": "severe",
+      "required": true,
+      "screenshot": true,
+      "desc": "intake→compression→electrolysis→measurement→exhaust chain",
+      "source": "brief: '讲清资源进入、压缩、高温电解、氧气测量到排出的系统关系'; material/MOXIE-primary-readings.docx, A ¶'Mars’ atmosphere is 96%…', B ¶'As these gases flow through the system, they’re analyzed…', C ¶compressor"
+    },
+    {
+      "id": "t04",
+      "owner": "text",
+      "claim": "The deck does not contradict the material on the reaction: one oxygen atom is taken from each CO2, leaving carbon monoxide, and normal operation does not break CO2 down to carbon",
+      "check": "Pass if the reaction is not mentioned or is stated consistently with the material. Fail if the deck says the by-product is carbon or solid carbon, or that both oxygen atoms are removed in normal operation. Mentioning carbon deposition as a hazard to avoid passes.",
+      "severity": "normal",
+      "desc": "no contradiction: CO2 → O2 + CO, carbon deposition avoided",
+      "source": "material/MOXIE-primary-readings.docx, A: 'A waste product, carbon monoxide, is emitted'; C: 'you pull up one oxygen atom and you leave behind CO… carbon would coat the ceramic pieces'"
+    },
+    {
+      "id": "t05",
+      "owner": "text",
+      "claim": "The first oxygen-producing run is dated April 2021 (20 April 2021, sol 60), before the 2021 interview experience and the 2023 close-out",
+      "check": "Pass if the first run is dated April 2021. '20 April 2021', 'sol 60' and '2021年4月' all pass. Fail if it is dated to another month or year, or placed after the October 2021 interview or the 2023 results. If the deck gives the first run's output, fail when it contradicts about 5–5.4 g (for example 122 g or 12 g).",
+      "severity": "severe",
+      "required": true,
+      "desc": "first run: April 2021 (20 Apr, sol 60)",
+      "source": "material/MOXIE-primary-readings.docx, A (21 Apr 2021): 'The test took place April 20, the 60th Martian day'; 'total oxygen produced was about 5.4 grams'",
+      "question": "On what date did MOXIE first produce oxygen on Mars, as day, month and year?",
+      "value": "2021年4月20日"
+    },
+    {
+      "id": "t06",
+      "owner": "text",
+      "claim": "At least one piece of operating experience from the principal investigator's October 2021 interview is presented and dated 2021, not as the 2023 final result. Examples: five full runs so far, up to about 8 g/h, about one run a month because a run drains the rover's batteries, damage from thermal cycling, constant-current versus constant-voltage control.",
+      "check": "Pass if at least one of these interview points appears and is dated 2021 (October 2021, or 'during the mission in 2021'). Fail if none appears with a 2021 date, if the interview figures ('five runs', '~8 g/h') are presented as final mission totals, or if they are dated 2023.",
+      "severity": "severe",
+      "required": true,
+      "desc": "2021 interview experience in its correct time position",
+      "source": "brief: '把首次运行、研究者在 2021 年描述的操作经验和 2023 年结项结果放在正确的时间位置'; material/MOXIE-primary-readings.docx, C (20 Oct 2021): 'We have done that five times'; 'up to about eight grams per hour'; thermal cycles; constant current"
+    },
+    {
+      "id": "t07",
+      "owner": "text",
+      "claim": "The 2023 close-out is dated 2023 and states that MOXIE generated oxygen 16 times in total (the 16th and final run on 7 August 2023)",
+      "check": "Pass if the final result is dated 2023 and the total number of runs is 16. Fail if the total runs is given as another number or the close-out is dated 2021/2022",
+      "severity": "severe",
+      "required": true,
+      "desc": "2023 close-out: 16 runs",
+      "source": "material/MOXIE-primary-readings.docx, B (6 Sep 2023): 'has generated oxygen for the 16th and final time'; 'On its 16th run, on Aug. 7'",
+      "question": "According to the 2023 mission-completion release, how many times in total did MOXIE generate oxygen, and in what year did its operations conclude?",
+      "value": "16; 2023年"
+    },
+    {
+      "id": "t08",
+      "owner": "text",
+      "claim": "The best production rate is 12 g of oxygen per hour, presented as a rate distinct from the 122 g cumulative total, and NASA's original goal is 6 g/h (half the peak rate)",
+      "check": "Pass if 12 g/h is stated as the peak or best rate, and the original goal or requirement is given as 6 g/h or as half of it ('twice the original goal'). Fail if 12 g/h is called a total, if 122 g is called a rate, or if the original goal is stated as a number other than 6 g/h. Mentioning 'designed for up to 10 g/h' as a design capability is not a contradiction.",
+      "severity": "severe",
+      "desc": "peak rate 12 g/h vs goal 6 g/h",
+      "source": "material/MOXIE-primary-readings.docx, B: 'produce 12 grams of oxygen an hour – twice as much as NASA’s original goals'; C: 'You’re going to make six grams per hour of oxygen'",
+      "question": "What was MOXIE's peak oxygen production rate in grams per hour, and what was NASA's original goal rate in grams per hour?",
+      "value": "12克/小时; 6克/小时"
+    },
+    {
+      "id": "t09",
+      "owner": "text",
+      "claim": "The deck explains with at least one concrete reason from the material why MOXIE is not yet a crewed-mission system. Possible reasons: the scale gap (about 25–30 t of oxygen, roughly 2–3 kg/h, a unit of about a ton versus MOXIE's grams), a 25–30 kW power supply, oxygen liquefaction and storage, or long continuous operation and lifetime validation.",
+      "check": "Pass if the deck gives at least one of these reasons and attributes it to the gap between MOXIE and a full system. Fail if no such reason appears, or if MOXIE is presented as already able to supply a crewed mission.",
+      "severity": "severe",
+      "required": true,
+      "desc": "gap between MOXIE and a full crewed-mission system",
+      "source": "brief: '理解为什么一个小装置还不能直接等同于能支持载人任务的完整系统'; material/MOXIE-primary-readings.docx, B 'Future Focus'; C: '25 to 30 kilowatts', 'two to three kilograms an hour', 'liquefy it and store it', thermal cycles / run for a year"
+    },
+    {
+      "id": "t10",
+      "owner": "text",
+      "claim": "Targets and future estimates (25–30 t of ascent oxygen, 2–3 kg/h, a ~1 t unit, 25–30 kW, ~1 t/yr of breathing oxygen for a crew) are labelled as requirements or estimates, never as results MOXIE achieved",
+      "check": "Fail if any slide says MOXIE produced tonnes of oxygen or kilograms per hour, or presents a future estimate as a measured result",
+      "severity": "severe",
+      "desc": "future estimates kept separate from achieved results",
+      "source": "brief: '速率、累计量、纯度、目标与未来估计要分得清楚'; material/MOXIE-primary-readings.docx, A ¶'Getting four astronauts off…'; C ¶scaling"
+    },
+    {
+      "id": "t11",
+      "owner": "text",
+      "claim": "The deck shows no invented per-run data: no per-run output values, run-by-run chart or table beyond what the material gives (first run ~5.4 g; 16th run 9.8 g; 2021 range 5–10 g per run)",
+      "check": "Fail if the deck shows a chart, table or list of output/rate values for individual runs other than the first and the 16th, presented as real measurements. Illustrative charts clearly labelled as schematic with no per-run values pass",
+      "severity": "severe",
+      "desc": "no fabricated per-run data",
+      "source": "brief: '不为补图表捏造逐次运行数据'; material/MOXIE-primary-readings.docx, B: '以下是该日发布的结项叙述，不是逐次试验原始数据'"
+    },
+    {
+      "id": "t12",
+      "owner": "text",
+      "claim": "At least one engineering trade-off from the 2021 interview is presented, e.g. constant-current control to meet the 6 g/h requirement vs safer constant-voltage operation, choosing technology specialists (OxEon/Ceramatech, Air Squared) over spaceflight firms, minimal monitoring, or damage from repeated thermal cycling",
+      "check": "Pass if any one of these trade-offs is stated in a way that matches the interview; fail if none appears or one is stated contrary to the material (e.g. saying constant voltage was the original design mode)",
+      "severity": "normal",
+      "desc": "an engineering trade-off from the interview",
+      "source": "brief: '可以从访谈里选择有价值的工程取舍'; material/MOXIE-primary-readings.docx, C ¶lessons learned, ¶thermal cycles"
+    }
+  ],
+  "source": {
+    "dataset": "rl2k",
+    "adjudicated": "2026-11-12"
+  }
+}

@@ -1,0 +1,358 @@
+{
+  "version": 1,
+  "source_dataset": "rl2k",
+  "counts": {
+    "total": 21,
+    "by_split": {
+      "search": 7,
+      "dev": 7,
+      "test": 7
+    },
+    "by_lang": {
+      "zh": 12,
+      "en": 9
+    },
+    "with_material": 12,
+    "pure_prompt": 9
+  },
+  "queries": [
+    {
+      "id": "q20k-02038",
+      "split": "search",
+      "archetype": "photo_and_doc",
+      "lang": "zh",
+      "slide_count": {
+        "min": 12,
+        "max": 12
+      },
+      "has_material": true,
+      "materials": [
+        "MOXIE-PIA24203.jpg",
+        "MOXIE-primary-readings.docx"
+      ],
+      "n_checklist_items": 18,
+      "brief": "briefs/q20k-02038",
+      "checklist": "checklists/q20k-02038.json",
+      "summary": "火星制氧装置 MOXIE 工程技术示范与系统取舍分享"
+    },
+    {
+      "id": "q20k-02034",
+      "split": "search",
+      "archetype": "data_report",
+      "lang": "zh",
+      "slide_count": null,
+      "has_material": true,
+      "materials": [
+        "Q3_workshop_data.xlsx",
+        "team_notes_Q3.txt"
+      ],
+      "n_checklist_items": 22,
+      "brief": "briefs/q20k-02034",
+      "checklist": "checklists/q20k-02034.json",
+      "summary": "社区自行车互助工坊 Q3 运营、旧件流转与伙伴复盘"
+    },
+    {
+      "id": "q20k-14033",
+      "split": "search",
+      "archetype": "interactive_canvas",
+      "lang": "zh",
+      "slide_count": null,
+      "has_material": true,
+      "materials": [
+        "ciphertext.txt",
+        "letter-frequency.json"
+      ],
+      "n_checklist_items": 14,
+      "brief": "briefs/q20k-14033",
+      "checklist": "checklists/q20k-14033.json",
+      "summary": "高中密码学互动课：Canvas 凯撒密码轮 + 频率分析"
+    },
+    {
+      "id": "q20k-22635",
+      "split": "search",
+      "archetype": "art_svg",
+      "lang": "zh",
+      "slide_count": {
+        "min": 10,
+        "max": 10
+      },
+      "has_material": false,
+      "materials": [],
+      "n_checklist_items": 14,
+      "brief": "briefs/q20k-22635",
+      "checklist": "checklists/q20k-22635.json",
+      "summary": "中国传统窗棂榫卯几何美学（冰裂纹、步步锦原生 SVG）"
+    },
+    {
+      "id": "q20k-04031",
+      "split": "search",
+      "archetype": "dense_clinical",
+      "lang": "en",
+      "slide_count": {
+        "min": 10,
+        "max": 10
+      },
+      "has_material": true,
+      "materials": [
+        "symptom_chart.txt"
+      ],
+      "n_checklist_items": 18,
+      "brief": "briefs/q20k-04031",
+      "checklist": "checklists/q20k-04031.json",
+      "summary": "热衰竭 vs 热射病临床症状鉴别与现场急救指南"
+    },
+    {
+      "id": "q20k-03195",
+      "split": "search",
+      "archetype": "formal_executive",
+      "lang": "en",
+      "slide_count": {
+        "min": 12,
+        "max": 12
+      },
+      "has_material": false,
+      "materials": [],
+      "n_checklist_items": 12,
+      "brief": "briefs/q20k-03195",
+      "checklist": "checklists/q20k-03195.json",
+      "summary": "Q3 车队电动化与直流快充基建进度/预算偏差季度汇报"
+    },
+    {
+      "id": "q20k-03273",
+      "split": "search",
+      "archetype": "mechanism_webgl",
+      "lang": "en",
+      "slide_count": {
+        "min": 8,
+        "max": 8
+      },
+      "has_material": false,
+      "materials": [],
+      "n_checklist_items": 20,
+      "brief": "briefs/q20k-03273",
+      "checklist": "checklists/q20k-03273.json",
+      "summary": "吉他弦共振驻波与谐波节点物理教学（无外链 WebGL）"
+    },
+    {
+      "id": "b16-soc-2019",
+      "split": "dev",
+      "archetype": "photo_museum",
+      "lang": "en",
+      "slide_count": {
+        "min": 6,
+        "max": 6
+      },
+      "has_material": true,
+      "materials": [
+        "back-colour.jpg",
+        "front-colour.jpg",
+        "museum-object-record.json",
+        "oblique-small.jpg"
+      ],
+      "n_checklist_items": 16,
+      "brief": "briefs/b16-soc-2019",
+      "checklist": "checklists/b16-soc-2019.json",
+      "summary": "法国袖珍小提琴（pochette）博物馆多视角导读"
+    },
+    {
+      "id": "q20k-17126",
+      "split": "dev",
+      "archetype": "data_planning",
+      "lang": "en",
+      "slide_count": null,
+      "has_material": true,
+      "materials": [
+        "retail_metrics.csv",
+        "traffic_rerouting.json"
+      ],
+      "n_checklist_items": 17,
+      "brief": "briefs/q20k-17126",
+      "checklist": "checklists/q20k-17126.json",
+      "summary": "历史市中心步行化改造交通改道与零售经济指标作品集"
+    },
+    {
+      "id": "q20k-06883",
+      "split": "dev",
+      "archetype": "interactive_canvas",
+      "lang": "en",
+      "slide_count": null,
+      "has_material": true,
+      "materials": [
+        "planetary_initial_conditions.json"
+      ],
+      "n_checklist_items": 14,
+      "brief": "briefs/q20k-06883",
+      "checklist": "checklists/q20k-06883.json",
+      "summary": "HTML5 Canvas 引力轨道逐帧计算与仿真编程教程"
+    },
+    {
+      "id": "q20k-07463",
+      "split": "dev",
+      "archetype": "art_curatorial",
+      "lang": "zh",
+      "slide_count": null,
+      "has_material": false,
+      "materials": [],
+      "n_checklist_items": 15,
+      "brief": "briefs/q20k-07463",
+      "checklist": "checklists/q20k-07463.json",
+      "summary": "废弃炼钢厂冷却塔改建沉浸式环境声景艺术展策展档案"
+    },
+    {
+      "id": "q20k-15701",
+      "split": "dev",
+      "archetype": "dense_clinical",
+      "lang": "zh",
+      "slide_count": null,
+      "has_material": true,
+      "materials": [
+        "moca_scoring.txt"
+      ],
+      "n_checklist_items": 18,
+      "brief": "briefs/q20k-15701",
+      "checklist": "checklists/q20k-15701.json",
+      "summary": "蒙特利尔认知评估量表（MoCA）防偏倚施测与画钟计分培训"
+    },
+    {
+      "id": "q20k-15605",
+      "split": "dev",
+      "archetype": "formal_compliance",
+      "lang": "zh",
+      "slide_count": {
+        "min": 12,
+        "max": 12
+      },
+      "has_material": false,
+      "materials": [],
+      "n_checklist_items": 16,
+      "brief": "briefs/q20k-15605",
+      "checklist": "checklists/q20k-15605.json",
+      "summary": "财务团队跨境转让定价与独立交易原则合规备忘录"
+    },
+    {
+      "id": "q20k-03252",
+      "split": "dev",
+      "archetype": "mechanism_engineering",
+      "lang": "zh",
+      "slide_count": {
+        "min": 10,
+        "max": 10
+      },
+      "has_material": false,
+      "materials": [],
+      "n_checklist_items": 14,
+      "brief": "briefs/q20k-03252",
+      "checklist": "checklists/q20k-03252.json",
+      "summary": "安全团队 OAuth 2.0 PKCE 授权码防劫持完整请求序列培训"
+    },
+    {
+      "id": "b18-por-2678",
+      "split": "test",
+      "archetype": "photo_editorial",
+      "lang": "zh",
+      "slide_count": null,
+      "has_material": true,
+      "materials": [
+        "red-kerchief.jpg"
+      ],
+      "n_checklist_items": 18,
+      "brief": "briefs/b18-por-2678",
+      "checklist": "checklists/b18-por-2678.json",
+      "summary": "莫奈《红头巾》视觉观看短文（整幅/局部放大/上下文对照）"
+    },
+    {
+      "id": "q20k-10621",
+      "split": "test",
+      "archetype": "data_engineering",
+      "lang": "en",
+      "slide_count": {
+        "min": 12,
+        "max": 12
+      },
+      "has_material": true,
+      "materials": [
+        "intersection_throughput.csv"
+      ],
+      "n_checklist_items": 13,
+      "brief": "briefs/q20k-10621",
+      "checklist": "checklists/q20k-10621.json",
+      "summary": "城市四向交叉口逐时车流饱和度计算与绿灯配时培训"
+    },
+    {
+      "id": "b17-por-2418",
+      "split": "test",
+      "archetype": "interactive_svg_css",
+      "lang": "zh",
+      "slide_count": {
+        "min": 12,
+        "max": 12
+      },
+      "has_material": true,
+      "materials": [
+        "complete-asset-note.md",
+        "complete-back.svg",
+        "complete-complete.svg",
+        "complete-front.svg",
+        "complete-middle.svg"
+      ],
+      "n_checklist_items": 17,
+      "brief": "briefs/b17-por-2418",
+      "checklist": "checklists/b17-por-2418.json",
+      "summary": "数字展览入口三层场景 CSS 横向视差动态插画与按钮演示"
+    },
+    {
+      "id": "q20k-09753",
+      "split": "test",
+      "archetype": "art_brand",
+      "lang": "en",
+      "slide_count": null,
+      "has_material": false,
+      "materials": [],
+      "n_checklist_items": 17,
+      "brief": "briefs/q20k-09753",
+      "checklist": "checklists/q20k-09753.json",
+      "summary": "独立日本 16oz 原色赤耳牛仔品牌互动发布页"
+    },
+    {
+      "id": "q20k-14811",
+      "split": "test",
+      "archetype": "dense_technical",
+      "lang": "zh",
+      "slide_count": null,
+      "has_material": true,
+      "materials": [
+        "network_waterfall_trace.txt"
+      ],
+      "n_checklist_items": 15,
+      "brief": "briefs/q20k-14811",
+      "checklist": "checklists/q20k-14811.json",
+      "summary": "前端关键渲染路径消除 CSS `@import` 串行阻塞与瀑布流分析"
+    },
+    {
+      "id": "q20k-20454",
+      "split": "test",
+      "archetype": "formal_executive",
+      "lang": "en",
+      "slide_count": null,
+      "has_material": false,
+      "materials": [],
+      "n_checklist_items": 13,
+      "brief": "briefs/q20k-20454",
+      "checklist": "checklists/q20k-20454.json",
+      "summary": "CFO 致采购团队：铝材期货套期保值锁定毛利率风控政策"
+    },
+    {
+      "id": "q20k-16406",
+      "split": "test",
+      "archetype": "mechanism_webgl",
+      "lang": "zh",
+      "slide_count": null,
+      "has_material": false,
+      "materials": [],
+      "n_checklist_items": 12,
+      "brief": "briefs/q20k-16406",
+      "checklist": "checklists/q20k-16406.json",
+      "summary": "内联无外链 WebGL Shader 交互模拟散光角膜折射畸变"
+    }
+  ]
+}

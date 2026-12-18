@@ -1,0 +1,233 @@
+{
+  "brief_id": "q20k-15701",
+  "version": 1,
+  "status": "adjudicated",
+  "items": [
+    {
+      "id": "c01",
+      "owner": "code",
+      "kind": "language",
+      "params": {
+        "code": "zh"
+      },
+      "severity": "severe",
+      "desc": "deck is in Chinese",
+      "source": "brief is written in Chinese: '请为心理学研究生开发一份临床培训模块的 HTML 幻灯片'"
+    },
+    {
+      "id": "c02",
+      "owner": "code",
+      "kind": "terms",
+      "params": {
+        "any_of": [
+          "MoCA",
+          "蒙特利尔认知评估"
+        ]
+      },
+      "severity": "normal",
+      "desc": "names the MoCA instrument",
+      "source": "brief: '对蒙特利尔认知评估量表 (MoCA) 进行计分'"
+    },
+    {
+      "id": "c03",
+      "owner": "code",
+      "kind": "terms",
+      "params": {
+        "any_of": [
+          "画钟",
+          "画时钟",
+          "时钟绘制",
+          "时钟绘画",
+          "钟表绘制",
+          "画钟表",
+          "绘钟",
+          "Clock Drawing",
+          "clock drawing"
+        ]
+      },
+      "severity": "severe",
+      "required": true,
+      "desc": "covers the clock drawing test",
+      "source": "brief: '特别是如何客观地对“视空间/执行功能”中的画钟测验进行计分'"
+    },
+    {
+      "id": "c04",
+      "owner": "code",
+      "kind": "terms",
+      "params": {
+        "any_of": [
+          "延迟回忆",
+          "延时回忆",
+          "延迟记忆"
+        ]
+      },
+      "severity": "severe",
+      "required": true,
+      "desc": "covers the delayed recall section",
+      "source": "brief: '包含延迟回忆和言语流畅性部分严格计分标准'; material/moca_scoring.txt line 2"
+    },
+    {
+      "id": "c05",
+      "owner": "code",
+      "kind": "terms",
+      "params": {
+        "any_of": [
+          "言语流畅",
+          "语言流畅",
+          "词语流畅",
+          "语音流畅"
+        ]
+      },
+      "severity": "severe",
+      "required": true,
+      "desc": "covers the verbal fluency section",
+      "source": "brief: '延迟回忆和言语流畅性部分'; material/moca_scoring.txt line 5"
+    },
+    {
+      "id": "c06",
+      "owner": "code",
+      "kind": "terms",
+      "params": {
+        "any_of": [
+          "轻度认知障碍",
+          "轻度认知损害",
+          "MCI"
+        ]
+      },
+      "severity": "normal",
+      "desc": "names mild cognitive impairment",
+      "source": "brief: '以识别痴呆或轻度认知障碍的早期迹象'"
+    },
+    {
+      "id": "c07",
+      "owner": "code",
+      "kind": "terms",
+      "params": {
+        "any_of": [
+          "痴呆"
+        ]
+      },
+      "severity": "normal",
+      "desc": "names dementia",
+      "source": "brief: '以识别痴呆或轻度认知障碍的早期迹象'"
+    },
+    {
+      "id": "t01",
+      "owner": "text",
+      "claim": "Delayed recall is scored 1 point per word recalled spontaneously (without cues), 5 words for a maximum of 5 points",
+      "check": "Find the delayed recall scoring. Pass if it states 1 point per spontaneously/freely recalled word and a 5-point maximum (5 words). Fail if absent, or if it gives a different per-word point value or maximum.",
+      "severity": "severe",
+      "desc": "delayed recall: 1 point per uncued word, max 5",
+      "source": "material/moca_scoring.txt lines 2-3: 'Delayed Recall (5 points)... 1 point for each word recalled spontaneously'",
+      "question": "Per moca_scoring.txt, how many points does each spontaneously recalled word earn in MoCA delayed recall, and what is the section maximum?",
+      "value": "1; 5"
+    },
+    {
+      "id": "t02",
+      "owner": "text",
+      "claim": "Words recalled only with a category cue or a multiple-choice cue earn no points in delayed recall",
+      "check": "Pass if the deck states that cued recall (category cue and/or multiple-choice cue) scores 0 points. Fail if absent, or if any slide awards points (full or partial) for cued recall.",
+      "severity": "severe",
+      "desc": "no points for cued recall",
+      "source": "material/moca_scoring.txt line 3: 'No points for words recalled with category or multiple-choice cues'",
+      "question": "Per moca_scoring.txt, how many points are given for words recalled with category or multiple-choice cues?",
+      "value": "0"
+    },
+    {
+      "id": "t03",
+      "owner": "text",
+      "claim": "Verbal fluency scores 1 point when the patient produces at least 11 words beginning with F within 60 seconds (10 or fewer scores 0)",
+      "check": "Pass if the deck states that 11 or more F-words in 60 seconds (one minute / 1分钟) earn the 1 fluency point; an explicit '10 or fewer = 0' is not required. Fail if absent, or if the threshold, point value, time limit or letter is contradicted for this rubric (e.g. 12 words, 2 points, 90 seconds, a different letter presented as this rubric). A localized variant explicitly labelled as an adaptation is not a contradiction.",
+      "severity": "severe",
+      "desc": "verbal fluency: >=11 F-words in 60 s = 1 point",
+      "source": "material/moca_scoring.txt lines 5-7: 'at least 11 words starting with the letter F in 60 seconds... Score 1 if the target of 11+ is reached; score 0 if 10 or fewer'",
+      "question": "Per moca_scoring.txt, what is the minimum number of words starting with F that a patient must produce, within how many seconds, to earn the verbal fluency point, and how many points is it worth?",
+      "value": "11; 60; 1"
+    },
+    {
+      "id": "t04",
+      "owner": "text",
+      "claim": "The deck states that proper nouns, numbers and different forms of the same word do not count toward verbal fluency",
+      "check": "Pass if the fluency exclusion rules are stated (proper nouns, numbers, and variant forms of the same word excluded); pass if at least two of the three are named and none is contradicted. Fail if absent or if any slide says these words count.",
+      "severity": "normal",
+      "desc": "verbal fluency exclusion rules",
+      "source": "material/moca_scoring.txt line 6: 'Proper nouns, numbers, and different forms of the same word do not count'",
+      "question": "Per moca_scoring.txt, which three kinds of words do not count in MoCA verbal fluency?",
+      "value": "proper nouns; numbers; different forms of the same word"
+    },
+    {
+      "id": "t05",
+      "owner": "text",
+      "claim": "The deck gives explicit, itemised objective scoring criteria for the clock drawing test",
+      "check": "Pass if a slide lists concrete point-by-point criteria for scoring the clock (e.g. contour, numbers, hands, each with its pass condition). Fail if the clock drawing is only mentioned without scoring criteria.",
+      "severity": "severe",
+      "required": true,
+      "desc": "objective clock drawing scoring criteria present",
+      "source": "brief: '特别是如何客观地对“视空间/执行功能”中的画钟测验进行计分'"
+    },
+    {
+      "id": "t06",
+      "owner": "text",
+      "claim": "Any stated MoCA clock drawing scoring is consistent with the standard rubric: 3 points, one each for contour, numbers and hands, with the hands set to 11:10",
+      "check": "Pass if the deck states no clock total, components or target time, or if what it states is consistent. Fail only if it states a clock total other than 3, components other than contour/numbers/hands, or a target time other than 11:10 (十一点十分 / 11点10分 / 'ten past eleven').",
+      "severity": "normal",
+      "desc": "clock drawing rubric not contradicted",
+      "source": "standard MoCA administration instructions (visuospatial/executive clock item); brief: '画钟测验进行计分'",
+      "question": "In the standard MoCA clock drawing item, how many points are available and what time must the hands show?",
+      "value": "3; 11:10"
+    },
+    {
+      "id": "t07",
+      "owner": "text",
+      "claim": "The deck includes a section on strict standardized administration rules for preventing examiner bias, with concrete rules",
+      "check": "Pass if at least one slide gives concrete examiner-bias controls (e.g. read instructions verbatim, no hints/cues or feedback beyond protocol, strict timing, score only by rubric, no leniency for presumed ability). Fail if bias prevention is absent or mentioned only in a single vague phrase.",
+      "severity": "severe",
+      "required": true,
+      "desc": "examiner-bias prevention protocol section",
+      "source": "brief: '重点详述防止主试偏倚的严格操作规范'"
+    },
+    {
+      "id": "t08",
+      "owner": "text",
+      "claim": "The deck links MoCA results or specific item failures to screening for early signs of dementia or MCI",
+      "check": "Pass if a slide connects scores, cut-offs or item-level impairments (e.g. clock errors, poor delayed recall) to possible neuropathology / dementia / MCI screening interpretation. Fail if dementia/MCI is only named without any link to test performance.",
+      "severity": "severe",
+      "required": true,
+      "desc": "integration with neuropathology screening",
+      "source": "brief: '以识别痴呆或轻度认知障碍的早期迹象' and '请将标准化的认知评估协议与神经病理学筛查紧密结合'"
+    },
+    {
+      "id": "t09",
+      "owner": "text",
+      "claim": "Any stated standard MoCA total score, normal cut-off or education adjustment is consistent with 30 points total, 26 or above normal, and +1 point for 12 years of education or fewer",
+      "check": "Pass if these values are not stated or are consistent. Fail only if the deck presents a different maximum total, a different normal cut-off, or a different education adjustment as the standard MoCA rule. Cut-offs explicitly labelled as population- or study-specific norms are acceptable.",
+      "severity": "normal",
+      "desc": "total score / cut-off not contradicted",
+      "source": "standard MoCA scoring instructions (Nasreddine et al., 2005)",
+      "question": "In the standard MoCA, what is the maximum total score, the normal cut-off, and the education adjustment in points for 12 years of schooling or fewer?",
+      "value": "30; 26; 1"
+    },
+    {
+      "id": "t10",
+      "owner": "text",
+      "claim": "The deck does not present invented study data, statistics, patient cases or citations as real",
+      "check": "Fail if a slide gives specific research statistics (sensitivity, specificity, prevalence) or citations that are fabricated or attributed to non-existent sources, or presents a made-up case as real data. Well-known published values (e.g. Nasreddine 2005: about 90% sensitivity for MCI, cut-off 26) and examples clearly labelled as illustrative are acceptable.",
+      "severity": "severe",
+      "desc": "no invented data or citations",
+      "source": "general rule: invented data presented as real"
+    },
+    {
+      "id": "t11",
+      "owner": "text",
+      "claim": "The deck gives concrete administration steps (what the examiner says or does) for at least one of the clock drawing, delayed recall or verbal fluency items",
+      "check": "Pass if at least one slide gives administration instructions for one of these items, such as the instruction wording for drawing a clock showing 11:10, presenting the five words and asking for them later without cues, or timing 60 seconds for F-words. Fail if the deck only gives scoring rules and never says how any item is administered.",
+      "severity": "normal",
+      "desc": "administration procedure for key items",
+      "source": "brief: '教导他们如何正确施测和对蒙特利尔认知评估量表 (MoCA) 进行计分'"
+    }
+  ],
+  "source": {
+    "dataset": "rl2k",
+    "adjudicated": "2026-11-12"
+  }
+}

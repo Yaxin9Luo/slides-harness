@@ -1,0 +1,167 @@
+{
+  "brief_id": "q20k-10621",
+  "version": 1,
+  "status": "adjudicated",
+  "items": [
+    {
+      "id": "c01",
+      "owner": "code",
+      "kind": "page_count",
+      "params": {
+        "min": 12,
+        "max": 12
+      },
+      "severity": "severe",
+      "required": true,
+      "desc": "exactly 12 slides",
+      "source": "brief: 'Develop a 12-page intensive training module'"
+    },
+    {
+      "id": "c02",
+      "owner": "code",
+      "kind": "language",
+      "params": {
+        "code": "en"
+      },
+      "severity": "severe",
+      "desc": "deck is in English",
+      "source": "brief is written in English for junior urban traffic engineers"
+    },
+    {
+      "id": "c03",
+      "owner": "code",
+      "kind": "terms",
+      "params": {
+        "any_of": [
+          "Degree of Saturation",
+          "degree of saturation",
+          "Degree of saturation",
+          "DEGREE OF SATURATION",
+          "saturation degree"
+        ],
+        "min_slides": 1
+      },
+      "severity": "severe",
+      "required": true,
+      "desc": "the term Degree of Saturation appears in the module",
+      "source": "brief: 'how to mathematically calculate the Degree of Saturation'"
+    },
+    {
+      "id": "c04",
+      "owner": "code",
+      "kind": "number",
+      "params": {
+        "value": "1200",
+        "alts": [
+          "1,200",
+          "1 200"
+        ]
+      },
+      "severity": "severe",
+      "desc": "states the peak single-movement volume of 1200 veh/h (Northbound Through, 08:00)",
+      "source": "material/intersection_throughput.csv row 08:00, Northbound_Through = 1200; maximum of all 20 movement values",
+      "question": "In the intersection throughput CSV, what is the largest hourly volume of any single movement, in vehicles per hour?"
+    },
+    {
+      "id": "t01",
+      "owner": "text",
+      "severity": "severe",
+      "required": true,
+      "claim": "The deck states the Degree of Saturation formula as volume divided by capacity (X = v/c), with capacity tied to saturation flow and the green share of the cycle (c = s × g/C or equivalent)",
+      "check": "Look for a formula defining Degree of Saturation as demand flow over capacity, and capacity as saturation flow times effective green over cycle length (any equivalent notation, e.g. X = vC/(sg)). Fail if the formula is missing or inverted (capacity/volume) or capacity is defined without the green-time ratio.",
+      "desc": "Degree of Saturation formula stated correctly",
+      "source": "brief: 'rigorously instruct them on how to mathematically calculate the Degree of Saturation'"
+    },
+    {
+      "id": "t02",
+      "owner": "text",
+      "severity": "severe",
+      "required": true,
+      "claim": "The deck works through at least one numeric Degree of Saturation calculation that uses a volume taken from the CSV and arrives at a numeric X value",
+      "check": "Find a worked example plugging a CSV volume (e.g. 1200, 1150, 850, 550, 250 veh/h) into X = v/c with stated capacity inputs and a resulting X. Fail if no worked calculation exists or if it uses volumes not in the CSV while presenting them as the CSV data. Arithmetic in the example must be internally consistent (fail on a clear arithmetic error).",
+      "desc": "worked DoS calculation from CSV data",
+      "source": "brief: 'Using the attached CSV ... calculate the Degree of Saturation'"
+    },
+    {
+      "id": "t03",
+      "owner": "text",
+      "severity": "severe",
+      "claim": "Saturation flow, cycle length and green times are presented as assumptions or standard/typical values, not as data contained in the CSV",
+      "check": "The CSV contains only hourly volumes for 07:00, 08:00, 09:00 and 17:00 for five movements; it has no saturation flow, capacity, cycle length, green time, lane count or queue data. Fail if the deck attributes any such value to the attached data/CSV, or presents data for hours or movements (e.g. Southbound Left, 12:00) as if from the CSV.",
+      "desc": "no invented data presented as coming from the CSV",
+      "source": "material/intersection_throughput.csv: columns Hour, Northbound_Through, Northbound_Left, Southbound_Through, Eastbound_Through, Westbound_Through; rows 07:00, 08:00, 09:00, 17:00 only"
+    },
+    {
+      "id": "t04",
+      "owner": "text",
+      "severity": "severe",
+      "claim": "The deck identifies 08:00 as the busiest hour and Northbound Through as the critical/heaviest movement at that hour",
+      "check": "Look for the AM peak identified as 08:00 and Northbound Through (1200 veh/h) as its dominant movement. If the deck states the 08:00 total, it must be 2850 veh/h. Fail if another hour is named the overall peak or another movement is named the heaviest at 08:00.",
+      "desc": "08:00 peak, Northbound Through critical",
+      "source": "material/intersection_throughput.csv: hourly totals 07:00 = 2040, 08:00 = 2850, 09:00 = 2290, 17:00 = 2620; at 08:00 NB Through 1200 is the largest column",
+      "question": "From the CSV, which hour has the highest total throughput, which movement is largest in that hour, and what is that movement's volume in veh/h?",
+      "value": "08:00; Northbound Through; 1200"
+    },
+    {
+      "id": "t06",
+      "owner": "text",
+      "claim": "The deck states that a Degree of Saturation at or above 1.0 means demand meets or exceeds capacity, so queues grow or do not clear (leading toward gridlock)",
+      "check": "Look for the interpretation of X ≥ 1 (or X > 1) as oversaturation: residual or growing queues, risk of gridlock. Fail if this interpretation is absent, if the deck says X above 1 is acceptable or clears, or if it reverses the meaning (e.g. low X = congested).",
+      "severity": "severe",
+      "desc": "interpretation of X relative to 1.0",
+      "source": "brief: 'clear massive geometric bottlenecks before gridlock occurs'"
+    },
+    {
+      "id": "t07",
+      "owner": "text",
+      "severity": "severe",
+      "required": true,
+      "claim": "The deck explains how to adjust green-light phase timing, reallocating green time toward the critical (oversaturated) movement to lower its Degree of Saturation",
+      "check": "Look for a section showing green time being increased for the critical approach/phase (and taken from or balanced against other phases, or the cycle changed), with the effect on X. Fail if no green-timing adjustment method is given.",
+      "desc": "green phase timing adjustment method present",
+      "source": "brief: 'how to physically adjust the green-light timing phases to forcibly clear massive geometric bottlenecks'"
+    },
+    {
+      "id": "t08",
+      "owner": "text",
+      "severity": "normal",
+      "claim": "The deck shows a numeric green-time recalculation (e.g. required green g = v·C/(s·X_target) or proportional allocation by flow ratios) using CSV volumes",
+      "check": "Look for a worked computation of new green times or splits that yields numbers in seconds for at least one phase, using CSV volumes. Fail if timing changes are described only qualitatively.",
+      "desc": "numeric green-time recalculation",
+      "source": "brief: 'rigorously instruct ... how to physically adjust the green-light timing phases'"
+    },
+    {
+      "id": "t09",
+      "owner": "text",
+      "severity": "severe",
+      "claim": "Every CSV volume the deck quotes matches the material",
+      "check": "Compare each quoted hour/movement volume to the CSV: 07:00 850/150/420/300/320; 08:00 1200/250/550/400/450; 09:00 900/180/480/350/380; 17:00 500/120/1150/450/400 (NB Through, NB Left, SB Through, EB Through, WB Through). Fail on any mismatch attributed to the CSV.",
+      "desc": "quoted CSV values are accurate",
+      "source": "material/intersection_throughput.csv rows 07:00–17:00"
+    },
+    {
+      "id": "c06",
+      "owner": "code",
+      "kind": "terms",
+      "params": {
+        "any_of": [
+          "fluid",
+          "Fluid",
+          "hydrodynamic",
+          "shockwave",
+          "shock wave",
+          "Lighthill",
+          "LWR"
+        ],
+        "min_slides": 1
+      },
+      "severity": "normal",
+      "desc": "fluid-dynamics treatment of traffic flow is present",
+      "source": "brief: 'Dive into the complex fluid dynamics of city commuting'"
+    }
+  ],
+  "source": {
+    "dataset": "rl2k",
+    "adjudicated": "2026-11-12"
+  }
+}

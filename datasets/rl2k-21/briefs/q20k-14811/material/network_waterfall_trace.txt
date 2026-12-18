@@ -1,0 +1,13 @@
+Network Waterfall Trace Analysis - Page Load:
+0ms: Request HTML Document
+150ms: HTML Downloaded, DOM Parsing starts
+180ms: CSS Request 1: main.css (Discovered in <link> tag)
+250ms: main.css Downloaded
+251ms: CSSOM Parsing starts
+255ms: ERROR/BOTTLENECK - `@import url('theme.css')` encountered in main.css
+256ms: Browser halts Critical Rendering Path
+257ms: CSS Request 2: theme.css (Serial request forced)
+340ms: theme.css Downloaded
+341ms: CSSOM Parsing resumes
+345ms: Render Tree construction begins
+360ms: First Contentful Paint (FCP) - Screen is white for 360ms due to sequential CSS blocking.

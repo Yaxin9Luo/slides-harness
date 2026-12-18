@@ -1,0 +1,189 @@
+{
+  "brief_id": "q20k-14033",
+  "version": 1,
+  "status": "adjudicated",
+  "items": [
+    {
+      "id": "c01",
+      "owner": "code",
+      "kind": "language",
+      "params": {
+        "code": "zh"
+      },
+      "severity": "severe",
+      "desc": "deck is in Chinese",
+      "source": "brief is written in Chinese: '请为高中生制作一节关于密码学基础概念的互动课程演示'"
+    },
+    {
+      "id": "c02",
+      "owner": "code",
+      "kind": "terms",
+      "params": {
+        "any_of": [
+          "替换密码",
+          "代换密码",
+          "替代密码",
+          "代替密码",
+          "替换加密",
+          "单表替换",
+          "单表代换",
+          "substitution cipher",
+          "Substitution Cipher",
+          "Substitution cipher"
+        ]
+      },
+      "severity": "severe",
+      "required": true,
+      "desc": "substitution cipher concept is covered",
+      "source": "brief: '内容从简单的替换密码过渡到频率分析'"
+    },
+    {
+      "id": "c03",
+      "owner": "code",
+      "kind": "terms",
+      "params": {
+        "any_of": [
+          "频率分析",
+          "频率分析法",
+          "frequency analysis",
+          "Frequency Analysis"
+        ]
+      },
+      "severity": "severe",
+      "required": true,
+      "desc": "frequency analysis section is present",
+      "source": "brief: '过渡到频率分析' / '如何轻易被频率分析法破解'"
+    },
+    {
+      "id": "c04",
+      "owner": "code",
+      "kind": "terms",
+      "params": {
+        "any_of": [
+          "凯撒",
+          "恺撒",
+          "Caesar"
+        ],
+        "min_slides": 1
+      },
+      "severity": "normal",
+      "desc": "Caesar cipher is named",
+      "source": "brief: '互动的“凯撒密码轮”'"
+    },
+    {
+      "id": "c05",
+      "owner": "code",
+      "kind": "terms",
+      "params": {
+        "any_of": [
+          "Wklv lv d",
+          "WKLV LV D",
+          "wklv lv d"
+        ]
+      },
+      "severity": "severe",
+      "required": true,
+      "desc": "the supplied ciphertext is shown in the deck",
+      "source": "brief: '结合附带的 ciphertext.txt 密文'; material/ciphertext.txt begins 'Wklv lv d vhfuhw phvvdjh'"
+    },
+    {
+      "id": "t01",
+      "owner": "text",
+      "claim": "The deck has an interactive Caesar cipher wheel that the viewer can rotate (by dragging or with buttons), and after rotating it the visible shift value or letter mapping changes accordingly (e.g. at shift 3, A maps to D).",
+      "check": "Operate the wheel's control (drag or click the rotate buttons). Pass if the shown shift/key and the plaintext→ciphertext mapping update to match the rotation (shift n maps A to the letter n places later). Fail if there is no wheel, no working rotation control, or the shown mapping does not change or is inconsistent with the shift shown.",
+      "severity": "severe",
+      "required": true,
+      "screenshot": true,
+      "desc": "rotatable Caesar wheel shows the alphabet shift",
+      "source": "brief: '必须使用 HTML5 Canvas 程序化生成一个互动的“凯撒密码轮”。允许学生…通过交互操作（如拖动或点击按钮）来转动密码轮，从而直观地看到字母表的偏移'"
+    },
+    {
+      "id": "t02",
+      "owner": "text",
+      "claim": "The deck identifies H as the most frequent letter in the supplied ciphertext.",
+      "check": "Look for the ciphertext frequency count or analysis. Pass if H (h) is named or shown as the most common ciphertext letter. Fail if another letter is named as the most frequent, or no ciphertext letter is identified as the most frequent.",
+      "severity": "severe",
+      "desc": "H is the most frequent ciphertext letter",
+      "source": "material/ciphertext.txt: counting letters case-insensitively over 68 letters gives H=11, V=7, W=6, L=6, D=6, U=5 (counted by hand; the Python run was blocked)",
+      "question": "In the text of material/ciphertext.txt, counting letters case-insensitively, which letter occurs most often?",
+      "value": "H",
+      "screenshot": true
+    },
+    {
+      "id": "t03",
+      "owner": "text",
+      "claim": "The deck matches the most frequent ciphertext letter H to E, the most frequent English letter, and concludes that the Caesar shift/key is 3.",
+      "check": "Pass if the deck links H to E (or states the shift found by frequency analysis) and gives the key as 3 (shift right by 3 to encrypt / left by 3 to decrypt). Fail if the deck states a different key for this ciphertext, or never derives the key from the frequency analysis.",
+      "severity": "severe",
+      "desc": "frequency analysis gives shift 3",
+      "source": "material/letter-frequency.json: E=13.0 is the highest; ciphertext most frequent H; H−E = 7−4 = 3",
+      "question": "If the most frequent ciphertext letter in material/ciphertext.txt is mapped to the most frequent English letter in material/letter-frequency.json, what Caesar shift (number of positions) results?",
+      "value": "3"
+    },
+    {
+      "id": "t04",
+      "owner": "text",
+      "claim": "The deck shows the decrypted plaintext of the supplied ciphertext, starting 'This is a secret message encrypted with a caesar cipher'.",
+      "check": "Pass if a slide (possibly after a reveal) shows the plaintext 'This is a secret message encrypted with a caesar cipher. It will be shortly broken!' or close to it. Accept corrections of the source typos ('shontly'→'shortly', 'breaken'→'broken'). Fail if no decryption is shown or the shown plaintext is a different message.",
+      "severity": "severe",
+      "desc": "decrypted message shown",
+      "source": "material/ciphertext.txt shifted back by 3: 'This is a secret message encrYpted with a caesar cipher. It will be shontly breaken!'",
+      "question": "What does the first sentence of material/ciphertext.txt say when decrypted with a Caesar shift of 3 backwards?",
+      "value": "This is a secret message encrypted with a caesar cipher"
+    },
+    {
+      "id": "t05",
+      "owner": "text",
+      "claim": "The deck states or shows that E is the most frequent letter in English, and no English letter frequency value it gives contradicts material/letter-frequency.json.",
+      "check": "Pass if E is stated or shown (e.g. tallest bar) as the most common English letter and every stated English frequency is consistent with the JSON (E=13.0, T=9.1, A=8.2, O=7.5, I=7.0, N=6.7, Z=0.074; small rounding such as 12.7% for E is acceptable). Fail if another letter is named as the most frequent, or a stated frequency clearly differs from the JSON. A percentage need not be stated.",
+      "severity": "severe",
+      "screenshot": true,
+      "desc": "E is the most frequent English letter; frequencies match the material",
+      "source": "material/letter-frequency.json: E 13.0 (max), T 9.1, A 8.2, O 7.5",
+      "question": "According to material/letter-frequency.json, which letter is the most frequent in English (give the letter)?",
+      "value": "E"
+    },
+    {
+      "id": "t06",
+      "owner": "text",
+      "claim": "The deck explains that a Caesar/simple substitution cipher keeps the letter-frequency pattern of the plaintext, which is why frequency analysis breaks it.",
+      "check": "Pass if a slide says that each letter is always replaced by the same letter, so frequencies (or the frequency distribution) are preserved or shifted, letting the most frequent cipher letter be matched to E. Fail if no reason is given for why frequency analysis works.",
+      "severity": "normal",
+      "desc": "why frequency analysis works",
+      "source": "brief: '解释这种古典密码是如何轻易被频率分析法破解的'"
+    },
+    {
+      "id": "t07",
+      "owner": "text",
+      "claim": "The deck explains the Caesar cipher as shifting every letter of the alphabet by the same fixed number of positions.",
+      "check": "Pass if a slide describes the Caesar cipher as a fixed alphabet shift (e.g. with key 3, A→D, B→E). Fail if no such explanation appears or the shift is described wrongly (e.g. different letters shifted by different amounts).",
+      "severity": "normal",
+      "desc": "Caesar shift mechanism explained",
+      "source": "brief: '直观地看到字母表的偏移是如何在机械上加密信息的'"
+    },
+    {
+      "id": "t08",
+      "owner": "text",
+      "claim": "Any count the deck states for the ciphertext's letters matches the material: H appears 11 times among 68 letters.",
+      "check": "Only applies if counts are stated. Fail if the deck gives a count for H other than 11 (or a share clearly different from 11/68 ≈ 16%) or a total letter count other than 68. Pass if the counts match or no counts are stated.",
+      "severity": "normal",
+      "desc": "ciphertext counts not contradicted",
+      "source": "material/ciphertext.txt: 68 letters; H=11 → 11/68 ≈ 16.2% (counted by hand; the Python run was blocked)",
+      "question": "In material/ciphertext.txt, counting letters case-insensitively, how many times does H occur and how many letters are there in total?",
+      "value": "11; 68"
+    },
+    {
+      "id": "t09",
+      "owner": "text",
+      "claim": "The deck does not present invented statistics, sources or ciphertexts as if they came from the supplied material.",
+      "check": "Fail if the deck says a ciphertext other than the supplied one is the attached ciphertext, or cites English frequency values or data sources as from the material when they contradict letter-frequency.json.",
+      "severity": "severe",
+      "desc": "no invented data presented as the material",
+      "source": "brief: '结合附带的 ciphertext.txt 密文和 letter-frequency.json 英语字母频率统计'"
+    }
+  ],
+  "source": {
+    "dataset": "rl2k",
+    "adjudicated": "2026-11-12"
+  }
+}

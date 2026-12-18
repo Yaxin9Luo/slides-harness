@@ -1,0 +1,248 @@
+{
+  "brief_id": "q20k-03273",
+  "version": 1,
+  "status": "adjudicated",
+  "items": [
+    {
+      "id": "c01",
+      "owner": "code",
+      "kind": "page_count",
+      "params": {
+        "min": 8,
+        "max": 8
+      },
+      "severity": "severe",
+      "desc": "exactly eight slides",
+      "source": "brief: 'Design an 8-page HTML slide deck'"
+    },
+    {
+      "id": "c02",
+      "owner": "code",
+      "kind": "language",
+      "params": {
+        "code": "en"
+      },
+      "severity": "severe",
+      "desc": "deck is in English",
+      "source": "brief is written in English for high school physics students; no other language requested"
+    },
+    {
+      "id": "c03",
+      "owner": "code",
+      "kind": "terms",
+      "params": {
+        "any_of": [
+          "Mersenne"
+        ]
+      },
+      "severity": "normal",
+      "desc": "Mersenne's laws are named",
+      "source": "brief: 'Elaborate inline on Mersenne's laws'"
+    },
+    {
+      "id": "c04",
+      "owner": "code",
+      "kind": "terms",
+      "params": {
+        "any_of": [
+          "standing wave",
+          "standing waves",
+          "Standing wave",
+          "Standing Wave"
+        ]
+      },
+      "severity": "normal",
+      "desc": "standing waves are named",
+      "source": "brief: 'formation of standing waves'"
+    },
+    {
+      "id": "c05",
+      "owner": "code",
+      "kind": "terms",
+      "params": {
+        "any_of": [
+          "node",
+          "nodes",
+          "Node",
+          "Nodes"
+        ]
+      },
+      "severity": "normal",
+      "desc": "nodes are named",
+      "source": "brief: 'standing waves and harmonic nodes'"
+    },
+    {
+      "id": "c06",
+      "owner": "code",
+      "kind": "terms",
+      "params": {
+        "any_of": [
+          "fundamental frequency",
+          "Fundamental frequency",
+          "Fundamental Frequency",
+          "fundamental"
+        ]
+      },
+      "severity": "normal",
+      "desc": "fundamental frequency is named",
+      "source": "brief: 'Elaborate inline on ... fundamental frequency'"
+    },
+    {
+      "id": "c07",
+      "owner": "code",
+      "kind": "terms",
+      "params": {
+        "any_of": [
+          "harmonic",
+          "harmonics",
+          "Harmonic",
+          "Harmonics",
+          "overtone"
+        ]
+      },
+      "severity": "normal",
+      "desc": "harmonics are named",
+      "source": "brief: 'harmonic nodes'"
+    },
+    {
+      "id": "c08",
+      "owner": "code",
+      "kind": "terms",
+      "params": {
+        "any_of": [
+          "pitch",
+          "Pitch"
+        ]
+      },
+      "severity": "normal",
+      "desc": "musical pitch is named",
+      "source": "brief: 'relate to musical pitch'"
+    },
+    {
+      "id": "t01",
+      "owner": "text",
+      "severity": "severe",
+      "required": true,
+      "claim": "The deck states Mersenne's laws: frequency is inversely proportional to string length, proportional to the square root of tension, and inversely proportional to the square root of linear mass density",
+      "check": "Look for the three relations (in words or as f ∝ 1/L, f ∝ √T, f ∝ 1/√μ, or the combined f = (1/2L)√(T/μ)). Pass if the length and tension relations are both stated correctly and the mass/density relation is stated somewhere. Fail if any relation is missing or wrong, for example saying frequency is directly proportional to tension (doubling tension doubles frequency) or proportional to length",
+      "desc": "Mersenne's laws stated correctly",
+      "source": "brief: 'Elaborate inline on Mersenne's laws'; standard physics: f = (1/2L)√(T/μ)",
+      "question": "According to Mersenne's laws, how does the fundamental frequency of a vibrating string depend on its length, its tension and its linear mass density?",
+      "value": "inversely proportional to length; proportional to the square root of tension; inversely proportional to the square root of linear mass density"
+    },
+    {
+      "id": "t02",
+      "owner": "text",
+      "severity": "severe",
+      "required": true,
+      "claim": "The deck gives the wave speed on a string as v = √(T/μ), tension divided by linear mass density, under a square root",
+      "check": "Look for v = √(T/μ), or the same thing in words or with other symbols, e.g. √(F/μ) or √(T/(m/L)). Fail if it is missing, or if it is written without the square root or with the ratio inverted",
+      "desc": "wave propagation speed formula",
+      "source": "brief: 'Elaborate inline on ... wave propagation velocity'; standard physics",
+      "question": "What is the formula for the speed of a transverse wave on a string in terms of tension T and linear mass density μ?",
+      "value": "v = √(T/μ)"
+    },
+    {
+      "id": "t03",
+      "owner": "text",
+      "severity": "severe",
+      "required": true,
+      "claim": "The deck gives the fundamental frequency of a string fixed at both ends as f₁ = v/(2L), meaning the fundamental's wavelength is 2L",
+      "check": "Look for f₁ = v/2L, f = (1/2L)√(T/μ), or λ₁ = 2L together with f = v/λ. Fail if it is missing, or if it is stated as v/L, v/4L or with wavelength L for the fundamental",
+      "desc": "fundamental frequency formula",
+      "source": "brief: 'Elaborate inline on ... fundamental frequency'; standard physics for a string fixed at both ends",
+      "question": "For a string of length L fixed at both ends with wave speed v, what is the fundamental frequency, as a formula?",
+      "value": "f₁ = v/(2L)"
+    },
+    {
+      "id": "t04",
+      "owner": "text",
+      "severity": "normal",
+      "claim": "The deck states that the harmonics of a string are whole-number multiples of the fundamental (fₙ = n·f₁), and that higher harmonics have more nodes",
+      "check": "Look for fₙ = n·f₁, fₙ = nv/2L, or wording that the harmonics are 2×, 3×… the fundamental, plus wording that the number of nodes or loops goes up with the harmonic number. Fail if it is absent or contradicted, e.g. by a wrong node count for a stated harmonic (the nth harmonic has n+1 nodes counting the ends, and n antinodes)",
+      "desc": "harmonic series and node count",
+      "source": "brief: 'formation of standing waves and harmonic nodes'; standard physics",
+      "question": "For a string fixed at both ends, how is the frequency of the nth harmonic related to the fundamental frequency f₁?",
+      "value": "fₙ = n·f₁"
+    },
+    {
+      "id": "t05",
+      "owner": "text",
+      "severity": "normal",
+      "claim": "The deck describes nodes as points on the string that do not move (zero displacement)",
+      "check": "Pass if a slide describes nodes as points that stay still or have zero amplitude or displacement. Fail if nodes are never described, or are described as points of maximum motion (confused with antinodes)",
+      "desc": "node definition",
+      "source": "brief: 'standing waves and harmonic nodes'"
+    },
+    {
+      "id": "t06",
+      "owner": "text",
+      "severity": "severe",
+      "required": true,
+      "claim": "The deck contains a string standing-wave visualization that shows how changing string tension and changing string length affect the standing wave",
+      "check": "Look for a simulation or visualization area showing a vibrating string with standing waves, where tension and length can be varied (sliders, inputs, buttons, presets, a fret or finger position for length) or are shown at different values. Fail if there is no string visualization, or if it gives no way to see the effect of either tension or length",
+      "desc": "visualization linking tension and length to standing waves",
+      "source": "brief: 'Include a WebGL-based visualization that clearly links the tension and length of a guitar string to the formation of standing waves and harmonic nodes'"
+    },
+    {
+      "id": "t07",
+      "owner": "text",
+      "severity": "normal",
+      "claim": "Any frequency, wave-speed or note readout in the visualization moves the right way when the controls change: higher when tension goes up, lower frequency when length goes up",
+      "check": "Operate the tension and length controls and read any displayed frequency, wave speed or note. Fail if a displayed value changes the wrong way (frequency or speed falls when tension rises, or frequency rises when length increases). Pass if the values move correctly, or if no such readout is shown",
+      "desc": "simulation readout direction correct",
+      "source": "brief: 'visualization that clearly links the tension and length ... implement the simulation nodes logically'"
+    },
+    {
+      "id": "t08",
+      "owner": "text",
+      "severity": "normal",
+      "claim": "The visualization lets the viewer pick or show different harmonics, and the displayed standing wave shows a node count matching the selected harmonic",
+      "check": "Operate the harmonic/mode control, or read the visualization labels. Pass if a harmonic number n is shown or selectable and the wave shows n loops / n+1 nodes, or the node count is stated. Fail if a stated node count contradicts the harmonic shown",
+      "desc": "simulation shows harmonic nodes",
+      "source": "brief: 'formation of standing waves and harmonic nodes'; 'implement the simulation nodes logically'",
+      "screenshot": true
+    },
+    {
+      "id": "t09",
+      "owner": "text",
+      "severity": "severe",
+      "required": true,
+      "claim": "The deck links frequency to musical pitch: a higher frequency is heard as a higher pitch",
+      "check": "Look for a statement that pitch is set by frequency and that a higher frequency means a higher note (an octave = doubling the frequency is a welcome extra). Fail if this is absent or reversed",
+      "desc": "frequency–pitch relationship",
+      "source": "brief: 'demonstrating how these mathematical interferences relate to musical pitch'"
+    },
+    {
+      "id": "t10",
+      "owner": "text",
+      "severity": "normal",
+      "claim": "The deck applies the physics to a guitar, e.g. that pressing on a fret shortens the vibrating length and raises the pitch, or that tightening a tuning peg raises the pitch",
+      "check": "Look for at least one guitar example tying length (frets/fingering) or tension (tuning pegs) to pitch. Fail if there is none, or if the direction is wrong (e.g. tightening lowers the pitch)",
+      "desc": "guitar application",
+      "source": "brief: 'the tension and length of a guitar string'"
+    },
+    {
+      "id": "t11",
+      "owner": "text",
+      "severity": "normal",
+      "claim": "Every worked numerical example in the deck agrees with v = √(T/μ) and f = v/(2L)",
+      "check": "Recompute any worked example that gives T, μ, L, v or f (allow about 2% rounding). Fail if a stated result contradicts the formula applied to its own inputs; pass if there are no worked examples",
+      "desc": "worked examples are arithmetically correct",
+      "source": "brief: 'Elaborate inline on Mersenne's laws, wave propagation velocity, and fundamental frequency'"
+    },
+    {
+      "id": "t12",
+      "owner": "text",
+      "severity": "normal",
+      "claim": "The deck explains that a standing wave on the string forms when waves travelling in opposite directions (or a wave and its reflection from the fixed ends) superpose or interfere",
+      "check": "Look for wording that standing waves come from interference or superposition of a wave and its reflection, or of two waves moving in opposite directions along the string. Fail if this is absent, or if standing waves are described as a single wave travelling along the string",
+      "desc": "standing waves arise from interference of travelling waves",
+      "source": "brief: 'wave propagation velocity ... demonstrating how these mathematical interferences relate to musical pitch'"
+    }
+  ],
+  "source": {
+    "dataset": "rl2k",
+    "adjudicated": "2026-11-12"
+  }
+}

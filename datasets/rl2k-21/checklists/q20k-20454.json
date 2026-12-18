@@ -1,0 +1,155 @@
+{
+  "brief_id": "q20k-20454",
+  "version": 1,
+  "status": "adjudicated",
+  "items": [
+    {
+      "id": "c01",
+      "owner": "code",
+      "kind": "language",
+      "params": {
+        "code": "en"
+      },
+      "severity": "severe",
+      "desc": "deck is in English",
+      "source": "brief is written in English; no other language requested"
+    },
+    {
+      "id": "c02",
+      "owner": "code",
+      "kind": "terms",
+      "params": {
+        "any_of": [
+          "futures"
+        ],
+        "min_slides": 2
+      },
+      "severity": "normal",
+      "desc": "futures contracts discussed on at least two slides",
+      "source": "brief: 'Detail the precise financial mechanics of using futures contracts'"
+    },
+    {
+      "id": "c03",
+      "owner": "code",
+      "kind": "terms",
+      "params": {
+        "any_of": [
+          "aluminum",
+          "aluminium",
+          "Aluminum",
+          "Aluminium"
+        ]
+      },
+      "severity": "normal",
+      "desc": "aluminum named as the hedged commodity",
+      "source": "brief: 'lock in aluminum prices for our manufacturing pipeline'"
+    },
+    {
+      "id": "c04",
+      "owner": "code",
+      "kind": "terms",
+      "params": {
+        "any_of": [
+          "gross margin",
+          "Gross Margin",
+          "gross manufacturing margin",
+          "Gross Manufacturing Margin"
+        ]
+      },
+      "severity": "normal",
+      "desc": "gross (manufacturing) margin named",
+      "source": "brief: 'isolates our gross manufacturing margin'"
+    },
+    {
+      "id": "t01",
+      "owner": "text",
+      "claim": "The deck is framed as a memo from the CFO to the procurement team (sender and recipient both stated, e.g. From/To or equivalent header).",
+      "check": "pass if visible text identifies the CFO as author/sender and the procurement team as recipient; fail if either is missing",
+      "severity": "severe",
+      "required": true,
+      "desc": "memo framing CFO → procurement",
+      "source": "brief: 'strategic executive memo ... from the CFO to the procurement team'"
+    },
+    {
+      "id": "t02",
+      "owner": "text",
+      "claim": "The deck presents a new commodity-risk hedging policy with at least one concrete policy element (e.g. hedge ratio or coverage target, horizon, approval/governance, roles, or limits).",
+      "check": "pass if a slide sets out the policy itself with at least one stated rule or parameter; fail if the deck only explains hedging in general without stating any policy rule",
+      "severity": "severe",
+      "required": true,
+      "desc": "new hedging policy outlined",
+      "source": "brief: 'The slides must outline a new policy for hedging commodity risk'"
+    },
+    {
+      "id": "t03",
+      "owner": "text",
+      "claim": "The deck states that, as a buyer of aluminum, the company hedges by taking a long position (buying) aluminum futures to lock in the purchase price.",
+      "check": "pass if the hedge is described as buying / going long futures; fail if absent, or if the deck says the company should sell or short futures to protect against rising input costs",
+      "severity": "severe",
+      "desc": "correct hedge direction: long futures",
+      "source": "standard long (buyer's) hedge for a raw-material purchaser; brief: 'using futures contracts to lock in aluminum prices'",
+      "question": "To lock in the purchase price of aluminum it will later buy, should a manufacturer buy (go long) or sell (go short) aluminum futures? Answer long or short.",
+      "value": "long"
+    },
+    {
+      "id": "t04",
+      "owner": "text",
+      "claim": "The deck explains the offsetting mechanism: if aluminum prices rise, gains on the futures offset the higher physical purchase cost, and if prices fall, futures losses offset the cheaper physical purchase, so the net effective cost stays near the locked futures price.",
+      "check": "pass if both directions (or the offset and net locked cost) are stated; fail if the offset is missing or stated backwards (e.g. futures lose money when prices rise for the long hedger)",
+      "severity": "severe",
+      "desc": "futures gain/loss offsets physical cost in both directions",
+      "source": "brief: 'Detail the precise financial mechanics ... lock in aluminum prices'"
+    },
+    {
+      "id": "t05",
+      "owner": "text",
+      "claim": "The deck covers exchange-trading mechanics of futures: at least one of initial margin, variation margin / daily mark-to-market, or closing out / offsetting the position before or at expiry.",
+      "check": "pass if any of margin posting, daily mark-to-market/variation margin, or position close-out/rolling is described; fail if none is mentioned",
+      "severity": "normal",
+      "desc": "margin / mark-to-market / close-out mechanics",
+      "source": "brief: 'Detail the precise financial mechanics of using futures contracts'"
+    },
+    {
+      "id": "t06",
+      "owner": "text",
+      "claim": "The deck explains that fixing the aluminum input cost via the hedge stabilises or protects gross manufacturing margin against raw-material price volatility driven by macroeconomic factors.",
+      "check": "pass if a slide links the locked input cost to a stable/predictable gross margin despite raw-material price swings; fail if margin protection is not discussed",
+      "severity": "severe",
+      "required": true,
+      "desc": "explains how hedge isolates gross margin",
+      "source": "brief: 'Explain how this strategy isolates our gross manufacturing margin from unpredictable macroeconomic volatility in raw material costs'"
+    },
+    {
+      "id": "t07",
+      "owner": "text",
+      "claim": "Any worked numerical example is arithmetically consistent: net effective aluminum cost equals the physical purchase price minus the futures gain (or plus the futures loss), approximately the locked futures price.",
+      "check": "if the deck gives a numeric hedge example, recompute it; fail if the stated futures P&L or net effective cost does not follow from the stated prices and quantities; pass if consistent or if no numeric example is given",
+      "severity": "normal",
+      "desc": "worked example arithmetic consistent",
+      "source": "brief: 'precise financial mechanics'; arithmetic follows from deck's own stated figures"
+    },
+    {
+      "id": "t08",
+      "owner": "text",
+      "claim": "The deck presents the futures hedge as locking in cost and reducing price risk, not as a source of guaranteed profit or a bet on the direction of aluminum prices.",
+      "check": "Fail if any slide says the hedge's goal is to produce guaranteed profits or trading gains, or presents it as speculating or betting on aluminum price moves. Pass otherwise.",
+      "severity": "normal",
+      "desc": "hedge framed as risk reduction, not speculation",
+      "source": "brief: 'a new policy for hedging commodity risk'; 'isolates our gross manufacturing margin from unpredictable macroeconomic volatility in raw material costs'"
+    },
+    {
+      "id": "t09",
+      "owner": "text",
+      "claim": "The deck does not present invented company figures or citations as real: any company-specific figures (aluminum volumes, spend, margins, contract positions) are labelled illustrative, hypothetical, example or assumed, and no figure is attributed to a named report, study or analyst.",
+      "check": "Fail if the deck states this company's own volumes, spend, margins or hedge results as actual figures without marking them illustrative/example/assumed/hypothetical, or if it attributes a figure to a specific named report, study, analyst or publication. Pass if such figures are marked illustrative, or if the deck gives no company-specific figures. A general reference to an aluminum market price or exchange (e.g. LME) is not a fail by itself.",
+      "severity": "severe",
+      "required": true,
+      "desc": "no invented data or citations presented as real",
+      "source": "the brief gives no company or market figures and there is no material"
+    }
+  ],
+  "source": {
+    "dataset": "rl2k",
+    "adjudicated": "2026-11-12"
+  }
+}

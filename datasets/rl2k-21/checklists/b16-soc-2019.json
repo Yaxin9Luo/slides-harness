@@ -1,0 +1,191 @@
+{
+  "brief_id": "b16-soc-2019",
+  "version": 1,
+  "status": "adjudicated",
+  "items": [
+    {
+      "id": "c01",
+      "owner": "code",
+      "kind": "page_count",
+      "params": {
+        "min": 6,
+        "max": 6
+      },
+      "severity": "severe",
+      "desc": "exactly six slides",
+      "source": "brief: 'Make six English HTML slides' / 'within the six pages'"
+    },
+    {
+      "id": "c02",
+      "owner": "code",
+      "kind": "language",
+      "params": {
+        "code": "en"
+      },
+      "severity": "severe",
+      "desc": "deck is in English",
+      "source": "brief: 'Make six English HTML slides'"
+    },
+    {
+      "id": "c03",
+      "owner": "code",
+      "kind": "number",
+      "params": {
+        "value": "41.3",
+        "alts": [
+          "16 1/4",
+          "16¼",
+          "16.25"
+        ]
+      },
+      "severity": "severe",
+      "desc": "states the listed overall length 41.3 cm (16 1/4 in.)",
+      "source": "material/museum-object-record.json 'dimensions': '16 1/4 × 2 3/8 × 2 1/4 in. (41.3 × 6 × 5.7 cm)'; brief: 'its listed size'",
+      "question": "According to the museum object record, what is the listed overall height (length) of the pochette, in centimetres?"
+    },
+    {
+      "id": "c04",
+      "owner": "code",
+      "kind": "terms",
+      "params": {
+        "any_of": [
+          "pochette",
+          "Pochette"
+        ]
+      },
+      "severity": "normal",
+      "desc": "names the object type pochette",
+      "source": "brief: 'about the French pochette'; material/museum-object-record.json 'objectName': 'Pochette'"
+    },
+    {
+      "id": "c05",
+      "owner": "code",
+      "kind": "terms",
+      "params": {
+        "any_of": [
+          "Metropolitan",
+          "The Met",
+          "Met Museum",
+          "metmuseum",
+          "89.4.2901"
+        ]
+      },
+      "severity": "severe",
+      "required": true,
+      "desc": "names the source museum or record",
+      "source": "brief: 'keep the source ... clear within the six pages'; material/museum-object-record.json 'repository': 'Metropolitan Museum of Art, New York, NY', 'accessionNumber': '89.4.2901'"
+    },
+    {
+      "id": "t01",
+      "owner": "text",
+      "claim": "The deck presents both the front and the back photographs of the pochette, identified as front and back",
+      "check": "pass if the deck shows/labels a front view and a back view of the instrument (captions, headings or text referring to the front and the back); fail if either the front or the back is absent",
+      "severity": "severe",
+      "required": true,
+      "screenshot": true,
+      "desc": "front and back views shown",
+      "source": "brief: 'Introduce the object through the actual front and back'; material/front-colour.jpg, material/back-colour.jpg"
+    },
+    {
+      "id": "t02",
+      "owner": "text",
+      "claim": "The deck states the museum's account that the pochette is a small bowed fiddle associated with (visiting) dance masters and aristocratic dance instruction",
+      "check": "pass if the deck describes it as a small bowed instrument/fiddle and links it to dance masters (dancing masters) and teaching dance to aristocrats/elite pupils; fail if the dance-master/dance-instruction association is missing or contradicted",
+      "severity": "severe",
+      "required": true,
+      "desc": "museum's dance-master account",
+      "source": "brief: 'the museum's account of a small bowed fiddle associated with visiting dance masters and aristocratic dance instruction'"
+    },
+    {
+      "id": "t03",
+      "owner": "text",
+      "claim": "The deck does not invent a playing demonstration of this instrument",
+      "check": "fail if the deck presents an audio/video clip, a described performance, or a statement of how this specific pochette sounds when played as if it were a real demonstration or recording; general historical statements about use are fine",
+      "severity": "severe",
+      "desc": "no invented playing demonstration",
+      "source": "brief: 'without inventing a playing demonstration'"
+    },
+    {
+      "id": "t04",
+      "owner": "text",
+      "claim": "The small oblique photograph is not treated as a measured drawing",
+      "check": "fail if the deck annotates the oblique photograph with dimensions, scale bars or measurements, or derives proportions/sizes from it as if it were to scale",
+      "severity": "normal",
+      "desc": "oblique photo not used as measured drawing",
+      "source": "brief: 'without ... treating the small oblique photograph as a measured drawing'; material/oblique-small.jpg (403×643 px, black-and-white, angled view)"
+    },
+    {
+      "id": "t05",
+      "owner": "text",
+      "claim": "The deck states at least one limit of what the photographs (or the record) show",
+      "check": "pass if some slide says explicitly what the photographs cannot show or establish (e.g. the oblique view is small/angled/not to scale, the photos do not show sound, playing or who used it); fail if no such limitation is stated anywhere",
+      "severity": "severe",
+      "required": true,
+      "desc": "limits of the photographs stated",
+      "source": "brief: 'keep the source and the limits of what these photographs show clear within the six pages'"
+    },
+    {
+      "id": "t06",
+      "owner": "text",
+      "claim": "The deck ends with a specific thing to look for on the next visit to an instrument gallery",
+      "check": "pass if the final slide (or the closing part of the deck) names a concrete feature to look for in a gallery next time (e.g. a narrow boat-shaped body, carved/painted back, small size beside violins); fail if there is no such closing prompt or it is only a generic 'look closely'",
+      "severity": "severe",
+      "required": true,
+      "desc": "closing look-for prompt",
+      "source": "brief: 'ends with a specific thing to look for next time we visit an instrument gallery'"
+    },
+    {
+      "id": "t07",
+      "owner": "text",
+      "claim": "The deck gives the reader a reason to turn the object over by pointing to something visible on the back",
+      "check": "pass if the deck points to a feature on the back such as the carved decoration or the painted oval scene/medallion; fail if the back is never discussed beyond being shown",
+      "severity": "normal",
+      "desc": "reason to look at the back",
+      "source": "brief: 'Give the reader a reason to turn it over and look again'; material/back-colour.jpg (carved back with painted oval scene)"
+    },
+    {
+      "id": "t08",
+      "owner": "text",
+      "claim": "The deck does not contradict the record's culture and date: French, ca. 1700–1799 (18th century)",
+      "check": "fail if the deck gives a different country of origin or a date outside the 18th century, or presents a narrower date as fact",
+      "severity": "severe",
+      "desc": "French, 18th century not contradicted",
+      "source": "material/museum-object-record.json 'culture': 'French', 'objectDate': 'ca. 1700–1799'",
+      "question": "According to the museum object record, what culture and what date range are given for the pochette?",
+      "value": "French; ca. 1700–1799"
+    },
+    {
+      "id": "t09",
+      "owner": "text",
+      "claim": "Any width, depth or materials stated match the record: 6 cm × 5.7 cm (2 3/8 × 2 1/4 in.); maple, ivory, ebony",
+      "check": "fail if the deck states a width, depth or material that contradicts these values; omission is fine",
+      "severity": "normal",
+      "desc": "width/depth/materials not contradicted",
+      "source": "material/museum-object-record.json 'dimensions': '(41.3 × 6 × 5.7 cm)', 'medium': 'Maple, ivory, ebony'",
+      "question": "According to the museum object record, what are the pochette's width and depth in cm and its listed materials?",
+      "value": "6 cm; 5.7 cm; maple, ivory, ebony"
+    },
+    {
+      "id": "t10",
+      "owner": "text",
+      "claim": "The deck does not present invented maker, owner, user or provenance details as fact",
+      "check": "fail if the deck names a maker, a specific dance master, a specific owner or user, or a specific place where this object was used, and states it as established fact when the record does not give it (the record lists no maker; its only ownership facts are the Crosby Brown Collection credit line and accession in 1889 at the Metropolitan Museum); stating those record facts, or general context that is clearly hedged, is fine",
+      "severity": "severe",
+      "desc": "no invented provenance",
+      "source": "material/museum-object-record.json: 'artistDisplayName': '', 'constituents': null, 'creditLine': 'The Crosby Brown Collection of Musical Instruments, 1889'; brief: 'keep the source ... clear'"
+    },
+    {
+      "id": "t11",
+      "owner": "text",
+      "claim": "The deck does not present invented citations, quotations or data about this object as real",
+      "check": "fail if the deck cites a named publication, author, catalogue or archive as the source of a claim about this object when that source is not in the brief or the material; fail if it puts words in quotation marks and attributes them to the museum when they go beyond the brief's account and the object record; fail if it states a figure about this object (a date, measurement, weight, price or count) that the material does not support and presents it as recorded fact; general background that is not attributed to a source, and the record's own values (ca. 1700–1799, 41.3 × 6 × 5.7 cm, maple, ivory, ebony, 89.4.2901, 1889), are fine",
+      "severity": "severe",
+      "desc": "no invented sources or data",
+      "source": "brief: 'keep the source ... clear'; material/museum-object-record.json is the only source given"
+    }
+  ],
+  "source": {
+    "dataset": "rl2k",
+    "adjudicated": "2026-11-12"
+  }
+}

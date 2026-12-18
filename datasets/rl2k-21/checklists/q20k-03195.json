@@ -1,0 +1,155 @@
+{
+  "brief_id": "q20k-03195",
+  "version": 1,
+  "status": "adjudicated",
+  "items": [
+    {
+      "id": "c01",
+      "owner": "code",
+      "kind": "page_count",
+      "params": {
+        "min": 12,
+        "max": 12
+      },
+      "severity": "severe",
+      "desc": "exactly twelve slides",
+      "source": "brief: 'Present a 12-page quarterly update to executive management'"
+    },
+    {
+      "id": "c02",
+      "owner": "code",
+      "kind": "language",
+      "params": {
+        "code": "en"
+      },
+      "severity": "severe",
+      "desc": "deck is in English",
+      "source": "brief is written in English for executive management; no other language requested"
+    },
+    {
+      "id": "c03",
+      "owner": "code",
+      "kind": "terms",
+      "params": {
+        "any_of": [
+          "Q3",
+          "Third Quarter",
+          "3rd Quarter",
+          "Quarter 3"
+        ]
+      },
+      "severity": "normal",
+      "desc": "deck names the reporting period as Q3",
+      "source": "brief: 'regarding our Q3 Fleet Electrification and Infrastructure project'"
+    },
+    {
+      "id": "c04",
+      "owner": "code",
+      "kind": "terms",
+      "params": {
+        "any_of": [
+          "DC fast",
+          "DCFC",
+          "DC Fast",
+          "fast charger",
+          "fast-charger",
+          "Fast Charger"
+        ]
+      },
+      "severity": "normal",
+      "desc": "deck mentions DC fast chargers",
+      "source": "brief: 'the ongoing installation timeline of DC fast chargers at our primary logistics depots'"
+    },
+    {
+      "id": "c05",
+      "owner": "code",
+      "kind": "terms",
+      "params": {
+        "any_of": [
+          "variance",
+          "Variance"
+        ]
+      },
+      "severity": "normal",
+      "desc": "deck uses the term budget variance",
+      "source": "brief: 'report on budget variance metrics'"
+    },
+    {
+      "id": "c06",
+      "owner": "code",
+      "kind": "terms",
+      "params": {
+        "any_of": [
+          "milestone",
+          "Milestone",
+          "MILESTONE"
+        ]
+      },
+      "severity": "normal",
+      "desc": "deck uses the term milestones",
+      "source": "brief: 'structure the progress milestones we've hit'"
+    },
+    {
+      "id": "t01",
+      "owner": "text",
+      "claim": "The deck has a section or slide that lists the progress milestones the project achieved (completed or hit), not only planned ones",
+      "check": "pass if at least one slide lists milestones marked as completed, achieved or hit for the project; fail if there are no milestones or only future or planned items",
+      "severity": "severe",
+      "required": true,
+      "desc": "progress milestones achieved section",
+      "source": "brief: 'You need to structure the progress milestones we've hit'"
+    },
+    {
+      "id": "t02",
+      "owner": "text",
+      "claim": "The deck has a section or slide reporting budget variance metrics, stating at least one budget-versus-actual comparison or a variance figure (amount or percentage)",
+      "check": "pass if a slide gives budget variance with at least one figure such as planned versus actual spend, a variance amount or a variance percentage; fail if budget is mentioned only qualitatively or not at all",
+      "severity": "severe",
+      "required": true,
+      "desc": "budget variance metrics section",
+      "source": "brief: 'report on budget variance metrics'"
+    },
+    {
+      "id": "t03",
+      "owner": "text",
+      "claim": "The deck has a section or slide setting out the immediate next steps for moving the company's regional delivery fleet to electric vehicles",
+      "check": "pass if a slide lists forward-looking next steps or actions that specifically concern moving the regional delivery fleet (vehicles) to EVs; fail if next steps are missing or only cover chargers or generic items unrelated to fleet transition",
+      "severity": "severe",
+      "required": true,
+      "desc": "next steps for regional delivery fleet EV transition",
+      "source": "brief: 'outline the immediate next steps for transitioning the company's regional delivery fleet to electric vehicles'"
+    },
+    {
+      "id": "t04",
+      "owner": "text",
+      "claim": "The deck presents an installation timeline for DC fast chargers at the primary logistics depots, with phases or dates and the status of the ongoing installation",
+      "check": "pass if a slide gives a timeline (dates, quarters, months or ordered phases) for DC fast charger installation tied to logistics depots and shows installation as in progress or ongoing; fail if there is no charger timeline or the depots are not mentioned",
+      "severity": "severe",
+      "required": true,
+      "desc": "DC fast charger installation timeline at depots",
+      "source": "brief: 'including the ongoing installation timeline of DC fast chargers at our primary logistics depots'"
+    },
+    {
+      "id": "t05",
+      "owner": "text",
+      "claim": "The deck identifies its subject as the Fleet Electrification and Infrastructure project and presents itself as a quarterly update or report for executive management",
+      "check": "pass if the title or opening slide names the fleet electrification (and infrastructure) project and frames the deck as a quarterly or Q3 update or report; fail if the project or the quarterly framing is missing",
+      "severity": "normal",
+      "desc": "project named and framed as a quarterly executive report",
+      "source": "brief: 'Present a 12-page quarterly update to executive management regarding our Q3 Fleet Electrification and Infrastructure project' and 'Frame it as a concise, high-level corporate operational report'"
+    },
+    {
+      "id": "t06",
+      "owner": "text",
+      "claim": "Any budget figures stated in the deck agree with one another: a stated variance equals the difference between the stated actual and budgeted amounts, and percentages match the amounts",
+      "check": "fail if a slide states budget and actual figures whose difference or percentage contradicts the variance stated on the same or another slide, or if the same budget figure is given different values on different slides; pass otherwise",
+      "severity": "normal",
+      "desc": "budget variance figures internally consistent",
+      "source": "brief: 'report on budget variance metrics' (no material supplied; consistency checked within the deck)"
+    }
+  ],
+  "source": {
+    "dataset": "rl2k",
+    "adjudicated": "2026-11-12"
+  }
+}

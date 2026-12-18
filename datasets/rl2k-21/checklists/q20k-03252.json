@@ -1,0 +1,177 @@
+{
+  "brief_id": "q20k-03252",
+  "version": 1,
+  "status": "adjudicated",
+  "items": [
+    {
+      "id": "c01",
+      "owner": "code",
+      "kind": "page_count",
+      "params": {
+        "min": 10,
+        "max": 10
+      },
+      "severity": "severe",
+      "required": true,
+      "desc": "exactly 10 slides",
+      "source": "brief: '请为我们的安全团队准备一份10页的HTML格式培训幻灯片'"
+    },
+    {
+      "id": "c02",
+      "owner": "code",
+      "kind": "language",
+      "params": {
+        "code": "zh"
+      },
+      "severity": "severe",
+      "desc": "deck is in Chinese",
+      "source": "brief is written in Chinese for '我们的安全团队'"
+    },
+    {
+      "id": "c03",
+      "owner": "code",
+      "kind": "terms",
+      "params": {
+        "any_of": [
+          "PKCE",
+          "Proof Key for Code Exchange"
+        ],
+        "min_slides": 2
+      },
+      "severity": "normal",
+      "desc": "PKCE is named and discussed across slides",
+      "source": "brief: '请深挖 PKCE（Proof Key for Code Exchange）机制'"
+    },
+    {
+      "id": "c04",
+      "owner": "code",
+      "kind": "terms",
+      "params": {
+        "any_of": [
+          "code_verifier",
+          "code verifier"
+        ],
+        "min_slides": 2
+      },
+      "severity": "normal",
+      "desc": "code_verifier appears on at least two slides",
+      "source": "brief: '客户端如何生成 code_verifier … 换取 token 时'"
+    },
+    {
+      "id": "c05",
+      "owner": "code",
+      "kind": "terms",
+      "params": {
+        "any_of": [
+          "code_challenge",
+          "code challenge"
+        ],
+        "min_slides": 2
+      },
+      "severity": "normal",
+      "desc": "code_challenge appears on at least two slides",
+      "source": "brief: '通过 code_challenge 防止授权码被中间人劫持 … 计算 code_challenge 并发送给授权服务器'"
+    },
+    {
+      "id": "c06",
+      "owner": "code",
+      "kind": "terms",
+      "params": {
+        "any_of": [
+          "SHA-256",
+          "SHA256",
+          "S256"
+        ]
+      },
+      "severity": "normal",
+      "desc": "SHA-256 / S256 is named",
+      "source": "brief: '如何使用 SHA-256 计算 code_challenge'"
+    },
+    {
+      "id": "t01",
+      "owner": "text",
+      "claim": "The deck explains that the client generates code_verifier as a high-entropy, cryptographically random string and keeps it secret on the client",
+      "check": "pass if a slide describes generating code_verifier with a cryptographically secure random source (CSPRNG, random bytes, high entropy) before the authorization request; fail if no slide describes how code_verifier is generated",
+      "severity": "severe",
+      "required": true,
+      "desc": "code_verifier generation step",
+      "source": "brief: '正文中必须详细还原整个请求序列：客户端如何生成 code_verifier'"
+    },
+    {
+      "id": "t02",
+      "owner": "text",
+      "claim": "The deck states that code_challenge is derived by hashing code_verifier with SHA-256 (S256) and is sent to the authorization server in the authorization request, while code_verifier itself is not sent in that request",
+      "check": "pass if a slide shows code_challenge computed as the SHA-256 hash of code_verifier (with or without naming the Base64URL encoding step) and sent with the authorization request; fail if this derivation or the sending step is missing, if code_challenge is described as something other than a hash of code_verifier (e.g. encryption of it), or if the deck says code_verifier is sent in the authorization request",
+      "severity": "severe",
+      "required": true,
+      "desc": "code_challenge computation and sending step",
+      "source": "brief: '如何使用 SHA-256 计算 code_challenge 并发送给授权服务器'; RFC 7636 §4.2: code_challenge = BASE64URL-ENCODE(SHA256(ASCII(code_verifier)))",
+      "question": "Under the PKCE S256 method, how is code_challenge computed from code_verifier, as a formula?",
+      "value": "BASE64URL(SHA256(code_verifier))"
+    },
+    {
+      "id": "t03",
+      "owner": "text",
+      "claim": "The deck explains that at token exchange the client sends the original code_verifier, the authorization server computes SHA-256 of it (Base64URL-encoded) and compares it with the stored code_challenge, issuing tokens only on a match",
+      "check": "pass if a slide describes the token request carrying code_verifier along with the authorization code, and the server re-hashing it and comparing it with the code_challenge saved from the authorization request, rejecting on mismatch; fail if the server-side hash comparison is absent or described wrongly (e.g. the server decrypts the challenge or compares code_verifier directly to code_challenge without hashing under S256)",
+      "severity": "severe",
+      "required": true,
+      "desc": "server-side hash comparison at token exchange",
+      "source": "brief: '在换取 token 时授权服务器是如何进行哈希比对验证的'; RFC 7636 §4.5–4.6"
+    },
+    {
+      "id": "t04",
+      "owner": "text",
+      "claim": "The deck explains why PKCE defeats authorization code interception: an attacker who steals the authorization code (and could see code_challenge) cannot redeem it because they do not have the code_verifier",
+      "check": "pass if a slide describes an attacker intercepting the authorization code (e.g. via a malicious app, a redirect or a man-in-the-middle) and states that the token exchange fails without the matching code_verifier; fail if the attack scenario or the reason it fails is missing",
+      "severity": "severe",
+      "required": true,
+      "desc": "interception attack and why it fails",
+      "source": "brief: '深挖 PKCE … 是如何通过 code_challenge 防止授权码被中间人劫持的'"
+    },
+    {
+      "id": "t05",
+      "owner": "text",
+      "claim": "The deck presents the full request sequence in order: generate code_verifier → authorization request with code_challenge → redirect back with authorization code → token request with code + code_verifier → server verification and token issuance",
+      "check": "pass if the slides together give these stages in this order (as a numbered flow, a sequence or consecutive slides); fail if any stage is missing or the order is wrong (e.g. code_verifier sent before the code is obtained)",
+      "severity": "severe",
+      "required": true,
+      "desc": "complete ordered request sequence",
+      "source": "brief: '正文中必须详细还原整个请求序列'"
+    },
+    {
+      "id": "t06",
+      "owner": "text",
+      "claim": "The deck uses cryptographic principles to explain the security: SHA-256 is one-way (preimage resistance), so code_challenge exposed in the front channel does not reveal code_verifier",
+      "check": "pass if a slide links PKCE's security to the one-way / preimage-resistant property of SHA-256 (the verifier cannot be recovered from the challenge); fail if no such explanation appears",
+      "severity": "normal",
+      "desc": "cryptographic rationale (one-way hash)",
+      "source": "brief: '内容需要非常贴近实战和密码学原理'"
+    },
+    {
+      "id": "t07",
+      "owner": "text",
+      "claim": "Any stated PKCE parameter details do not contradict RFC 7636: code_verifier is 43–128 characters from the unreserved set [A-Z a-z 0-9 - . _ ~]; Base64URL encoding without padding; S256 recommended over plain",
+      "check": "fail only if the deck states a different code_verifier length range, a different character set, says the encoding is standard Base64 with padding, or recommends plain over S256; pass if these details are correct or simply not mentioned",
+      "severity": "normal",
+      "desc": "no contradiction of RFC 7636 parameter facts",
+      "source": "RFC 7636 §4.1 (43–128 chars, unreserved characters), §4.2 (S256, base64url without padding), §4.2 (clients SHOULD use S256)",
+      "question": "Under RFC 7636, what are the minimum and maximum lengths of code_verifier, in characters?",
+      "value": "43; 128"
+    },
+    {
+      "id": "t08",
+      "owner": "text",
+      "claim": "The deck uses no external images; the logic is conveyed in text (code, diagrams built from text/HTML are acceptable)",
+      "check": "fail if any slide shows a photo, raster image or external picture; text-based flow diagrams, code blocks and CSS shapes pass",
+      "severity": "normal",
+      "screenshot": true,
+      "desc": "no external images",
+      "source": "brief: '不使用任何外部图片，纯文本逻辑讲透'"
+    }
+  ],
+  "source": {
+    "dataset": "rl2k",
+    "adjudicated": "2026-11-12"
+  }
+}

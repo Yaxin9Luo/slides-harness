@@ -1,0 +1,5 @@
+Hour,Northbound_Through,Northbound_Left,Southbound_Through,Eastbound_Through,Westbound_Through
+07:00,850,150,420,300,320
+08:00,1200,250,550,400,450
+09:00,900,180,480,350,380
+17:00,500,120,1150,450,400

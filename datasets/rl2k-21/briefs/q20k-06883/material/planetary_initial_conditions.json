@@ -1,0 +1,5 @@
+[
+  {"body": "Star", "mass": 10000, "x": 400, "y": 300, "vx": 0, "vy": 0, "color": "yellow", "fixed": true},
+  {"body": "PlanetA", "mass": 10, "x": 400, "y": 100, "vx": 5, "vy": 0, "color": "blue", "fixed": false},
+  {"body": "PlanetB", "mass": 5, "x": 400, "y": 50, "vx": 7, "vy": 0, "color": "red", "fixed": false}
+]

@@ -1,0 +1,170 @@
+{
+  "brief_id": "q20k-06883",
+  "version": 1,
+  "status": "adjudicated",
+  "items": [
+    {
+      "id": "c01",
+      "owner": "code",
+      "kind": "language",
+      "params": {
+        "code": "en"
+      },
+      "severity": "severe",
+      "desc": "deck is in English",
+      "source": "brief is written in English: 'Write an interactive coding tutorial for beginner programmers using HTML Slides'"
+    },
+    {
+      "id": "c02",
+      "owner": "code",
+      "kind": "terms",
+      "params": {
+        "any_of": [
+          "Canvas",
+          "canvas"
+        ]
+      },
+      "severity": "normal",
+      "desc": "deck names HTML5 Canvas as the drawing surface",
+      "source": "brief: 'Using HTML5 Canvas, create a visual presentation'"
+    },
+    {
+      "id": "c03",
+      "owner": "code",
+      "kind": "terms",
+      "params": {
+        "any_of": [
+          "JSON.parse",
+          ".json()",
+          "JSON"
+        ]
+      },
+      "severity": "normal",
+      "desc": "deck mentions parsing the JSON file",
+      "source": "brief: 'Parse the attached JSON file containing initial planet mass and velocity parameters'"
+    },
+    {
+      "id": "c07",
+      "owner": "code",
+      "kind": "terms",
+      "params": {
+        "any_of": [
+          "requestAnimationFrame",
+          "setInterval",
+          "per frame",
+          "each frame",
+          "every frame"
+        ]
+      },
+      "severity": "normal",
+      "desc": "deck refers to the per-frame animation loop",
+      "source": "brief: 'how to update coordinates per frame'"
+    },
+    {
+      "id": "t01",
+      "owner": "text",
+      "required": true,
+      "claim": "A slide shows the mathematical calculation of the gravitational pull towards the central body as an inverse-square law in the central mass (e.g. F = G·M·m/r² or a = G·M/r², with G possibly set to 1 or folded into a constant).",
+      "check": "pass if some slide states a formula or code for the gravitational force or acceleration that is proportional to the central mass (with or without an explicit G or constant) and divided by the distance squared (r², dx²+dy², or the equivalent r³ with a dx/dy numerator), with the pull directed toward the central body; fail if no such formula appears, if the distance is not squared (e.g. divided by r only), or if the force is described as pushing away from the star",
+      "severity": "severe",
+      "desc": "gravity calculation with inverse-square law",
+      "source": "brief: 'Show the mathematical calculation of the gravitational pull towards a central massive body'"
+    },
+    {
+      "id": "t02",
+      "owner": "text",
+      "claim": "The deck shows how the distance r is computed from the coordinate differences (dx, dy) and how the pull is split into x and y components.",
+      "check": "pass if a slide shows r computed as sqrt(dx² + dy²) (or Math.hypot / Math.sqrt of dx*dx+dy*dy) and the force/acceleration split into x and y parts (e.g. ax = a·dx/r, or via angle with cos/sin); fail if either part is missing",
+      "severity": "normal",
+      "desc": "distance and x/y component breakdown",
+      "source": "brief: 'Show the mathematical calculation of the gravitational pull towards a central massive body'"
+    },
+    {
+      "id": "t03",
+      "owner": "text",
+      "required": true,
+      "claim": "A slide explains the per-frame coordinate update: velocity is changed by the acceleration and position is changed by the velocity, in either order.",
+      "check": "pass if a slide shows update steps of the form vx += ax (·dt), vy += ay (·dt) and x += vx (·dt), y += vy (·dt), in any order, or an equivalent in words, as happening every frame or tick of the animation loop; fail if only position or only velocity update is shown, or no per-frame update is explained",
+      "severity": "severe",
+      "desc": "per-frame velocity and position update",
+      "source": "brief: 'how to update coordinates per frame'"
+    },
+    {
+      "id": "t04",
+      "owner": "text",
+      "required": true,
+      "screenshot": true,
+      "claim": "One slide contains a working Canvas orbital simulation in which the planets visibly move around the central star.",
+      "check": "pass if a slide has a canvas showing a central star and orbiting planets (the slide image or caption/controls show an animated orbit, e.g. trails or planets at different positions around the star); fail if no slide hosts a running simulation or it is only a static picture described as not running",
+      "severity": "severe",
+      "desc": "working orbit simulation on a slide",
+      "source": "brief: 'render the working orbital simulation on one of the slides'"
+    },
+    {
+      "id": "t05",
+      "owner": "text",
+      "claim": "Initial conditions the deck states match the JSON: Star mass 10000 at (400, 300), velocity 0, fixed; PlanetA mass 10 at (400, 100) with vx 5, vy 0; PlanetB mass 5 at (400, 50) with vx 7, vy 0.",
+      "check": "look at any JSON listing, table or text that states masses, positions or velocities of the bodies; fail if any stated value contradicts the material (e.g. PlanetA mass not 10, PlanetB vx not 7, star not at 400,300), or if bodies or parameters not in the file are presented as coming from it",
+      "severity": "severe",
+      "desc": "stated initial conditions match the JSON",
+      "source": "material/planetary_initial_conditions.json lines 2-4",
+      "question": "In the attached JSON, what are Star's mass and (x, y); PlanetA's mass, (x, y) and (vx, vy); and PlanetB's mass, (x, y) and (vx, vy)?",
+      "value": "10000, (400, 300); 10, (400, 100), (5, 0); 5, (400, 50), (7, 0)"
+    },
+    {
+      "id": "t06",
+      "owner": "text",
+      "claim": "The deck does not contradict the JSON's 'fixed: true' for the central star: the star is not presented as moved by the per-frame update.",
+      "check": "pass if the deck says or shows that the star stays in place (e.g. a 'fixed' check or skipping the star in the update loop), or says nothing about it; fail only if the deck states or shows that the star is moved by the planets' gravity or updated like the planets",
+      "severity": "normal",
+      "desc": "star is fixed per the JSON",
+      "source": "material/planetary_initial_conditions.json line 2: Star \"fixed\": true",
+      "question": "In the attached JSON, is the central star marked as fixed or movable?",
+      "value": "fixed"
+    },
+    {
+      "id": "t07",
+      "owner": "text",
+      "required": true,
+      "claim": "The deck shows code that loads and parses the JSON file and uses its bodies to set up the simulation.",
+      "check": "pass if a slide shows code or step-by-step text that reads the JSON (fetch(...).json(), JSON.parse, or an inline JSON array that is parsed) and loops over the bodies to create the objects to simulate; fail if the JSON is never parsed or the simulation uses unrelated hard-coded values instead",
+      "severity": "severe",
+      "desc": "JSON parsing step shown",
+      "source": "brief: 'Parse the attached JSON file containing initial planet mass and velocity parameters'"
+    },
+    {
+      "id": "t08",
+      "owner": "text",
+      "claim": "The deck is a step-by-step coding tutorial with JavaScript code snippets aimed at beginners.",
+      "check": "pass if several slides contain JavaScript code snippets (canvas setup, gravity calculation, update loop, drawing) with explanation text; fail if the deck shows no code",
+      "severity": "normal",
+      "desc": "tutorial with code snippets",
+      "source": "brief: 'Write an interactive coding tutorial for beginner programmers'"
+    },
+    {
+      "id": "t09",
+      "owner": "text",
+      "screenshot": true,
+      "claim": "The bodies are drawn in the colours given in the JSON: star yellow, PlanetA blue, PlanetB red.",
+      "check": "pass if text or the simulation image shows star yellow, PlanetA blue and PlanetB red; fail if the deck states or shows different colours for these bodies",
+      "severity": "normal",
+      "desc": "body colours match the JSON",
+      "source": "material/planetary_initial_conditions.json lines 2-4: color yellow / blue / red",
+      "question": "In the attached JSON, what colours are given for Star, PlanetA and PlanetB?",
+      "value": "yellow; blue; red"
+    },
+    {
+      "id": "t10",
+      "owner": "text",
+      "claim": "The deck offers at least one control the viewer can operate (e.g. play/pause, reset, a slider for G, the time step or a velocity, or an editable or runnable code box) tied to the simulation or a demo.",
+      "check": "pass if some slide shows a labelled interactive control (button, slider, input field, or editable/runnable code) connected to the orbit simulation or another demo; fail if no such control appears and the only interaction is moving between slides",
+      "severity": "normal",
+      "desc": "interactive control in the tutorial",
+      "source": "brief: 'Write an interactive coding tutorial for beginner programmers'"
+    }
+  ],
+  "source": {
+    "dataset": "rl2k",
+    "adjudicated": "2026-11-12"
+  }
+}

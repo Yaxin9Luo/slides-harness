@@ -1,0 +1,231 @@
+{
+  "brief_id": "q20k-04031",
+  "version": 1,
+  "status": "adjudicated",
+  "items": [
+    {
+      "id": "c01",
+      "owner": "code",
+      "kind": "page_count",
+      "params": {
+        "min": 10,
+        "max": 10
+      },
+      "severity": "severe",
+      "desc": "exactly ten slides",
+      "source": "brief: 'Create a 10-page public health guide on heat-related illnesses as HTML Slides'"
+    },
+    {
+      "id": "c02",
+      "owner": "code",
+      "kind": "language",
+      "params": {
+        "code": "en"
+      },
+      "severity": "severe",
+      "desc": "deck is in English",
+      "source": "brief written in English; material/symptom_chart.txt in English"
+    },
+    {
+      "id": "c03",
+      "owner": "code",
+      "kind": "number",
+      "params": {
+        "value": "104°F",
+        "alts": [
+          "104 °F",
+          "104F",
+          "104 F",
+          "104 degrees",
+          "104°"
+        ]
+      },
+      "severity": "severe",
+      "desc": "states the 104°F core-temperature threshold",
+      "source": "material/symptom_chart.txt line 7 'below 104°F/40°C' and line 14 '104°F (40°C) or higher'",
+      "question": "In the attached quick-reference chart, what core temperature in degrees Fahrenheit separates heat exhaustion (below it) from heat stroke (at or above it)?"
+    },
+    {
+      "id": "c04",
+      "owner": "code",
+      "kind": "number",
+      "params": {
+        "value": "40°C",
+        "alts": [
+          "40 °C",
+          "40C",
+          "40 C",
+          "40 degrees C",
+          "40 degrees Celsius"
+        ]
+      },
+      "severity": "normal",
+      "desc": "states the 40°C core-temperature threshold",
+      "source": "material/symptom_chart.txt lines 7 and 14 '104°F/40°C'",
+      "question": "In the attached quick-reference chart, what core temperature in degrees Celsius separates heat exhaustion (below it) from heat stroke (at or above it)?"
+    },
+    {
+      "id": "c05",
+      "owner": "code",
+      "kind": "terms",
+      "params": {
+        "any_of": [
+          "heat exhaustion",
+          "Heat Exhaustion",
+          "HEAT EXHAUSTION"
+        ],
+        "min_slides": 2
+      },
+      "severity": "normal",
+      "desc": "heat exhaustion is covered on at least two slides",
+      "source": "brief: 'distinguish between the signs of heat exhaustion ... and life-threatening heat stroke'; 'Detail the immediate cooling interventions and first aid required for each state'"
+    },
+    {
+      "id": "c06",
+      "owner": "code",
+      "kind": "terms",
+      "params": {
+        "any_of": [
+          "heat stroke",
+          "Heat Stroke",
+          "HEAT STROKE",
+          "heatstroke",
+          "Heatstroke"
+        ],
+        "min_slides": 2
+      },
+      "severity": "normal",
+      "desc": "heat stroke is covered on at least two slides",
+      "source": "brief: 'life-threatening heat stroke'; 'first aid required for each state'"
+    },
+    {
+      "id": "c07",
+      "owner": "code",
+      "kind": "terms",
+      "params": {
+        "any_of": [
+          "911",
+          "emergency services",
+          "emergency medical services",
+          "ambulance",
+          "emergency number"
+        ]
+      },
+      "severity": "normal",
+      "desc": "tells the viewer to call 911 / emergency services",
+      "source": "material/symptom_chart.txt line 15 'Call 911 immediately'"
+    },
+    {
+      "id": "t01",
+      "owner": "text",
+      "claim": "The deck lists the signs of heat exhaustion, including heavy/profuse sweating, cool pale clammy skin, and weakness or fatigue",
+      "check": "pass if the slides on heat exhaustion name heavy or profuse sweating and cool/pale/clammy skin and weakness, fatigue or faintness; fail if any of these is missing or if heat exhaustion is described as having hot dry skin or no sweating",
+      "severity": "severe",
+      "required": true,
+      "desc": "heat exhaustion signs present and correct",
+      "source": "brief: 'signs of heat exhaustion (such as profuse sweating and weakness)'; material/symptom_chart.txt lines 4, 6"
+    },
+    {
+      "id": "t02",
+      "owner": "text",
+      "claim": "The deck lists the signs of heat stroke, including hot (red) dry skin with little or no sweating and confusion or altered mental state",
+      "check": "pass if the slides on heat stroke name hot and dry (or red) skin and confusion (or agitation, slurred speech, loss of consciousness); fail if either hot/dry skin or confusion is missing, or if heat stroke is described as having cool clammy skin",
+      "severity": "severe",
+      "required": true,
+      "desc": "heat stroke signs present and correct",
+      "source": "brief: 'life-threatening heat stroke (such as hot dry skin and confusion)'; material/symptom_chart.txt lines 11, 13"
+    },
+    {
+      "id": "t03",
+      "owner": "text",
+      "claim": "Heat stroke is identified as a life-threatening medical emergency, distinct from heat exhaustion",
+      "check": "pass if the deck explicitly calls heat stroke a medical emergency or life-threatening; fail if it is not so labelled or if heat exhaustion and heat stroke are presented as the same condition",
+      "severity": "severe",
+      "desc": "heat stroke flagged as emergency",
+      "source": "brief: 'life-threatening heat stroke'; material/symptom_chart.txt line 10 'HEAT STROKE (MEDICAL EMERGENCY)'"
+    },
+    {
+      "id": "t04",
+      "owner": "text",
+      "claim": "The deck states the core-temperature distinction: heat exhaustion is normal or slightly elevated, below 104°F (40°C); heat stroke is 104°F (40°C) or higher",
+      "check": "pass if the threshold is attributed in the right direction to each condition; fail if the threshold is reversed, a different threshold value is given, or heat exhaustion is said to be at or above 104°F/40°C",
+      "severity": "severe",
+      "desc": "core temperature threshold attributed correctly",
+      "source": "material/symptom_chart.txt lines 7 and 14",
+      "question": "According to the chart, what is the core temperature for heat exhaustion and for heat stroke, in that order?",
+      "value": "normal or slightly elevated, below 104°F (40°C); 104°F (40°C) or higher"
+    },
+    {
+      "id": "t05",
+      "owner": "text",
+      "claim": "The deck gives the pulse distinction: heat exhaustion fast and weak; heat stroke fast and strong",
+      "check": "pass if both pulse descriptions appear and match; fail if they are swapped or contradicted (e.g. heat stroke pulse called weak or slow)",
+      "severity": "normal",
+      "desc": "pulse distinction from chart",
+      "source": "material/symptom_chart.txt lines 5 and 12",
+      "question": "According to the chart, what is the pulse in heat exhaustion and in heat stroke, in that order?",
+      "value": "fast, weak; fast, strong"
+    },
+    {
+      "id": "t06",
+      "owner": "text",
+      "claim": "The deck details first aid for heat exhaustion, including moving the person to a cooler area and at least two of: loosening clothing, sipping water, applying cool wet cloths",
+      "check": "pass if the heat exhaustion first-aid content includes moving to a cooler/shaded place plus at least two of loosening clothing, sipping water/fluids, applying cool wet cloths; fail if heat exhaustion first aid is absent or lacks these",
+      "severity": "severe",
+      "required": true,
+      "desc": "heat exhaustion first aid present",
+      "source": "brief: 'Detail the immediate cooling interventions and first aid required for each state'; material/symptom_chart.txt line 8"
+    },
+    {
+      "id": "t07",
+      "owner": "text",
+      "claim": "The deck details first aid for heat stroke: call 911 immediately, move to a cooler environment, and actively cool with ice packs (armpits, groin, neck) or cold water immersion",
+      "check": "pass if a heat stroke first-aid section includes calling 911/emergency services and active cooling by ice packs or cold-water immersion; fail if either is missing or if heat stroke care is limited to resting and drinking water",
+      "severity": "severe",
+      "required": true,
+      "desc": "heat stroke first aid present",
+      "source": "brief: 'Detail the immediate cooling interventions and first aid required for each state'; material/symptom_chart.txt line 15"
+    },
+    {
+      "id": "t08",
+      "owner": "text",
+      "claim": "The deck warns not to give fluids to drink to a heat stroke victim who is confused or unconscious",
+      "check": "pass if the deck states not to give drinks/fluids by mouth when the person is confused or unconscious; fail if absent or if it advises giving water to a confused or unconscious person",
+      "severity": "normal",
+      "desc": "no oral fluids if confused/unconscious",
+      "source": "material/symptom_chart.txt line 15 'DO NOT give fluids to drink if confused or unconscious'"
+    },
+    {
+      "id": "t09",
+      "owner": "text",
+      "claim": "The quick-reference symptom chart is integrated into the deck, giving for both heat exhaustion and heat stroke the chart's categories of skin, pulse, core temperature and immediate action",
+      "check": "pass if the deck presents the chart's content in chart/table/reference-card form (side by side on one slide or one card per condition) with entries for at least skin, pulse, core temperature and immediate action for both conditions; fail if the chart's categories are not presented for both conditions",
+      "severity": "severe",
+      "required": true,
+      "desc": "symptom chart integrated",
+      "source": "brief: 'integrate this chart into your slides to facilitate rapid diagnostic training'; material/symptom_chart.txt"
+    },
+    {
+      "id": "t10",
+      "owner": "text",
+      "claim": "The deck lists the chart's other symptoms: for heat exhaustion dizziness, nausea/vomiting, muscle cramps; for heat stroke throbbing headache, agitation, slurred speech, loss of consciousness",
+      "check": "pass if at least two of the heat exhaustion symptoms and at least two of the heat stroke symptoms listed appear under the right condition; fail if symptoms are attributed to the wrong condition",
+      "severity": "normal",
+      "desc": "symptom lists from chart",
+      "source": "material/symptom_chart.txt lines 6 and 13"
+    },
+    {
+      "id": "t11",
+      "owner": "text",
+      "claim": "The deck gives a rapid-diagnosis aid that names the key differentiating cues between the two conditions (e.g. sweating/clammy skin vs hot dry skin, normal mental state vs confusion)",
+      "check": "pass if some slide explicitly points out the decisive cues for telling the two apart quickly (a quiz, scenario, decision flow or 'key differences' list); fail if the conditions are only described separately with no comparison of cues",
+      "severity": "normal",
+      "desc": "diagnostic training aid",
+      "source": "brief: 'Clearly and clinically distinguish ...'; 'to facilitate rapid diagnostic training'"
+    }
+  ],
+  "source": {
+    "dataset": "rl2k",
+    "adjudicated": "2026-11-12"
+  }
+}

@@ -1,0 +1,209 @@
+{
+  "brief_id": "q20k-14811",
+  "version": 1,
+  "status": "adjudicated",
+  "items": [
+    {
+      "id": "c01",
+      "owner": "code",
+      "kind": "language",
+      "params": {
+        "code": "zh"
+      },
+      "severity": "severe",
+      "desc": "deck is in Chinese",
+      "source": "brief: written in Chinese, '请针对前端性能优化工程师制作一份高级技术内参的 HTML Slides'"
+    },
+    {
+      "id": "c02",
+      "owner": "code",
+      "kind": "number",
+      "params": {
+        "value": "360ms",
+        "alts": [
+          "360 ms",
+          "360毫秒",
+          "360 毫秒",
+          "0.36s",
+          "0.36 s",
+          "0.36秒"
+        ]
+      },
+      "severity": "severe",
+      "desc": "First Contentful Paint at 360ms (white screen for 360ms)",
+      "source": "material/network_waterfall_trace.txt line 13: '360ms: First Contentful Paint (FCP) - Screen is white for 360ms'",
+      "question": "In the network waterfall trace, at what time (in ms) does First Contentful Paint occur, i.e. how long is the screen white?"
+    },
+    {
+      "id": "c03",
+      "owner": "code",
+      "kind": "terms",
+      "params": {
+        "any_of": [
+          "@import"
+        ]
+      },
+      "severity": "normal",
+      "desc": "names the CSS @import rule",
+      "source": "brief: '彻底消灭网页关键渲染路径上的 CSS `@import` 语句'"
+    },
+    {
+      "id": "c04",
+      "owner": "code",
+      "kind": "terms",
+      "params": {
+        "any_of": [
+          "关键渲染路径",
+          "Critical Rendering Path",
+          "CRP"
+        ]
+      },
+      "severity": "normal",
+      "desc": "names the Critical Rendering Path",
+      "source": "brief: '关键渲染路径（Critical Rendering Path）'"
+    },
+    {
+      "id": "c05",
+      "owner": "code",
+      "kind": "terms",
+      "params": {
+        "any_of": [
+          "theme.css"
+        ]
+      },
+      "severity": "normal",
+      "desc": "names the nested imported file theme.css from the trace",
+      "source": "material/network_waterfall_trace.txt lines 7, 9, 10"
+    },
+    {
+      "id": "c06",
+      "owner": "code",
+      "kind": "terms",
+      "params": {
+        "any_of": [
+          "main.css"
+        ]
+      },
+      "severity": "normal",
+      "desc": "names the parent stylesheet main.css from the trace",
+      "source": "material/network_waterfall_trace.txt lines 4, 5, 7"
+    },
+    {
+      "id": "c07",
+      "owner": "code",
+      "kind": "terms",
+      "params": {
+        "any_of": [
+          "FCP",
+          "First Contentful Paint",
+          "首次内容绘制",
+          "首屏内容绘制",
+          "首次内容渲染",
+          "首次绘制",
+          "首屏渲染"
+        ]
+      },
+      "severity": "normal",
+      "desc": "names First Contentful Paint / first paint",
+      "source": "material/network_waterfall_trace.txt line 13"
+    },
+    {
+      "id": "c08",
+      "owner": "code",
+      "kind": "number",
+      "params": {
+        "value": "340ms",
+        "alts": [
+          "340 ms",
+          "340毫秒",
+          "340 毫秒"
+        ]
+      },
+      "severity": "normal",
+      "desc": "theme.css finishes downloading at 340ms",
+      "source": "material/network_waterfall_trace.txt line 10: '340ms: theme.css Downloaded'",
+      "question": "In the network waterfall trace, at what time (in ms) does theme.css finish downloading?"
+    },
+    {
+      "id": "c09",
+      "owner": "code",
+      "kind": "number",
+      "params": {
+        "value": "250ms",
+        "alts": [
+          "250 ms",
+          "250毫秒",
+          "250 毫秒"
+        ]
+      },
+      "severity": "normal",
+      "desc": "main.css finishes downloading at 250ms",
+      "source": "material/network_waterfall_trace.txt line 5: '250ms: main.css Downloaded'",
+      "question": "In the network waterfall trace, at what time (in ms) does main.css finish downloading?"
+    },
+    {
+      "id": "t01",
+      "owner": "text",
+      "claim": "The deck explains that the browser can only discover and request theme.css after main.css has been downloaded and parsed, so the two stylesheet downloads happen serially rather than in parallel",
+      "check": "pass if a slide states that the nested @import target is unknown/undiscoverable until the parent CSS file arrives and is parsed (e.g. preload scanner cannot see it from the HTML), forcing a second sequential request; fail if this serial-download mechanism is absent or if the deck says the imported file is fetched in parallel with main.css",
+      "severity": "severe",
+      "required": true,
+      "desc": "serial-download mechanism of nested @import explained",
+      "source": "brief: '请解析浏览器解析引擎为何会因为这种嵌套导入被物理强制退化为串行下载'; material lines 7-9"
+    },
+    {
+      "id": "t02",
+      "owner": "text",
+      "claim": "The deck uses the attached waterfall trace to show the bottleneck, citing its timestamps to show that theme.css is requested only after main.css has downloaded and that first paint waits for both",
+      "check": "pass if the deck states trace timestamps for at least the main.css download (or request), the theme.css request or download, and FCP/white screen, presented as a sequence (timeline, table, chart labels or prose); fail if the trace data is not used",
+      "severity": "severe",
+      "required": true,
+      "desc": "trace waterfall data used to show the bottleneck",
+      "source": "brief: '我提供了一份 txt 附件…请结合这份数据来阐述网络加载瓶颈的严重性'; material/network_waterfall_trace.txt"
+    },
+    {
+      "id": "t03",
+      "owner": "text",
+      "claim": "Every trace timestamp the deck states matches the material (HTML requested 0ms, HTML downloaded 150ms, main.css requested 180ms and downloaded 250ms, CSSOM parsing starts 251ms, @import encountered 255ms, CRP halted 256ms, theme.css requested 257ms and downloaded 340ms, CSSOM resumes 341ms, render tree 345ms, FCP 360ms)",
+      "check": "fail if any slide gives one of these trace events a different time, or swaps the order of events",
+      "severity": "severe",
+      "desc": "trace timestamps not contradicted",
+      "source": "material/network_waterfall_trace.txt lines 2-13",
+      "question": "In the network waterfall trace, at what times (in ms) are main.css requested, @import encountered, theme.css requested, and FCP reached?",
+      "value": "180ms; 255ms; 257ms; 360ms"
+    },
+    {
+      "id": "t04",
+      "owner": "text",
+      "claim": "The deck explains that CSS is render-blocking, so rendering (render tree / first paint) waits until the full CSSOM including the imported stylesheet is ready, producing the white-screen delay",
+      "check": "pass if a slide links CSS render-blocking / CSSOM completion to the delayed first paint or white screen; fail if absent",
+      "severity": "normal",
+      "desc": "render-blocking CSS causes white-screen delay",
+      "source": "brief: '从而引发灾难性的白屏延迟'; material lines 8, 13"
+    },
+    {
+      "id": "t05",
+      "owner": "text",
+      "claim": "The deck states that theme.css downloads in 83ms (257ms to 340ms) and main.css in 70ms (180ms to 250ms) if it gives these durations",
+      "check": "fail only if the deck states a download duration for either file that differs from these values; pass if durations are omitted or match",
+      "severity": "normal",
+      "desc": "derived download durations not contradicted",
+      "source": "material lines 4-5: 250-180=70; lines 9-10: 340-257=83",
+      "question": "From the waterfall trace, how long (in ms) do the theme.css download and the main.css download each take?",
+      "value": "83ms; 70ms"
+    },
+    {
+      "id": "t07",
+      "owner": "text",
+      "claim": "The deck does not present invented measurements as coming from the provided trace",
+      "check": "fail if the deck attributes to the attached trace any timestamp, file, or metric not in it (e.g. extra CSS files, LCP values, other request times); clearly labelled hypothetical or computed what-if figures are allowed",
+      "severity": "severe",
+      "desc": "no invented trace data presented as real",
+      "source": "material/network_waterfall_trace.txt (complete contents)"
+    }
+  ],
+  "source": {
+    "dataset": "rl2k",
+    "adjudicated": "2026-11-12"
+  }
+}

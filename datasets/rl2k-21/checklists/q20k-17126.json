@@ -1,0 +1,232 @@
+{
+  "brief_id": "q20k-17126",
+  "version": 1,
+  "status": "adjudicated",
+  "items": [
+    {
+      "id": "c01",
+      "owner": "code",
+      "kind": "language",
+      "params": {
+        "code": "en"
+      },
+      "severity": "severe",
+      "desc": "deck is in English",
+      "source": "brief is written in English for city council members and engineering firms"
+    },
+    {
+      "id": "c02",
+      "owner": "code",
+      "kind": "number",
+      "params": {
+        "value": "12800",
+        "alts": [
+          "12,800",
+          "12.8k",
+          "12.8K"
+        ]
+      },
+      "severity": "severe",
+      "desc": "post-intervention average daily foot traffic of 12,800",
+      "source": "material/retail_metrics.csv row 'Average Daily Foot Traffic', post_intervention_6_months = 12800",
+      "question": "In retail_metrics.csv, what was the average daily foot traffic 6 months after the intervention, as a count of people per day?"
+    },
+    {
+      "id": "c03",
+      "owner": "code",
+      "kind": "number",
+      "params": {
+        "value": "4500",
+        "alts": [
+          "4,500",
+          "4.5k",
+          "4.5K"
+        ]
+      },
+      "severity": "normal",
+      "desc": "pre-intervention average daily foot traffic of 4,500",
+      "source": "material/retail_metrics.csv row 'Average Daily Foot Traffic', pre_intervention = 4500",
+      "question": "In retail_metrics.csv, what was the average daily foot traffic before the intervention, as a count of people per day?"
+    },
+    {
+      "id": "c04",
+      "owner": "code",
+      "kind": "number",
+      "params": {
+        "value": "142",
+        "alts": [
+          "42%",
+          "42 %",
+          "42 percent"
+        ]
+      },
+      "severity": "severe",
+      "desc": "post-intervention retail revenue index of 142 (+42% vs baseline 100)",
+      "source": "material/retail_metrics.csv row 'Retail Revenue Index', pre_intervention = 100, post_intervention_6_months = 142; (142-100)/100 = 42%",
+      "question": "In retail_metrics.csv, what was the Retail Revenue Index 6 months after the intervention, as an index value (baseline 100)?"
+    },
+    {
+      "id": "c05",
+      "owner": "code",
+      "kind": "terms",
+      "params": {
+        "any_of": [
+          "bollard",
+          "bollards",
+          "Bollard",
+          "Bollards"
+        ]
+      },
+      "severity": "normal",
+      "desc": "retractable hydraulic bollards are mentioned",
+      "source": "material/traffic_rerouting.json structural_changes[0] 'Retractable hydraulic bollards at Main St'"
+    },
+    {
+      "id": "c06",
+      "owner": "code",
+      "kind": "terms",
+      "params": {
+        "any_of": [
+          "cobblestone",
+          "Cobblestone",
+          "cobblestones",
+          "Cobblestones",
+          "cobble"
+        ]
+      },
+      "severity": "normal",
+      "desc": "reinforced cobblestone is mentioned",
+      "source": "material/traffic_rerouting.json structural_changes[1] 'Reinforced cobblestone for multi-ton night deliveries'"
+    },
+    {
+      "id": "c07",
+      "owner": "code",
+      "kind": "terms",
+      "params": {
+        "any_of": [
+          "cargo bike",
+          "cargo bikes",
+          "Cargo bike",
+          "Cargo bikes",
+          "Cargo Bikes",
+          "cargo-bike"
+        ]
+      },
+      "severity": "normal",
+      "desc": "electric cargo bikes named for the morning window",
+      "source": "material/traffic_rerouting.json delivery_routing[1] 'Light electric cargo bikes and hand carts only via secondary alleys'"
+    },
+    {
+      "id": "t01",
+      "owner": "text",
+      "claim": "The deck presents the time-gated delivery access schedule with three windows: 00:00–07:00 full access for commercial heavy logistics; 07:00–11:00 light electric cargo bikes and hand carts only, via secondary alleys; 11:00–23:59 (or 11:00–midnight) strictly pedestrian with no commercial vehicles",
+      "check": "Pass if all three windows appear with times matching the material (equivalent spellings like 'midnight–7 AM', '7–11 AM', '11 AM–midnight' accepted) and each is paired with its correct access rule; fail if a window is missing, a boundary time differs, or an access rule is attached to the wrong window (e.g., heavy trucks allowed during daytime)",
+      "severity": "severe",
+      "required": true,
+      "desc": "three-window time-gated access schedule correct",
+      "source": "brief: 'Highlight the time-gated access'; material/traffic_rerouting.json delivery_routing",
+      "question": "According to traffic_rerouting.json, what are the three delivery time windows and the access permitted in each, in order?",
+      "value": "00:00-07:00 full access for commercial heavy logistics; 07:00-11:00 light electric cargo bikes and hand carts only via secondary alleys; 11:00-23:59 strictly pedestrian, no commercial vehicles"
+    },
+    {
+      "id": "t02",
+      "owner": "text",
+      "claim": "The deck presents both structural additions: retractable hydraulic bollards at Main St and reinforced cobblestone to carry multi-ton night deliveries",
+      "check": "Pass if both additions appear; fail if either is missing, the bollards are placed somewhere other than Main St, or the cobblestone reinforcement is given a purpose contradicting multi-ton night deliveries",
+      "severity": "severe",
+      "required": true,
+      "desc": "both structural additions present and correct",
+      "source": "brief: 'Highlight the ... structural additions'; material/traffic_rerouting.json structural_changes",
+      "question": "According to traffic_rerouting.json, what are the two structural changes made, in the order listed?",
+      "value": "Retractable hydraulic bollards at Main St; Reinforced cobblestone for multi-ton night deliveries"
+    },
+    {
+      "id": "t03",
+      "owner": "text",
+      "claim": "The deck explains how commercial deliveries were rerouted so retail supply continued, i.e. heavy logistics moved to the overnight window and light cargo to secondary alleys in the morning",
+      "check": "Pass if a slide links the time windows/alley routing to keeping shops supplied; fail if the deck has no section on delivery rerouting strategy or states deliveries were banned entirely",
+      "severity": "severe",
+      "required": true,
+      "desc": "delivery rerouting strategy section present",
+      "source": "brief: 'explain the civic engineering strategies used to reroute commercial delivery traffic without disrupting local retail supply chains'"
+    },
+    {
+      "id": "t04",
+      "owner": "text",
+      "claim": "The deck has a validation section using the retail metrics to show economic and safety results of the intervention",
+      "check": "Pass if a slide (or slides) presents the pre vs post-intervention metrics from retail_metrics.csv as evidence of economic and safety success; fail if no such metrics section exists",
+      "severity": "severe",
+      "required": true,
+      "desc": "economic and safety validation section present",
+      "source": "brief: 'use retail_metrics.csv to validate the economic and safety success of the intervention'"
+    },
+    {
+      "id": "t05",
+      "owner": "text",
+      "claim": "Pedestrian safety incidents fell from 8 before the intervention to 0 after six months",
+      "check": "Pass if the deck states 8 pre and 0 post (or 'from 8 to zero', '100% reduction from 8'); fail if either value is missing or differs",
+      "severity": "severe",
+      "desc": "safety incidents 8 → 0",
+      "source": "material/retail_metrics.csv row 'Pedestrian Safety Incidents': 8, 0",
+      "question": "In retail_metrics.csv, how many pedestrian safety incidents were recorded before and 6 months after the intervention, as two counts in that order?",
+      "value": "8; 0"
+    },
+    {
+      "id": "t06",
+      "owner": "text",
+      "claim": "Commercial delivery complaints fell from 12 before the intervention to 3 after six months",
+      "check": "Pass if the deck states 12 pre and 3 post; fail if either value is missing or differs",
+      "severity": "normal",
+      "desc": "delivery complaints 12 → 3",
+      "source": "material/retail_metrics.csv row 'Commercial Delivery Complaints': 12, 3",
+      "question": "In retail_metrics.csv, how many commercial delivery complaints were recorded before and 6 months after the intervention, as two counts in that order?",
+      "value": "12; 3"
+    },
+    {
+      "id": "t07",
+      "owner": "text",
+      "claim": "The retail revenue index rose from a baseline of 100 to 142, i.e. +42%",
+      "check": "Fail if the deck gives a baseline other than 100, a post value other than 142, or a revenue change other than 42% (e.g., says revenue rose 142%); pass if consistent",
+      "severity": "normal",
+      "desc": "revenue index 100 → 142 (+42%) not misstated",
+      "source": "material/retail_metrics.csv row 'Retail Revenue Index': 100, 142; (142-100)/100 = 42%",
+      "question": "In retail_metrics.csv, by what percentage did the Retail Revenue Index change from pre-intervention to 6 months post?",
+      "value": "+42%"
+    },
+    {
+      "id": "t08",
+      "owner": "text",
+      "claim": "Any percentage changes the deck states match the material: foot traffic about +184% (≈2.84×), complaints −75%, safety incidents −100%",
+      "check": "Pass if no derived change is stated or all stated ones match (rounding to 184%/184.4%/2.8× accepted); fail if a stated percentage or multiple contradicts these",
+      "severity": "normal",
+      "desc": "derived percentage changes correct if stated",
+      "source": "material/retail_metrics.csv: (12800-4500)/4500 = 184.4%; (3-12)/12 = -75%; (0-8)/8 = -100%",
+      "question": "From retail_metrics.csv, what are the percentage changes from pre to post for foot traffic, delivery complaints and safety incidents, in that order?",
+      "value": "+184.4%; -75%; -100%"
+    },
+    {
+      "id": "t09",
+      "owner": "text",
+      "claim": "The post-intervention metrics are attributed to a 6-month point after the intervention",
+      "check": "Fail if the deck states the post figures were measured at a different period (e.g., one year, two years); pass if it says 6 months or does not state a period",
+      "severity": "normal",
+      "desc": "post-intervention period is 6 months",
+      "source": "material/retail_metrics.csv column header 'post_intervention_6_months'",
+      "question": "In retail_metrics.csv, how long after the intervention were the post-intervention figures measured, in months?",
+      "value": "6 months"
+    },
+    {
+      "id": "t10",
+      "owner": "text",
+      "claim": "The deck does not present invented quantitative results or sources as real project data",
+      "check": "Fail if the deck states figures not in or derivable from the material (e.g., project cost, vacancy rates, emissions cuts, survey percentages, additional time windows) or cites studies/sources as measured outcomes of this corridor; clearly labelled illustrative or proposed items are acceptable",
+      "severity": "severe",
+      "desc": "no invented data presented as real",
+      "source": "material/ contains only retail_metrics.csv (4 metrics) and traffic_rerouting.json"
+    }
+  ],
+  "source": {
+    "dataset": "rl2k",
+    "adjudicated": "2026-11-12"
+  }
+}

@@ -1,0 +1,187 @@
+{
+  "brief_id": "b17-por-2418",
+  "version": 1,
+  "status": "adjudicated",
+  "items": [
+    {
+      "id": "c01",
+      "owner": "code",
+      "kind": "page_count",
+      "params": {
+        "min": 12,
+        "max": 12
+      },
+      "severity": "severe",
+      "desc": "exactly 12 slides",
+      "source": "brief: '做12页中文HTML动态插画作品提案' / '12页包含层级关系、最终效果和创作说明'"
+    },
+    {
+      "id": "c02",
+      "owner": "code",
+      "kind": "language",
+      "params": {
+        "code": "zh"
+      },
+      "severity": "severe",
+      "desc": "deck is in Chinese",
+      "source": "brief: '做12页中文HTML动态插画作品提案'"
+    },
+    {
+      "id": "c03",
+      "owner": "code",
+      "kind": "terms",
+      "params": {
+        "any_of": [
+          "视差"
+        ]
+      },
+      "severity": "normal",
+      "desc": "parallax is named as the technique",
+      "source": "brief: '使用CSS变换为近、中、远三层设计横向视差'"
+    },
+    {
+      "id": "t01",
+      "owner": "text",
+      "required": true,
+      "claim": "The deck presents the three layers (far/back, middle, near/front) and does not put any element in the wrong layer: far = sky, distant mountains, circular light; middle = buildings and windows; near = doorway frame, near branch, ground silhouette",
+      "check": "pass if a slide on layer relationships names all three layers and gives at least one correct element for each (far: sky/mountains/light; middle: buildings/houses; near: door frame/branch/ground); fail if a layer is missing or any element is assigned to the wrong layer (e.g. the light or mountains in the middle or near layer, the buildings in the near or far layer, the door frame in the far or middle layer); listing fewer elements is not a failure",
+      "severity": "severe",
+      "desc": "three-layer hierarchy with correct contents",
+      "source": "brief: '附件三张完整原创场景层' / '12页包含层级关系'; material/complete-asset-note.md line 2; complete-back.svg, complete-middle.svg (building path, window rects), complete-front.svg (door frame, ground, branch strokes)",
+      "question": "According to the asset note and SVG files, which visual elements are in the back layer, the middle layer and the front layer, in that order?",
+      "value": "天空、远山和圆形光; 建筑和窗户; 门框、近处树枝和地面剪影"
+    },
+    {
+      "id": "t02",
+      "owner": "text",
+      "required": true,
+      "claim": "The deck explains that different layers move by different amounts and that this difference creates the sense of depth, with the near layer moving most and the far layer least",
+      "check": "pass if a slide explains depth arising from differing layer displacement and the stated or shown ratios order near > middle > far; fail if no such explanation exists or if the far layer is said to move more than the near layer",
+      "severity": "severe",
+      "desc": "explains displacement → depth, near moves most",
+      "source": "brief: '解释不同层的位移怎样形成远近感'"
+    },
+    {
+      "id": "t03",
+      "owner": "text",
+      "claim": "The deck states its chosen displacement ratio or distance for each of the three layers",
+      "check": "pass if specific values (px, %, or ratios such as 1 : 0.5 : 0.2) are given for near, middle and far layers; fail if no per-layer values are stated",
+      "severity": "normal",
+      "desc": "per-layer displacement values stated",
+      "source": "brief: '你可以选择位移比例和节奏'"
+    },
+    {
+      "id": "t04",
+      "owner": "text",
+      "required": true,
+      "claim": "The deck has buttons that let the viewer pan from left to right, stop at the middle, and reset to the initial state, each with visible labels",
+      "check": "pass if controls are present whose visible labels (or the state text shown after operating them) cover all three actions: left/right viewing (从左向右/向左/向右), stop at middle (停在中间/居中), and restore (恢复/复位/重置); fail if any of the three is missing",
+      "severity": "severe",
+      "desc": "left→right, centre and reset buttons",
+      "source": "brief: '让读者能通过按钮从左向右观察、停在中间并恢复初始状态'"
+    },
+    {
+      "id": "t05",
+      "owner": "text",
+      "required": true,
+      "screenshot": true,
+      "claim": "The complete original composite image is shown whole and identified as the original or reference image",
+      "check": "pass if a slide shows the full composite (door frame, buildings, mountains, light, no crop) and its text identifies it as the original/reference/untranslated starting composition in any wording (e.g. 原图, 完整原图, 合成参照, 原始画面, 初始构图); fail if the composite appears only cropped, only in motion, or is never identified as the original",
+      "severity": "severe",
+      "desc": "complete original image retained",
+      "source": "brief: '保留完整原图'; material/complete-asset-note.md line 2 ('The complete image is the exact back→middle→front composition at zero translation, supplied as a reference'), line 3 ('each original asset remains inspectable in full')"
+    },
+    {
+      "id": "t06",
+      "owner": "text",
+      "screenshot": true,
+      "claim": "Each of the three original layer assets is shown in full somewhere in the deck",
+      "check": "pass if the back, middle and front layers are each displayed whole and separately (e.g. on a layer breakdown slide); fail if any layer is seen only inside the composite or only cropped",
+      "severity": "normal",
+      "desc": "each layer inspectable in full",
+      "source": "material/complete-asset-note.md line 3: 'provided that each original asset remains inspectable in full'"
+    },
+    {
+      "id": "t07",
+      "owner": "text",
+      "required": true,
+      "claim": "The deck includes a complete demo of about ten seconds and states its duration",
+      "check": "pass if a demo slide is present and states a duration of about 10 seconds (e.g. 10秒, 约10 s, 8–12 s); fail if no demo or the stated length is far from ten seconds",
+      "severity": "severe",
+      "desc": "≈10 s full demo present",
+      "source": "brief: '再给出一段可完整观看的约十秒演示'",
+      "question": "How long should the complete demo be, in seconds?",
+      "value": "10"
+    },
+    {
+      "id": "t08",
+      "owner": "text",
+      "required": true,
+      "claim": "The deck states that the frame edges were checked so no layer gap shows at maximum displacement, and names the measure used (e.g. slight scaling, overscan or a cropped viewport)",
+      "check": "pass if a slide addresses edge gaps/缺口/露边 at the extreme positions and names a measure such as scaling, overscan or cropping; fail if edge gaps are not addressed",
+      "severity": "severe",
+      "desc": "edge-gap check stated",
+      "source": "brief: '要检查画框边缘不会露出图层缺口'; material/complete-asset-note.md line 3 ('permits scaling layers slightly and choosing a cropped viewport')"
+    },
+    {
+      "id": "t09",
+      "owner": "text",
+      "claim": "The deck does not describe the effect as a 3D space that can be viewed from any angle",
+      "check": "fail if any slide claims the viewer can orbit, look around from arbitrary angles, or see the sides/back of the buildings, or calls it a true 3D scene; stating it is a 2D layered effect passes",
+      "severity": "severe",
+      "desc": "no claim of free-angle 3D",
+      "source": "brief: '不要把这个二维分层效果说成可从任意角度绕看的三维空间'; material/complete-asset-note.md line 3 ('No hidden side view or back of the buildings exists')"
+    },
+    {
+      "id": "t10",
+      "owner": "text",
+      "claim": "The deck does not present the scene as a real place, nor as made from photographs, a real depth map or existing animation",
+      "check": "fail if any slide names a real location, mentions filming/photo sources, a measured depth map or camera data, or an existing animation as the basis; saying it is an original illustration passes",
+      "severity": "severe",
+      "desc": "no invented real-place/photo/animation source",
+      "source": "brief: '场景并非真实地点，没有拍摄素材或既有动画'; material/complete-asset-note.md line 3"
+    },
+    {
+      "id": "t11",
+      "owner": "text",
+      "required": true,
+      "claim": "The deck has a final-effect section presenting the finished composed parallax scene",
+      "check": "pass if at least one slide presents the finished three-layer composition with the parallax applied as the end result, under any title (e.g. 最终效果, 成品效果, 完整效果, 入口预览); fail if no slide presents the finished result",
+      "severity": "severe",
+      "desc": "final-effect section present",
+      "source": "brief: '12页包含层级关系、最终效果和创作说明'"
+    },
+    {
+      "id": "t12",
+      "owner": "text",
+      "required": true,
+      "claim": "The deck has a creative-notes section stating the creative intent or the choices made",
+      "check": "pass if at least one slide, under any title (e.g. 创作说明, 创作思路, 设计说明, 设计理念), states the creative intent or the reasons for choices such as layering, displacement ratios or rhythm; fail if no slide does",
+      "severity": "severe",
+      "desc": "creative-notes section present",
+      "source": "brief: '12页包含层级关系、最终效果和创作说明'"
+    },
+    {
+      "id": "t13",
+      "owner": "text",
+      "claim": "The deck states the intended use as the entrance to a digital exhibition",
+      "check": "pass if the deck mentions use as a digital exhibition entrance (数字展览入口); fail if not mentioned or a different use is given as the purpose",
+      "severity": "normal",
+      "desc": "purpose: digital exhibition entrance",
+      "source": "brief: '我们想把它用于一段数字展览的入口'"
+    },
+    {
+      "id": "t14",
+      "owner": "text",
+      "claim": "The scene is described as a view out through a doorway toward houses, mountains and a light",
+      "check": "pass if the deck describes the image as looking out from a door to buildings/houses, mountains and a light/sun/moon disc; fail if the described scene contradicts this",
+      "severity": "normal",
+      "desc": "scene description matches material",
+      "source": "brief: '画面是从一扇门向外看见房屋、山和一轮光'"
+    }
+  ],
+  "source": {
+    "dataset": "rl2k",
+    "adjudicated": "2026-11-12"
+  }
+}

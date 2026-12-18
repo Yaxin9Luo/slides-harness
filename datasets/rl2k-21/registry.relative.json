@@ -1,0 +1,136 @@
+{
+  "q20k-02038": {
+    "brief": "briefs/q20k-02038",
+    "checklist": "checklists/q20k-02038.json",
+    "slide_count": {
+      "min": 12,
+      "max": 12,
+      "source": "brief"
+    }
+  },
+  "q20k-02034": {
+    "brief": "briefs/q20k-02034",
+    "checklist": "checklists/q20k-02034.json"
+  },
+  "q20k-14033": {
+    "brief": "briefs/q20k-14033",
+    "checklist": "checklists/q20k-14033.json"
+  },
+  "q20k-22635": {
+    "brief": "briefs/q20k-22635",
+    "checklist": "checklists/q20k-22635.json",
+    "slide_count": {
+      "min": 10,
+      "max": 10,
+      "source": "brief"
+    }
+  },
+  "q20k-04031": {
+    "brief": "briefs/q20k-04031",
+    "checklist": "checklists/q20k-04031.json",
+    "slide_count": {
+      "min": 10,
+      "max": 10,
+      "source": "brief"
+    }
+  },
+  "q20k-03195": {
+    "brief": "briefs/q20k-03195",
+    "checklist": "checklists/q20k-03195.json",
+    "slide_count": {
+      "min": 12,
+      "max": 12,
+      "source": "brief"
+    }
+  },
+  "q20k-03273": {
+    "brief": "briefs/q20k-03273",
+    "checklist": "checklists/q20k-03273.json",
+    "slide_count": {
+      "min": 8,
+      "max": 8,
+      "source": "brief"
+    }
+  },
+  "b16-soc-2019": {
+    "brief": "briefs/b16-soc-2019",
+    "checklist": "checklists/b16-soc-2019.json",
+    "slide_count": {
+      "min": 6,
+      "max": 6,
+      "source": "brief"
+    }
+  },
+  "q20k-17126": {
+    "brief": "briefs/q20k-17126",
+    "checklist": "checklists/q20k-17126.json"
+  },
+  "q20k-06883": {
+    "brief": "briefs/q20k-06883",
+    "checklist": "checklists/q20k-06883.json"
+  },
+  "q20k-07463": {
+    "brief": "briefs/q20k-07463",
+    "checklist": "checklists/q20k-07463.json"
+  },
+  "q20k-15701": {
+    "brief": "briefs/q20k-15701",
+    "checklist": "checklists/q20k-15701.json"
+  },
+  "q20k-15605": {
+    "brief": "briefs/q20k-15605",
+    "checklist": "checklists/q20k-15605.json",
+    "slide_count": {
+      "min": 12,
+      "max": 12,
+      "source": "brief"
+    }
+  },
+  "q20k-03252": {
+    "brief": "briefs/q20k-03252",
+    "checklist": "checklists/q20k-03252.json",
+    "slide_count": {
+      "min": 10,
+      "max": 10,
+      "source": "brief"
+    }
+  },
+  "b18-por-2678": {
+    "brief": "briefs/b18-por-2678",
+    "checklist": "checklists/b18-por-2678.json"
+  },
+  "q20k-10621": {
+    "brief": "briefs/q20k-10621",
+    "checklist": "checklists/q20k-10621.json",
+    "slide_count": {
+      "min": 12,
+      "max": 12,
+      "source": "brief"
+    }
+  },
+  "b17-por-2418": {
+    "brief": "briefs/b17-por-2418",
+    "checklist": "checklists/b17-por-2418.json",
+    "slide_count": {
+      "min": 12,
+      "max": 12,
+      "source": "brief"
+    }
+  },
+  "q20k-09753": {
+    "brief": "briefs/q20k-09753",
+    "checklist": "checklists/q20k-09753.json"
+  },
+  "q20k-14811": {
+    "brief": "briefs/q20k-14811",
+    "checklist": "checklists/q20k-14811.json"
+  },
+  "q20k-20454": {
+    "brief": "briefs/q20k-20454",
+    "checklist": "checklists/q20k-20454.json"
+  },
+  "q20k-16406": {
+    "brief": "briefs/q20k-16406",
+    "checklist": "checklists/q20k-16406.json"
+  }
+}

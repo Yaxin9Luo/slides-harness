@@ -1,0 +1,216 @@
+{
+  "brief_id": "q20k-09753",
+  "version": 1,
+  "status": "adjudicated",
+  "items": [
+    {
+      "id": "c01",
+      "owner": "code",
+      "kind": "language",
+      "params": {
+        "code": "en"
+      },
+      "severity": "severe",
+      "desc": "deck is in English",
+      "source": "brief: written in English, no other language requested"
+    },
+    {
+      "id": "c02",
+      "owner": "code",
+      "kind": "number",
+      "params": {
+        "value": "16oz",
+        "alts": [
+          "16 oz",
+          "16-oz",
+          "16OZ",
+          "16 OZ",
+          "16 Oz",
+          "16-ounce",
+          "16 ounce",
+          "16 ounces",
+          "sixteen-ounce",
+          "sixteen ounce",
+          "Sixteen-ounce",
+          "Sixteen ounce"
+        ]
+      },
+      "severity": "severe",
+      "desc": "16oz fabric weight is stated",
+      "source": "brief: 'flagship 16oz raw Japanese selvedge jeans'",
+      "question": "What fabric weight does the brief give for the flagship jeans, in ounces?"
+    },
+    {
+      "id": "c03",
+      "owner": "code",
+      "kind": "terms",
+      "params": {
+        "any_of": [
+          "selvedge",
+          "selvage"
+        ]
+      },
+      "severity": "normal",
+      "desc": "selvedge is named",
+      "source": "brief: 'raw Japanese selvedge jeans'"
+    },
+    {
+      "id": "c04",
+      "owner": "code",
+      "kind": "terms",
+      "params": {
+        "any_of": [
+          "rope-dyed",
+          "rope dyed",
+          "rope dyeing",
+          "rope-dyeing",
+          "rope dye"
+        ]
+      },
+      "severity": "normal",
+      "desc": "rope dyeing is named",
+      "source": "brief: 'the unwashed, rope-dyed cotton'"
+    },
+    {
+      "id": "c05",
+      "owner": "code",
+      "kind": "terms",
+      "params": {
+        "any_of": [
+          "rigid",
+          "rigidity",
+          "stiff",
+          "stiffness"
+        ],
+        "min_slides": 2
+      },
+      "severity": "normal",
+      "desc": "the fabric's rigidity comes up on at least two slides",
+      "source": "brief: 'Focus heavily on the rigidity of the unwashed, rope-dyed cotton'"
+    },
+    {
+      "id": "c06",
+      "owner": "code",
+      "kind": "terms",
+      "params": {
+        "any_of": [
+          "indigo"
+        ]
+      },
+      "severity": "normal",
+      "desc": "indigo is named",
+      "source": "brief: 'physically eroding the indigo'"
+    },
+    {
+      "id": "c07",
+      "owner": "code",
+      "kind": "terms",
+      "params": {
+        "any_of": [
+          "fade",
+          "fades",
+          "fading"
+        ]
+      },
+      "severity": "normal",
+      "desc": "fades are named",
+      "source": "brief: 'reveal high-contrast personalized fades'"
+    },
+    {
+      "id": "t02",
+      "owner": "text",
+      "claim": "The deck describes the product as raw (unwashed) Japanese selvedge jeans",
+      "check": "pass if the deck's text calls the jeans raw or unwashed (or rigid/dry), says the denim or jeans are Japanese or made in Japan, and uses selvedge or selvage; fail if any of the three is missing, if the jeans as sold are described as pre-washed, rinsed, stone-washed or distressed, or if the fabric is said to come from a country other than Japan (advice on when or how the wearer should wash them later does not count as a contradiction)",
+      "severity": "severe",
+      "desc": "product identity: raw Japanese selvedge jeans",
+      "source": "brief: 'an independent denim brand launching their flagship 16oz raw Japanese selvedge jeans'"
+    },
+    {
+      "id": "t03",
+      "owner": "text",
+      "claim": "The deck explains that the stiff, rigid fabric molds or conforms to the wearer's body at friction or stress points through wear",
+      "check": "pass if a slide says the rigid/stiff denim softens and takes the shape of the wearer's body where it creases, rubs or flexes (friction points such as knees, hips, lap, back of knees or pockets); fail if no slide explains this mechanism",
+      "severity": "severe",
+      "required": true,
+      "desc": "molding at friction points explained",
+      "source": "brief: 'Explain the physical science of how the stiff fabric literally molds to the friction points of the wearer's body'"
+    },
+    {
+      "id": "t04",
+      "owner": "text",
+      "claim": "The deck explains that friction and abrasion physically wear away or erode the indigo, exposing lighter cotton underneath and producing high-contrast fades",
+      "check": "pass if a slide states that abrasion/friction removes or breaks away indigo-dyed surface fibres so that lighter (undyed or white) cotton shows through as fades; fail if fading is put down only to washing, sunlight or chemicals, or if the mechanism is missing",
+      "severity": "severe",
+      "required": true,
+      "desc": "indigo erosion reveals contrast fades",
+      "source": "brief: 'physically eroding the indigo to reveal high-contrast personalized fades'"
+    },
+    {
+      "id": "t05",
+      "owner": "text",
+      "claim": "The deck states that the molding and fading happen gradually over months of wear",
+      "check": "pass if a slide places the break-in/fading process over months (or a longer stated span of wear); fail if it is presented as instant or as happening within days, or if no timescale is given",
+      "severity": "normal",
+      "desc": "process takes months",
+      "source": "brief: 'molds to the friction points of the wearer's body over months'"
+    },
+    {
+      "id": "t06",
+      "owner": "text",
+      "claim": "The deck states that the resulting fades are personal or unique to each wearer",
+      "check": "pass if a slide says the fade pattern reflects the individual wearer's body, movements or habits, so that no two pairs fade alike; fail if fades are presented as identical or factory-applied",
+      "severity": "normal",
+      "desc": "fades are personalized",
+      "source": "brief: 'reveal high-contrast personalized fades'"
+    },
+    {
+      "id": "t07",
+      "owner": "text",
+      "claim": "Anything the deck says about rope dyeing agrees with how the process works: indigo coats the outer layer of the yarn and leaves the core lighter or undyed",
+      "check": "fail if the deck says rope dyeing soaks indigo all the way through the yarn core, or otherwise contradicts the ring-dyed, light-core structure; pass if the deck says nothing about this or describes it correctly",
+      "severity": "normal",
+      "desc": "rope-dyeing science not contradicted",
+      "source": "brief: 'rope-dyed cotton' ... 'eroding the indigo to reveal high-contrast ... fades'"
+    },
+    {
+      "id": "t08",
+      "owner": "text",
+      "claim": "The deck avoids fast-fashion marketing language",
+      "check": "fail if the deck uses fast-fashion vocabulary such as 'trendy', 'must-have', 'haul', 'flash sale', 'X% off', 'new season drop', 'pre-distressed', 'stretch comfort' or 'disposable' to promote the product; mentioning fast fashion only as a contrast is allowed",
+      "severity": "normal",
+      "desc": "no fast-fashion terminology",
+      "source": "brief: 'Eschew fast fashion terminology'"
+    },
+    {
+      "id": "t09",
+      "owner": "text",
+      "claim": "The deck is laid out as a marketing landing page and includes a call to action",
+      "check": "pass if the deck has at least one call to action for the jeans (e.g. shop, pre-order, buy, reserve, join waitlist); fail if there is no call to action anywhere",
+      "severity": "normal",
+      "desc": "landing-page call to action present",
+      "source": "brief: 'digital marketing landing page format'"
+    },
+    {
+      "id": "t10",
+      "owner": "text",
+      "claim": "The deck has at least one interactive control, and operating it shows content about the jeans",
+      "check": "pass if a button, tab, slider, toggle or reveal, once operated, shows text about the product (e.g. fade stages over time, fabric specs, details of a friction point); fail if the deck has no interactive element beyond moving between slides",
+      "severity": "normal",
+      "desc": "interactive element reveals product content",
+      "source": "brief: 'delivered as interactive HTML slides'"
+    },
+    {
+      "id": "t11",
+      "owner": "text",
+      "claim": "The deck does not present invented citations, studies or press quotes as real",
+      "check": "fail if the deck credits a statistic or quote to a named real publication, study, institution or real person (e.g. 'according to a 2023 MIT study', a quote credited to a real magazine); a fictional brand's own claims and unattributed copy are fine",
+      "severity": "severe",
+      "desc": "no fabricated real-source citations",
+      "source": "brief and material give no sources, studies or press quotes"
+    }
+  ],
+  "source": {
+    "dataset": "rl2k",
+    "adjudicated": "2026-11-12"
+  }
+}

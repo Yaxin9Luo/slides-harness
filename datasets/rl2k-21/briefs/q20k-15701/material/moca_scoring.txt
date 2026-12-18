@@ -1,0 +1,6 @@
+MoCA Scoring Rubric Extract:
+Delayed Recall (5 points):
+The patient must recall the 5 words (e.g., face, velvet, church, daisy, red) without cues. 1 point for each word recalled spontaneously. No points for words recalled with category or multiple-choice cues.
+
+Verbal Fluency (1 point):
+The patient must generate at least 11 words starting with the letter 'F' in 60 seconds. Proper nouns, numbers, and different forms of the same word do not count. Score 1 if the target of 11+ is reached; score 0 if 10 or fewer.

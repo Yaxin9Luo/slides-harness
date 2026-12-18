@@ -1,0 +1,152 @@
+{
+  "brief_id": "q20k-16406",
+  "version": 1,
+  "status": "adjudicated",
+  "items": [
+    {
+      "id": "c01",
+      "owner": "code",
+      "kind": "language",
+      "params": {
+        "code": "zh"
+      },
+      "severity": "severe",
+      "desc": "deck text is mostly Chinese",
+      "source": "brief is written in Chinese: '设计一份解释散光 (Astigmatism) 引起的光学畸变的交互式数字健康指南 HTML 幻灯片'"
+    },
+    {
+      "id": "c02",
+      "owner": "code",
+      "kind": "terms",
+      "params": {
+        "any_of": [
+          "散光",
+          "Astigmatism",
+          "astigmatism"
+        ]
+      },
+      "severity": "normal",
+      "desc": "deck names astigmatism",
+      "source": "brief: '解释散光 (Astigmatism) 引起的光学畸变'"
+    },
+    {
+      "id": "c03",
+      "owner": "code",
+      "kind": "terms",
+      "params": {
+        "any_of": [
+          "角膜"
+        ]
+      },
+      "severity": "normal",
+      "desc": "deck mentions the cornea",
+      "source": "brief: '严重的角膜折射错误所带来的视觉恶化'"
+    },
+    {
+      "id": "c04",
+      "owner": "code",
+      "kind": "terms",
+      "params": {
+        "any_of": [
+          "前照灯",
+          "车灯",
+          "大灯",
+          "头灯",
+          "点光源"
+        ]
+      },
+      "severity": "normal",
+      "desc": "deck mentions headlights or point lights",
+      "source": "brief: '模糊和拉长点光源（就像夜间迎面驶来的汽车前照灯）'"
+    },
+    {
+      "id": "c05",
+      "owner": "code",
+      "kind": "terms",
+      "params": {
+        "any_of": [
+          "水平",
+          "垂直",
+          "横向",
+          "纵向"
+        ]
+      },
+      "severity": "normal",
+      "desc": "deck names the horizontal or vertical streak direction",
+      "source": "brief: '将其扭曲成可怕的水平或垂直条纹光芒'"
+    },
+    {
+      "id": "t01",
+      "owner": "text",
+      "claim": "The deck has a slide with a rendered simulation of point lights at night, like oncoming car headlights",
+      "check": "pass if a slide's text or title introduces a live or rendered simulation of point lights or night-time headlights (for example a caption or heading about the simulated headlight view); screenshot may confirm the rendered lights; fail if no slide presents such a simulation",
+      "severity": "severe",
+      "required": true,
+      "screenshot": true,
+      "desc": "headlight / point-light simulation slide present",
+      "source": "brief: '利用一页内联的 WebGL 着色器（Shader）代码来模拟模糊和拉长点光源（就像夜间迎面驶来的汽车前照灯）'"
+    },
+    {
+      "id": "t02",
+      "owner": "text",
+      "claim": "The simulation shows point lights blurred and stretched into streaks, not just uniformly blurred",
+      "check": "pass if the deck text describes the lights being stretched or smeared into streaks or rays (拉长、条纹、光芒、拖尾 or similar) along one direction, or the screenshot shows directional streaks; fail if the deck describes or shows only uniform/circular blur",
+      "severity": "normal",
+      "screenshot": true,
+      "desc": "directional streaking of lights",
+      "source": "brief: '模糊和拉长点光源……将其扭曲成可怕的水平或垂直条纹光芒'"
+    },
+    {
+      "id": "t03",
+      "owner": "text",
+      "claim": "The simulation slide has an interactive control, and operating it changes the astigmatism effect",
+      "check": "pass if the simulation slide has a control (slider, button, toggle, drag) that lets the viewer change severity or axis/direction, or switch between normal and astigmatic vision, and after operating it the rendered lights or any shown label/value change accordingly; fail if there is no such control or operating it changes nothing",
+      "severity": "severe",
+      "required": true,
+      "screenshot": true,
+      "desc": "interactive control changes the simulation",
+      "source": "brief: '交互式数字健康指南……通过这种程序化渲染的视觉交互'"
+    },
+    {
+      "id": "t04",
+      "owner": "text",
+      "claim": "The deck explains the optical cause of astigmatism: an unevenly curved cornea (or lens) bends light differently in different directions, so a point is not focused to a single sharp point",
+      "check": "pass if some slide explains that the cornea (or lens) is curved unevenly / non-spherically (e.g. rugby-ball shaped) so that refraction differs by direction, OR that light from a point cannot focus to a single point on the retina because of this irregular refraction; fail if no slide explains the cause of the distortion",
+      "severity": "severe",
+      "required": true,
+      "desc": "mechanism of astigmatic distortion explained",
+      "source": "brief: '解释散光 (Astigmatism) 引起的光学畸变' and '严重的角膜折射错误'"
+    },
+    {
+      "id": "t05",
+      "owner": "text",
+      "claim": "The deck does not misstate the cause of astigmatism",
+      "check": "fail if the deck says astigmatism is caused by the eyeball being too long or short (myopia/hyperopia), by retina damage, or otherwise attributes it to something other than irregular corneal/lens curvature (refraction error); pass otherwise",
+      "severity": "normal",
+      "desc": "no wrong cause of astigmatism",
+      "source": "brief: '严重的角膜折射错误所带来的视觉恶化'"
+    },
+    {
+      "id": "t06",
+      "owner": "text",
+      "claim": "The deck tells people with normal vision that the simulation lets them experience what astigmatic vision looks like",
+      "check": "pass if the deck text addresses viewers with normal vision, or states that the simulation shows how lights look to a person with (severe) astigmatism; fail if the purpose of the simulation is never stated",
+      "severity": "normal",
+      "desc": "empathy purpose for normal-vision viewers stated",
+      "source": "brief: '帮助视力正常的人在物理上切身体会严重的角膜折射错误所带来的视觉恶化'"
+    },
+    {
+      "id": "t07",
+      "owner": "text",
+      "claim": "The deck does not present invented statistics or citations as real",
+      "check": "fail if the deck attributes statistics, study results or quotes to a named study, journal, author or organisation (e.g. '据某年某期刊研究…'), or states precise survey/prevalence numbers as sourced fact; pass if no such figures or citations appear, if they are clearly marked as illustrative/approximate, or if the deck only makes general statements such as '散光很常见'",
+      "severity": "severe",
+      "desc": "no invented data presented as real",
+      "source": "no material/ provided; any statistics or citations would be the deck's own"
+    }
+  ],
+  "source": {
+    "dataset": "rl2k",
+    "adjudicated": "2026-11-12"
+  }
+}

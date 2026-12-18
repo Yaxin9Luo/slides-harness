@@ -1,0 +1,171 @@
+{
+  "brief_id": "q20k-22635",
+  "version": 1,
+  "status": "adjudicated",
+  "items": [
+    {
+      "id": "c01",
+      "owner": "code",
+      "kind": "page_count",
+      "params": {
+        "min": 10,
+        "max": 10
+      },
+      "severity": "severe",
+      "desc": "exactly ten slides",
+      "source": "brief: '帮我做一份 10 页的 HTML 幻灯片'"
+    },
+    {
+      "id": "c02",
+      "owner": "code",
+      "kind": "language",
+      "params": {
+        "code": "zh"
+      },
+      "severity": "severe",
+      "desc": "deck is in Chinese",
+      "source": "brief is written in Chinese and is about Chinese traditional culture"
+    },
+    {
+      "id": "c03",
+      "owner": "code",
+      "kind": "terms",
+      "params": {
+        "any_of": [
+          "窗棂",
+          "窗格",
+          "花窗",
+          "窗櫺"
+        ]
+      },
+      "severity": "normal",
+      "desc": "deck names the subject, traditional window lattices",
+      "source": "brief: '展示中国传统窗棂中蕴含的几何图案美学'"
+    },
+    {
+      "id": "c04",
+      "owner": "code",
+      "kind": "terms",
+      "params": {
+        "any_of": [
+          "冰裂",
+          "冰裂紋",
+          "步步锦",
+          "步步錦"
+        ]
+      },
+      "severity": "normal",
+      "desc": "deck names at least one of the brief's example patterns (ice-crack or bubujin)",
+      "source": "brief: '绘制出经典的木质榫卯连锁几何形状（如冰裂纹、步步锦等）'"
+    },
+    {
+      "id": "c06",
+      "owner": "code",
+      "kind": "terms",
+      "params": {
+        "any_of": [
+          "榫卯",
+          "榫"
+        ]
+      },
+      "severity": "normal",
+      "desc": "deck mentions mortise-and-tenon joinery",
+      "source": "brief: '经典的木质榫卯连锁几何形状'"
+    },
+    {
+      "id": "c07",
+      "owner": "code",
+      "kind": "terms",
+      "params": {
+        "any_of": [
+          "几何",
+          "幾何"
+        ]
+      },
+      "severity": "normal",
+      "desc": "deck addresses geometric aesthetics",
+      "source": "brief: '几何图案美学'"
+    },
+    {
+      "id": "t01",
+      "owner": "text",
+      "claim": "At least one slide shows a geometric window-lattice pattern drawn as vector graphics (lines/polygons forming a lattice), not only described in words or shown as a photo",
+      "check": "look at the slide images; pass if at least one slide contains a drawn lattice/grid pattern made of lines or shapes; fail if every pattern is only named in text or no lattice drawing appears",
+      "severity": "severe",
+      "required": true,
+      "screenshot": true,
+      "desc": "SVG-drawn lattice patterns present",
+      "source": "brief: '请在幻灯片中直接使用原生的 SVG 代码，绘制出经典的木质榫卯连锁几何形状'"
+    },
+    {
+      "id": "t02",
+      "owner": "text",
+      "claim": "The deck draws at least two distinct lattice patterns (e.g. an ice-crack pattern and a bubujin pattern)",
+      "check": "look at the slide images; pass if at least two visibly different lattice pattern drawings appear (different geometry, e.g. irregular cracked polygons vs. rectilinear stepped grid); fail if only one pattern design is drawn",
+      "severity": "normal",
+      "screenshot": true,
+      "desc": "multiple classic patterns drawn",
+      "source": "brief: '绘制出经典的木质榫卯连锁几何形状（如冰裂纹、步步锦等）'"
+    },
+    {
+      "id": "t03",
+      "owner": "text",
+      "claim": "Where the ice-crack pattern (冰裂纹) is drawn or described, it is shown as irregular, cracked-ice polygons made of straight broken lines, not as a regular square grid or curves",
+      "check": "find the slide labelled 冰裂纹; fail if its drawing or description presents it as a regular repeating square/rectangular grid or as circles/curved lines; pass if absent from the deck is handled by c04, so pass here when no such slide exists",
+      "severity": "normal",
+      "screenshot": true,
+      "desc": "ice-crack pattern depicted correctly",
+      "source": "brief: '冰裂纹' (general knowledge: irregular cracked-ice lattice)"
+    },
+    {
+      "id": "t04",
+      "owner": "text",
+      "claim": "Where the bubujin pattern (步步锦) is drawn or described, it is shown as a rectilinear pattern of horizontal and vertical strips of varying lengths, not as irregular cracked polygons or curves",
+      "check": "find the slide labelled 步步锦; fail if its drawing or description presents it as irregular diagonal cracks or curved shapes; pass when no such slide exists (absence is handled by c05)",
+      "severity": "normal",
+      "screenshot": true,
+      "desc": "bubujin pattern depicted correctly",
+      "source": "brief: '步步锦' (general knowledge: rectilinear stepped lattice)"
+    },
+    {
+      "id": "t05",
+      "owner": "text",
+      "claim": "The deck explains at least one geometric aesthetic principle of the lattices (such as symmetry, repetition, modularity, proportion, or straight-line interlocking)",
+      "check": "pass if any slide states a geometric or aesthetic principle behind the patterns; fail if the deck only names patterns without any statement of their geometric/aesthetic qualities",
+      "severity": "normal",
+      "desc": "geometric aesthetics discussed",
+      "source": "brief: '展示中国传统窗棂中蕴含的几何图案美学'"
+    },
+    {
+      "id": "t06",
+      "owner": "text",
+      "claim": "The deck links the patterns to wooden mortise-and-tenon interlocking construction (strips joined without nails/glue forming the pattern)",
+      "check": "pass if any slide states that the lattice is formed by wooden strips joined/interlocked via mortise-and-tenon or similar joinery; fail if joinery is never connected to the patterns",
+      "severity": "normal",
+      "desc": "joinery-pattern connection stated",
+      "source": "brief: '经典的木质榫卯连锁几何形状'"
+    },
+    {
+      "id": "t07",
+      "owner": "text",
+      "claim": "The deck does not present invented statistics, figures or citations as real facts",
+      "check": "fail if any slide states specific quantitative data (counts of surviving windows, percentages, survey results, exact measurements presented as records) or attributes a quote or data to a named scholar, museum, report or book that is not a well-known real work; pass for general cultural statements, broad periods (e.g. 明清, 宋代) and well-known real works such as 《园冶》",
+      "severity": "normal",
+      "desc": "no invented data or citations",
+      "source": "brief provides no material; any specific data or citation would be invented"
+    },
+    {
+      "id": "t08",
+      "owner": "text",
+      "claim": "The deck presents the topic as traditional Chinese cultural art, stating its cultural context or meaning (e.g. symbolism such as 步步高升 or use in classical gardens/architecture)",
+      "check": "pass if any slide gives cultural context or symbolic meaning of the lattice patterns; fail if the deck treats them purely as abstract geometry with no cultural context",
+      "severity": "normal",
+      "desc": "cultural context included",
+      "source": "brief: '用这种矢量美学来展示传统文化艺术'"
+    }
+  ],
+  "source": {
+    "dataset": "rl2k",
+    "adjudicated": "2026-11-12"
+  }
+}

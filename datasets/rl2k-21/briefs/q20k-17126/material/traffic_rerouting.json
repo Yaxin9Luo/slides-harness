@@ -1,0 +1,10 @@
+{
+  "zone": "Historic Downtown Corridor",
+  "intervention": "Pedestrianization",
+  "delivery_routing": [
+    {"time_window": "00:00-07:00", "access": "Full access for commercial heavy logistics"},
+    {"time_window": "07:00-11:00", "access": "Light electric cargo bikes and hand carts only via secondary alleys"},
+    {"time_window": "11:00-23:59", "access": "Strictly pedestrian, no commercial vehicles permitted"}
+  ],
+  "structural_changes": ["Retractable hydraulic bollards at Main St", "Reinforced cobblestone for multi-ton night deliveries"]
+}

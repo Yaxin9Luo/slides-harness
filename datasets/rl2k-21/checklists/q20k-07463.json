@@ -1,0 +1,194 @@
+{
+  "brief_id": "q20k-07463",
+  "version": 1,
+  "status": "adjudicated",
+  "items": [
+    {
+      "id": "c01",
+      "owner": "code",
+      "kind": "language",
+      "params": {
+        "code": "zh"
+      },
+      "severity": "severe",
+      "desc": "deck is written in Chinese",
+      "source": "brief is written in Chinese: '请为我整理一份先锋艺术策展人的数字日记档案…'"
+    },
+    {
+      "id": "c02",
+      "owner": "code",
+      "kind": "terms",
+      "params": {
+        "any_of": [
+          "冷却塔"
+        ]
+      },
+      "severity": "normal",
+      "desc": "names the cooling tower as the venue",
+      "source": "brief: '将一座废弃的炼钢厂巨大冷却塔内部，改造为…'"
+    },
+    {
+      "id": "c03",
+      "owner": "code",
+      "kind": "terms",
+      "params": {
+        "any_of": [
+          "炼钢厂",
+          "钢厂",
+          "钢铁厂"
+        ]
+      },
+      "severity": "normal",
+      "desc": "names the abandoned steel plant",
+      "source": "brief: '一座废弃的炼钢厂'"
+    },
+    {
+      "id": "c04",
+      "owner": "code",
+      "kind": "terms",
+      "params": {
+        "any_of": [
+          "铁轨",
+          "轨道"
+        ]
+      },
+      "severity": "normal",
+      "desc": "mentions the leftover industrial rails",
+      "source": "brief: '利用残存的工业铁轨'"
+    },
+    {
+      "id": "c05",
+      "owner": "code",
+      "kind": "terms",
+      "params": {
+        "any_of": [
+          "混响"
+        ]
+      },
+      "severity": "normal",
+      "desc": "mentions reverberation",
+      "source": "brief: '形成的天然混响室结构'"
+    },
+    {
+      "id": "c06",
+      "owner": "code",
+      "kind": "terms",
+      "params": {
+        "any_of": [
+          "超低频",
+          "次低频",
+          "超低音",
+          "低音炮",
+          "subwoofer",
+          "Subwoofer"
+        ]
+      },
+      "severity": "normal",
+      "desc": "mentions the sub-bass speakers",
+      "source": "brief: '通过悬挂阵列式超低频音箱'"
+    },
+    {
+      "id": "c07",
+      "owner": "code",
+      "kind": "terms",
+      "params": {
+        "any_of": [
+          "声景",
+          "Soundscape",
+          "soundscape"
+        ]
+      },
+      "severity": "normal",
+      "desc": "names the soundscape exhibition",
+      "source": "brief: '沉浸式“环境声景（Soundscape）艺术展”'"
+    },
+    {
+      "id": "c08",
+      "owner": "code",
+      "kind": "terms",
+      "params": {
+        "any_of": [
+          "日记",
+          "手记",
+          "札记",
+          "日志"
+        ]
+      },
+      "severity": "normal",
+      "desc": "presents itself as a diary archive",
+      "source": "brief: '先锋艺术策展人的数字日记档案'"
+    },
+    {
+      "id": "t01",
+      "owner": "text",
+      "claim": "The deck is framed as the curator's digital diary archive and looks back on the project in the curator's voice (first person or dated diary entries)",
+      "check": "pass if the slides read as diary/journal entries or a retrospective by the curator (e.g. '我', dated entries, 日记 headings); fail if it is only an impersonal third-person product or venue description with no diary or curator framing",
+      "severity": "normal",
+      "desc": "curator diary-archive framing",
+      "source": "brief: '请为我整理一份先锋艺术策展人的数字日记档案…需要回顾我如何…'"
+    },
+    {
+      "id": "t02",
+      "owner": "text",
+      "claim": "The deck describes turning the interior of an abandoned steel plant's huge cooling tower into an immersive soundscape art exhibition",
+      "check": "pass if the deck states that the exhibition is set inside a disused/abandoned steel plant cooling tower and is an immersive sound/soundscape exhibition; fail if the venue is a different kind of building or the transformation is never described",
+      "severity": "severe",
+      "required": true,
+      "desc": "cooling-tower-to-soundscape-exhibition transformation",
+      "source": "brief: '回顾我如何将一座废弃的炼钢厂巨大冷却塔内部，改造为一个震撼的沉浸式“环境声景（Soundscape）艺术展”'"
+    },
+    {
+      "id": "t03",
+      "owner": "text",
+      "claim": "The deck explains in words how the tall concrete inner walls of the tower act as a natural reverberation chamber, describing how sound reflects off them",
+      "check": "pass if some slide text describes sound reflecting off the high concrete walls / tower interior and building up reverberation (natural reverb chamber); fail if the concrete walls' acoustic role is absent or shown only in a diagram with no explanatory text",
+      "severity": "severe",
+      "required": true,
+      "desc": "concrete walls as natural reverberation chamber",
+      "source": "brief: '高耸的水泥内壁形成的天然混响室结构'; '所有声学反射逻辑…请直接在文字中娓娓道来'"
+    },
+    {
+      "id": "t04",
+      "owner": "text",
+      "claim": "The deck explains in words the acoustic role of the leftover industrial rails in the space design (e.g. carrying or radiating vibration, forming part of the resonating structure)",
+      "check": "pass if slide text gives the rails a specific acoustic or spatial function in the installation; fail if the rails are only mentioned as scenery or not mentioned at all",
+      "severity": "severe",
+      "required": true,
+      "desc": "acoustic role of the rails",
+      "source": "brief: '如何利用残存的工业铁轨…形成的天然混响室结构'"
+    },
+    {
+      "id": "t05",
+      "owner": "text",
+      "claim": "The deck describes sub-bass speakers suspended (hung) in an array inside the space",
+      "check": "pass if slide text states that the low-frequency/sub-bass speakers are hung/suspended and arranged as an array; fail if the speakers are only floor-standing, not an array, or not described",
+      "severity": "severe",
+      "required": true,
+      "desc": "suspended array of sub-bass speakers",
+      "source": "brief: '通过悬挂阵列式超低频音箱'"
+    },
+    {
+      "id": "t06",
+      "owner": "text",
+      "claim": "The deck explains how visitors physically feel a metallic rumbling resonance coming up through their feet",
+      "check": "pass if slide text describes visitors feeling the metal rumble/resonance through the floor or soles of their feet and links it to the sub-bass / rails / structure; fail if this bodily foot-level resonance experience is absent",
+      "severity": "severe",
+      "required": true,
+      "desc": "metal rumble resonance felt through the feet",
+      "source": "brief: '让观展者真切感受到从脚底传来的金属轰鸣声学共振'"
+    },
+    {
+      "id": "t07",
+      "owner": "text",
+      "claim": "The acoustic reflection logic and the spatial layout are explained in running text on the slides, not left to diagrams, images or bare labels alone",
+      "check": "pass if the reflection logic and spatial design are stated in sentences of slide text; fail if they appear only as diagrams, icons or keyword labels with no sentence-level explanation",
+      "severity": "normal",
+      "desc": "acoustics explained in prose",
+      "source": "brief: '所有声学反射逻辑和空间设计请直接在文字中娓娓道来'"
+    }
+  ],
+  "source": {
+    "dataset": "rl2k",
+    "adjudicated": "2026-11-12"
+  }
+}
