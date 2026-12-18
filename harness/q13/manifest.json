@@ -1,0 +1,38 @@
+{
+  "candidate": "Q13",
+  "digest": "fa233655a4ef9c8759b304a2665941a1cd22a439b520285b62975df0c3161177",
+  "components": {
+    "router": "v100",
+    "router_sha256": "595a39a5980c2983f68ddeecb0be78620195617ca92ffb799a07a068eb574ede",
+    "skills": {
+      "slides-art": {
+        "version": "v106",
+        "sha256": "5a3260b074e9fff8ec215b7b9ff44fcd185fb0052b38fd4510905a5e7dcedb33"
+      },
+      "slides-visual-check": {
+        "version": "v1",
+        "sha256": "27043b96ce16fdc7f713a9dd836a9316039b13d1e7efb1a88e9e0b4f119d7539"
+      }
+    }
+  },
+  "b6_digest": "7de15b727474c261efae671dc1c1c1d6690c2036a846a495b9ce8592b0d50e6c",
+  "delivery_sha256": "07f10af90d6234c791f2e84548e0b3e1995841e8917acd69c2c92a490364b9c3",
+  "model": "qwen/qwen3.8-27b",
+  "effort": "high",
+  "runtime": "Claude Code",
+  "browser": "159.0.8154.107",
+  "generator_timeout_seconds": null,
+  "scoring": {
+    "reward_agent": "31e2e9543bec9ceadf96db105a182413109c40d5",
+    "scheme": "continuous_scalar",
+    "params": "experiments/calibration/scheme-b.json",
+    "params_sha256": "32b8fd5237152f6a435f55ed414b79e9ba1de7e65b2d4cdb037c3601bc066083",
+    "l3": "v33",
+    "capture_profile": "slides-eval-b-v1",
+    "backend": "official",
+    "effort": "low",
+    "watchdog_seconds": 3300,
+    "l3_seconds": 1800,
+    "part_seconds": 900
+  }
+}

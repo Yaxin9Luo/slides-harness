@@ -1,0 +1,111 @@
+{
+  "split": "dev",
+  "run": "Q13-Dev01",
+  "candidate_digest": "fa233655a4ef9c8759b304a2665941a1cd22a439b520285b62975df0c3161177",
+  "control_digest": "7de15b727474c261efae671dc1c1c1d6690c2036a846a495b9ce8592b0d50e6c",
+  "score": "continuous_scalar",
+  "target": 0.7,
+  "arms": {
+    "B6": {
+      "n": 4,
+      "delivered": 4,
+      "graded": 4,
+      "R": 0.4259803,
+      "R_sd": 0.184508,
+      "R_ge_070": 0,
+      "n_serious_graded": 1,
+      "mean_available": {
+        "tiered": 0.7492333,
+        "static": 0.448157,
+        "C": 0.3653845,
+        "motion": 0.4962065,
+        "L2": 0.9482143,
+        "seconds": 562.0,
+        "tools": 49.25
+      },
+      "n_available": {
+        "tiered": 4,
+        "static": 4,
+        "C": 4,
+        "motion": 4,
+        "L2": 4,
+        "seconds": 4,
+        "tools": 4
+      }
+    },
+    "Q13": {
+      "n": 4,
+      "delivered": 3,
+      "graded": 3,
+      "R": 0.3103313,
+      "R_sd": 0.299109,
+      "R_ge_070": 1,
+      "n_serious_graded": 1,
+      "mean_available": {
+        "tiered": 0.657317,
+        "static": 0.582174,
+        "C": 0.5213677,
+        "motion": 0.3469843,
+        "L2": 1.0,
+        "seconds": 451.45,
+        "tools": 54.25
+      },
+      "n_available": {
+        "tiered": 3,
+        "static": 3,
+        "C": 3,
+        "motion": 3,
+        "L2": 3,
+        "seconds": 4,
+        "tools": 4
+      }
+    }
+  },
+  "Q13_minus_B6": {
+    "delta": -0.115649,
+    "wins": 1,
+    "losses": 3,
+    "ties": 0,
+    "delta_drop_best": -0.2870327,
+    "newly_undelivered": 1,
+    "new_serious_graded": 0,
+    "visual": {
+      "static": {
+        "n": 3,
+        "delta": 0.1668497
+      },
+      "C": {
+        "n": 3,
+        "delta": 0.2051287
+      },
+      "motion": {
+        "n": 3,
+        "delta": -0.1062933
+      }
+    },
+    "both_delivered": {
+      "n": 3,
+      "B6": 0.3685097,
+      "Q13": 0.413775,
+      "delta": 0.0452653
+    }
+  },
+  "checks": {
+    "at_target": false,
+    "positive": false,
+    "wins_at_least_three": false,
+    "positive_without_best": false,
+    "comparable_visual_no_decrease": false,
+    "no_new_serious_graded": true,
+    "all_q13_delivered": false
+  },
+  "status": "evaluation-only",
+  "attempts_per_task_per_arm": 1,
+  "scoring_retry": {
+    "count": 1,
+    "reason": "L3 evidence length validation, first result masked",
+    "unchanged_submission": true
+  },
+  "undelivered_policy": "zero for continuous reward; excluded from unobserved channels",
+  "scope": "Frozen evaluation only. No tuning on Dev. Test 50 not run."
+}

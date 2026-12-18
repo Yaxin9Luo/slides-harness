@@ -4,6 +4,8 @@
 
 ## 本轮进展
 
+**[Q13 · 可复现运行包与公司侧使用说明](harness/q13/README.md)** · 固定标签 `q13-dev01`。Dev 四题平均 0.3103，交付 3/4。供公司侧 Test 50 复核，暂未晋级正式版。
+
 **[公司侧 Agent 交接与人类偏好校准](experiments/calibration/README.md)** · [方案 B 参数](experiments/calibration/scheme-b.json) · [校准回传报告](experiments/calibration/results/2026-12-16-v37-scheme-b/summary.md)
 
 - [首轮基线报告](experiments/pilot01/README.md) · [本地可视化](experiments/pilot01/review/index.html) · [生成与评审复现](experiments/pilot01/REPLAY.md)
