@@ -2,6 +2,8 @@
 
 目标是让官方 Qwen3.8-27B 在原生 Claude Code 中，用可移除的 Skill 和 system prompt 提升 HTML Slides 的现有 RL/eval reward。先在订阅模型上搜索，再用官方目标模型验证迁移和内化。
 
+**[Q14 · 公司侧 Test 50 运行说明](harness/q14/TEST50.md)** · 锁定标签 `q14-search06`。从[独立运行包](harness/q14/)开始，先执行 `python3 harness/q14/prepare.py` 校验。Q14 为冻结评测候选。
+
 ## 本轮进展
 
 **[Q13 · 可复现运行包与公司侧使用说明](harness/q13/README.md)** · 固定标签 `q13-dev01`。Dev 四题平均 0.3103，交付 3/4。供公司侧 Test 50 复核，暂未晋级正式版。

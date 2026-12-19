@@ -1,0 +1,4 @@
+
+
+Delivery: Use the language of the brief. Where provided, original attachments are in material/ and are read-only. Write the complete offline HTML deck in output/index.html with all assets inside output. No remote resources. Native 1920×1080 stage scaled to fit, one visible section.slide at rest, no document scrolling. Right/PageDown/Space next, Left/PageUp previous, Home first, End last. Only work within the current task directory. Keep scratch files outside output.
+Environment: Python 3 with Playwright sync API and Pillow is on PATH. The Chromium executable is in the CHROME_HEADLESS environment variable. For Python use python3 file.py. Read supports local PNG files. No external downloads.
